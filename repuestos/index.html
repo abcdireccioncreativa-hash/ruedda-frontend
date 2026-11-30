@@ -22,9 +22,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Oswald:wght@500;600&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 
 :root{
@@ -1260,6 +1258,103 @@ body.rr-nospon #v-home > .spon, body.rr-nospon .side-cats{display:none!important
 }
 .dot .circ .circ-i{display:grid;place-items:center;width:100%;height:100%;font-weight:800;font-size:22px;
   color:var(--rx-tx,#fff);background:var(--rx-s1,#1a1a1a);letter-spacing:-.02em}
+
+/* =====================================================================
+   TEMA CLARO (2026-11-30): marketplace corporativo, liviano. Va al final
+   para ganarle a la capa oscura de arriba sin reescribirla.
+   ===================================================================== */
+:root{--rx-bg:#f4f4f2;--rx-s1:#fff;--rx-line:#e4e4e0;--rx-line2:#d6d6d2;--rx-tx:#111;--rx-mute:#5f6367;--rx-dim:#8d918e}
+html,body{background:#f4f4f2}
+#frame{background:var(--rx-bg);box-shadow:none}
+.hdr,#frame:has(#v-home.on) .hdr,#frame:has(#v-home.on) .hdr.rx-solid{background:#fff;color:#111;border-bottom:1px solid #e6e6e2;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hdr .burger i,.hdr .burger i::before,.hdr .burger i::after{background:#111}
+.hdr .logomark{filter:none}
+.hdr-name b,.hdr-name span,.hdr .cart{color:#111}
+#frame:has(#v-home.on) .hdr-name{visibility:visible}
+@media (min-width:1100px){
+  #dtop{background:#fff;box-shadow:0 1px 0 #e6e6e2;color:#111}
+  #dtop .logomark{filter:none}
+  #dtop .dlogo-txt b,#dtop .dlogo-txt span{color:#111}
+  #dtop .dsearch{background:#f4f4f2;border:1px solid #e1e1dd}
+  #dtop .dsearch .inp{color:#111}
+  #dtop .dsearch .inp::placeholder{color:#8d918e}
+  #dtop .dsearch button{background:#111;color:#fff}
+  #dtop .dicon,#dtop .dcart{color:#111}
+  #dtop .dicon:hover,#dtop .dcart:hover{background:#f1f1ee}
+  #dtop .dcart-txt{color:#6b6f72}
+  #dtop .dcart-txt b{color:#111}
+  #dtop .subnav-d{border-top:1px solid #ececE8}
+  #dtop .subnav-d > a,#dtop .dd-trig{color:#3a3d40;font-weight:500}
+  #dtop .subnav-d > a:hover,#dtop .dd-trig:hover{background:#f1f1ee;color:#111}
+  #dtop .cats-trig{background:#f4f4f2;border:1px solid #e1e1dd;color:#111}
+  body:has(#v-home.on){background:var(--rx-bg)}
+  #v-home > .link-center{background:#fff;color:#111;border-color:var(--rx-line)}
+  #v-home .feat-d-head h2,#v-home .catteaser-d h2{color:#111}
+}
+#v-home{background:var(--rx-bg);color:#111}
+#frame:has(#v-home.on){background:var(--rx-bg)}
+
+/* portada: foto con marca y dos botones; ya no ocupa toda la pantalla ni va detrás del header */
+.rx-hero{margin-top:0;height:auto;min-height:0;max-height:none;aspect-ratio:4/5}
+@media (min-width:700px){.rx-hero{aspect-ratio:auto;height:520px}}
+.rx-hero-in{padding:0 22px 26px;animation:none}
+.rx-hero-scrim{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.15) 100%)}
+.rx-eyebrow{margin-bottom:14px}
+.rx-mark .logomark{height:52px}
+.rx-mark b,.rx-mark em{font-size:40px}
+.rx-cta{display:flex;gap:10px;margin-top:22px}
+.rx-cta .rx-in,.rx-cta .rx-out{height:50px;padding:0 26px;border-radius:25px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--rx-sys);font-weight:700;font-size:15px;letter-spacing:-.01em}
+.rx-cta .rx-in{background:#00c853;color:#04210f;flex:1;max-width:200px}
+.rx-cta .rx-out{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (min-width:1100px){
+  #v-home > .rx-hero{height:520px;border-radius:20px}
+  .rx-hero-in{padding:0 48px 46px}
+  .rx-mark .logomark{height:80px}.rx-mark b,.rx-mark em{font-size:60px}
+}
+
+/* bloques del inicio en claro */
+#v-home .ship-banner{color:#3a3d40;border-bottom:1px solid var(--rx-line);background:#fff}
+#v-home .ship-truck .stline,#v-home .ship-truck line{stroke:#111}
+#v-home .ship-truck .stbody > path{fill:#111}
+#v-home .ship-truck rect,#v-home .ship-truck circle{fill:#fff}
+#v-home .ship-truck circle{stroke:#111}
+#v-home .live-strip{background:#fff;color:#111;border:1px solid var(--rx-line)}
+#v-home .track-widget b{color:#5f6367}
+#v-home .inp{background:#fff;color:#111;border:1px solid var(--rx-line2)}
+#v-home .inp::placeholder{color:#8d918e}
+#v-home .inp:focus{border-color:#111}
+#v-home .tw-row button{background:#111;color:#fff}
+#v-home .filter{background:#fff;border:1px solid var(--rx-line);color:#111}
+#v-home .f-adv{color:#111}
+#v-home .mycar-btn{background:#f4f4f2;border:1px solid var(--rx-line);color:#111}
+#v-home .qbtn{background:#fff;border:1px solid var(--rx-line);color:#111}
+#v-home .link-center{color:#3a3d40}
+#v-home .mecbar p{color:#111}
+#v-home .avalta-teaser{background:#fff;border:1px solid var(--rx-line);color:#111}
+#v-home .promo-card{background:#fff;border:1px solid var(--rx-line);color:#111}
+#v-home .promo-card .pr-ico{background:#f4f4f2;color:#111}
+#v-home .top-search > b,#v-home .rr-head b{color:#111}
+#v-home .top-search .chip{background:#fff;color:#333;border:1px solid var(--rx-line2)}
+#v-home .card{background:#fff;color:#111;border:1px solid var(--rx-line)}
+#v-home .card .pr-bs i{color:#555}
+#v-home .card .fit.no{background:#f1f1ee;color:#6b6f72}
+#v-home .card .fit.ok{background:rgba(0,200,83,.12);color:#08803e}
+#v-home .dots{background:transparent;border:0}
+#v-home .dot span{color:#333}
+#v-home .dot .circ{background:#fff;border:1px solid var(--rx-line)}
+.dot .circ .circ-i{color:#111;background:#fff}
+#v-home .rx-trio h2{color:#fff}
+@media (hover:hover){#v-home .qbtn:hover,#v-home .promo-card:hover{border-color:#bdbdb8}}
+
+/* espacios de foto vacíos: gris claro con el isotipo tenue, no bloques negros */
+.pdp-hero,.card .ph,.ci-ph,.tool-card .tl-ph{background-color:#ecece9}
+.pdp-hero:empty,.pdp-hero:not(:has(img)),.card .ph:not(:has(img)),.ci-ph:not(:has(img)){
+  background:#ecece9 var(--logo-img) center/42px no-repeat;background-blend-mode:luminosity}
+.pdp-hero:not(:has(img)){background-size:72px;opacity:1}
+.card .ph:not(:has(img))::after,.pdp-hero:not(:has(img))::after,.ci-ph:not(:has(img))::after{content:"";position:absolute;inset:0;background:rgba(236,236,233,.82)}
+.ci-ph{position:relative}
+.pdp-hero{position:relative}
+.pdp-hero .pdp-badge,.card .ph .rec,.card .ph .soldout{z-index:1}
 </style>
 </head>
 <body>
@@ -1349,6 +1444,7 @@ body.rr-nospon #v-home > .spon, body.rr-nospon .side-cats{display:none!important
       <div class="rx-hero-in">
         <p class="rx-eyebrow">HUB NACIONAL DE REPUESTOS</p>
         <div class="rx-mark" role="img" aria-label="ruedda repuestos"><i class="logomark"></i><span><b>ruedda</b><em>repuestos</em></span></div>
+        <div class="rx-cta"><button type="button" class="rx-in" id="rxEntrar">Entrar</button><a class="rx-out" href="#/categorias">Ver repuestos</a></div>
       </div>
          </header>
     <!-- [2026-10-04] sección al hacer scroll: primer video + "estamos construyendo algo increíble" -->
@@ -1776,9 +1872,6 @@ body.rr-nospon #v-home > .spon, body.rr-nospon .side-cats{display:none!important
 
 <div class="toast" id="toast"></div>
 
-<a class="mec-fab" href="#/mecanicos-lista" id="mecFab" aria-label="¿Necesitas un mecánico?">
-  <span>¿Necesitas un mecánico?</span>
-</a>
 
 
 <script>
@@ -8471,7 +8564,9 @@ $('#dSearchForm').addEventListener('submit', function(e){
   document.documentElement.classList.add('rx-js');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = navigator.connection && navigator.connection.saveData;
-  var noVideo = reduce || saveData;
+  var noVideo = true; // ultra ligero: solo fotos (antes ~2,4 MB de video)
+  var ent = document.getElementById('rxEntrar');
+  if (ent) ent.onclick = function(){ openAccountDesktop(); };
   // buscador del hero: mismo flujo que el buscador del header
   var f = document.getElementById('rxSearch');
   if (f) f.addEventListener('submit', function(e){
@@ -8544,12 +8639,12 @@ $('#dSearchForm').addEventListener('submit', function(e){
     dots.forEach(function(d, k){ d.classList.toggle('on', k === i); });
   }, { passive: true });
   var hdr = document.querySelector('#frame .hdr');
-  if (hdr) { var onS = function(){ hdr.classList.toggle('rx-solid', window.scrollY > 40); }; onS(); window.addEventListener('scroll', onS, { passive: true }); }
+  // cabecera fija y blanca: ya no cambia al hacer scroll
   document.addEventListener('visibilitychange', function(){
     if (document.hidden) document.querySelectorAll('.rx-hero-v, .rx-build-v, .rx-trio-c video').forEach(function(v){ v.pause(); });
   });
   // aparición al hacer scroll para los bloques del inicio
-  if ('IntersectionObserver' in window && !reduce) {
+  if (false) {
     var io = new IntersectionObserver(function(ents){
       ents.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
