@@ -3868,6 +3868,7 @@ function syncCart(){
   var dd = $('#dCartDot'), dt = $('#dCartTotal');
   if (dd) { dd.textContent = n; dd.classList.toggle('on', n > 0); }
   if (dt) dt.textContent = '$' + money(cartTotal());
+  if (location.hash === '#/carrito' && $('#cartBody')) renderCart();
 }
 
 /* el carrito guardado puede tener productos que ya no existen o subieron de
@@ -3893,7 +3894,7 @@ function hydrateCart(){
 }
 function renderCart(){
   if (!STATE.cart.length) {
-    $('#cartBody').innerHTML = '<p class="empty">Tu carrito esta vacio. Busca por número de parte y agrega lo que necesitas.</p>' +
+    $('#cartBody').innerHTML = '<p class="empty">Tu carrito está vacío. Busca por número de parte y agrega lo que necesitas.</p>' +
       '<a class="primary" style="display:grid;place-items:center;text-decoration:none" href="#/categorias">Ver categorías</a>';
     return;
   }
