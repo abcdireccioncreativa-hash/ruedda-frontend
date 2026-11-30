@@ -7,7 +7,7 @@
    localStorage rd_pausa_pase=1 y ve Ruedda normal.
    ───────────────────────────────────────────────────────────── */
 (function(){
-  var RD_PAUSA = true;
+  var RD_PAUSA = false;
   if(!RD_PAUSA) return;
   try{ if(localStorage.getItem('rd_pausa_pase')==='1') return; }catch(e){}
   var h=location.hostname;
