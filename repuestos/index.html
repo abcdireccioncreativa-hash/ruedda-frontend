@@ -482,6 +482,8 @@ body.admin-mode .mec-fab{display:none}
 .pm-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:14px;
   background:#f4f4f4;border:1px solid #e6e6e6;text-align:center}
 .pm-card:active{background:#ebebeb}
+.pm-card .pm-sub{font-size:11.5px;color:#777;font-weight:500;text-align:center;line-height:1.3}
+.pm-card.on .pm-sub{color:rgba(255,255,255,.7)}
 .pm-card.on{background:var(--ink);color:#fff}
 .pm-card.on .pm-ico{color:var(--ink)}
 .pm-card .pm-ico{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;
@@ -1243,6 +1245,21 @@ body.rx-teaser #v-home{padding-bottom:0!important}
   #v-home .feat-d-all{color:var(--rx-mute)}
   #v-home .side-link.more{background:var(--rx-s1);border:1px solid var(--rx-line)}
 }
+
+/* lanzamiento: sin patrocinantes no se dibuja el banner ni su columna de categorias */
+body.rr-nospon #v-home > .spon, body.rr-nospon .side-cats{display:none!important}
+@media (min-width:1100px){
+  body.rr-nospon:not(.rx-teaser) #v-home.on{grid-template-areas:
+    "rxhero rxhero" "ship ship" "live live" "trackw trackw" "filter filter" "quick linkm"
+    "mec mec" "avalta avalta" "promo promo" "rxreels rxreels" "flotaiq flotaiq" "topsearch topsearch"
+    "recent recent" "dots dots" "featured featured" "catteaser catteaser"}
+  body:not(.rx-teaser):not(.rr-nospon) #v-home.on{grid-template-areas:
+    "rxhero rxhero" "ship ship" "live live" "side hero" "trackw trackw" "filter filter" "quick linkm"
+    "mec mec" "avalta avalta" "promo promo" "rxreels rxreels" "flotaiq flotaiq" "topsearch topsearch"
+    "recent recent" "dots dots" "featured featured" "catteaser catteaser"}
+}
+.dot .circ .circ-i{display:grid;place-items:center;width:100%;height:100%;font-weight:800;font-size:22px;
+  color:var(--rx-tx,#fff);background:var(--rx-s1,#1a1a1a);letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -1657,10 +1674,10 @@ body.rx-teaser #v-home{padding-bottom:0!important}
 
 <footer class="dfooter" id="dfoot">
   <div class="dfooter-trust">
-    <div class="dft-item"><span class="dft-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span>Pago protegido</span></div>
+    <div class="dft-item"><span class="dft-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span>Pago con comprobante</span></div>
     <div class="dft-item"><span class="dft-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><span>Tiendas verificadas</span></div>
     <div class="dft-item"><span class="dft-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-7h6v7"/></svg></span><span>Envíos a toda Venezuela</span></div>
-    <div class="dft-item"><span class="dft-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Garantía en cada compra</span></div>
+    <div class="dft-item"><span class="dft-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Factura con código QR</span></div>
   </div>
   <div class="dfooter-top">
     <div class="dfooter-brand">
@@ -1781,7 +1798,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 'use strict';
 /* ============================================================
    ruedda repuestos — prototipo vanilla
-   Datos mock en window.DB. Sustituir por supabase-js (ver §12).
+   window.DB es solo cache local: todo sale de Supabase (schema repuestos).
    Nombres de campos = esquema de ruedda-backend-supabase.md
    ============================================================ */
 
@@ -2128,8 +2145,17 @@ var API = {
       .then(rrData).then(function(d){ window.DB.brands = d || []; return window.DB.brands; });
   },
   listStores: function(){
-    return sb.from('stores').select('*').in('status', ['licensed','approved']).order('name')
-      .then(rrData).then(function(d){ cacheStores(d); return d || []; });
+    // conteo de publicados en la misma consulta: antes salia de DB.products,
+    // que solo se llena si ya visitaste el catalogo (entrar directo daba 0)
+    return sb.from('stores').select('*, products(count)').eq('products.status', 'published')
+      .in('status', ['licensed','approved']).order('name')
+      .then(rrData).then(function(d){
+        (d || []).forEach(function(s){
+          s.published_count = (s.products && s.products[0]) ? Number(s.products[0].count) || 0 : 0;
+          delete s.products;
+        });
+        cacheStores(d); return d || [];
+      });
   },
   listMechanics: function(){
     return sb.from('mechanics').select('*').eq('authorized', true).eq('active', true).order('sort')
@@ -2777,6 +2803,7 @@ window.addEventListener('hashchange', route);
 /* ---------- 6. RENDER: HOME ---------- */
 function renderSponsors(){
   API.listSponsors().then(function(list){
+  document.body.classList.toggle('rr-nospon', !list.length);
   var track = $('#sponTrack'), dots = $('#sponDots');
   track.innerHTML = list.map(function(s){
     return '<a class="spon-slide" href="' + esc(s.target_url || '#/') + '" aria-label="' + esc(s.name) + '">' +
@@ -2809,7 +2836,8 @@ function renderHomeDots(){
              : target.indexOf('category:') === 0 ? '#/resultados/' + esc(target.slice(9))
              : '#/servicios';
     return '<a class="dot" href="' + href + '">' +
-      '<span class="circ">' + (d.image_url ? '<img src="' + esc(d.image_url) + '" alt="" loading="lazy">' : '') + '</span>' +
+      '<span class="circ">' + (d.image_url ? '<img src="' + esc(d.image_url) + '" alt="" loading="lazy">'
+                                           : '<b class="circ-i" aria-hidden="true">' + catInitial(d.label) + '</b>') + '</span>' +
       '<span>' + esc(d.label) + '</span></a>';
   }).join('');
   });
@@ -2944,11 +2972,11 @@ function renderBrands(){
 function renderStores(){
   API.listStores().then(function(list){
   $('#storeList').innerHTML = list.map(function(s){
-    var n = window.DB.products.filter(function(p){ return p.store_id === s.id && p.status === 'published'; }).length;
+    var n = s.published_count || 0;
     return '<button class="store" data-store="' + esc(s.id) + '">' +
-      '<span class="av"></span>' +
+      '<span class="av">' + (s.logo_url ? '<img src="' + esc(s.logo_url) + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">' : '') + '</span>' +
       '<span class="nm"><b>' + esc(s.name) + (s.verified ? ' ✓' : '') + '</b>' +
-      '<span>' + n + ' productos publicados</span></span>' +
+      '<span>' + n + (n === 1 ? ' producto publicado' : ' productos publicados') + '</span></span>' +
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 5 7.6 6.4 13.2 12l-5.6 5.6L9 19l7-7z"/></svg></button>';
   }).join('');
   });
@@ -3151,7 +3179,7 @@ function openSolicitudMecanico(){
       clearErrors();
       data.zona = cleanText($('#sol_zona').value, 140);
       var wa = needsPhone ? onlyDigits($('#sol_wa').value, 15) : null;
-      if (needsPhone && !isPhoneVE(wa)) return fieldError('sol_wa','El WhatsApp lleva de 10 a 15 digitos.');
+      if (needsPhone && !isPhoneVE(wa)) return fieldError('sol_wa','El WhatsApp lleva de 10 a 15 dígitos.');
 
       var btn = this; btn.disabled = true;
       API.createSolicitudRta({
@@ -3316,7 +3344,7 @@ function requestService(kind, titulo){
     if (!hpClean()) return;
     if (Date.now() - t0 < 800) return toast('Un momento, revisa el número.');
     var wa = onlyDigits($('#sr_wa').value, 15);
-    if (!isPhoneVE(wa)) return fieldError('sr_wa','El WhatsApp lleva de 10 a 15 digitos.');
+    if (!isPhoneVE(wa)) return fieldError('sr_wa','El WhatsApp lleva de 10 a 15 dígitos.');
     API.createServiceRequest(kind, wa, STATE.session && STATE.session.id).then(function(){
       closeSheet(); toast('Listo. Un mecánico te escribe.');
     });
@@ -3347,7 +3375,7 @@ function openImportRequest(query){
     var q = cleanText($('#iq_q').value, 120);
     var wa = onlyDigits($('#iq_wa').value, 15);
     if (q.length < 2) return fieldError('iq_q','Escribe la pieza que buscas.');
-    if (!isPhoneVE(wa)) return fieldError('iq_wa','El WhatsApp lleva de 10 a 15 digitos.');
+    if (!isPhoneVE(wa)) return fieldError('iq_wa','El WhatsApp lleva de 10 a 15 dígitos.');
 
     var btn = this; btn.disabled = true;
     API.requestImportSearch({ part_query: q, notes: cleanText($('#iq_notes').value, 200), phone: wa })
@@ -3958,7 +3986,7 @@ var SHEETS = {
       if (!hpClean()) return;
       if (cleanText($('#lc_store').value,80).length < 2) return fieldError('lc_store','Escribe el nombre comercial.');
       if (!/^[JGVEjgve]-?\d{8,9}-?\d$/.test(cleanText($('#lc_rif').value,15))) return fieldError('lc_rif','Formato de RIF: J-40123456-7');
-      if (!isPhoneVE($('#lc_wa').value)) return fieldError('lc_wa','WhatsApp de 10 a 15 digitos.');
+      if (!isPhoneVE($('#lc_wa').value)) return fieldError('lc_wa','WhatsApp de 10 a 15 dígitos.');
       // HOOK: insert en stores + audit_log, estado 'requested'
       closeSheet(); toast('Solicitud enviada. Te contactamos por WhatsApp.');
     };
@@ -4002,7 +4030,7 @@ SHEETS.login = function(){
     clearErrors();
     var u = cleanText($('#lg_user').value, 80), p = $('#lg_pass').value;
     if (!hpClean()) return;
-    if (!isEmail(u) && !isPhoneVE(u)) return fieldError('lg_user','Escribe un correo valido o un teléfono de 10 a 15 digitos.');
+    if (!isEmail(u) && !isPhoneVE(u)) return fieldError('lg_user','Escribe un correo valido o un teléfono de 10 a 15 dígitos.');
     if (p.length < 6) return fieldError('lg_pass','La contraseña tiene mínimo 6 caracteres.');
 
     var btn = this; btn.disabled = true;
@@ -4060,7 +4088,7 @@ SHEETS.signup = function(){
       if (name.length < 2) return fieldError('sg_name','Escribe tu nombre completo.');
       if (role === 'seller' && store.length < 2) return fieldError('sg_store','Escribe el nombre de la tienda.');
       if (!isEmail(mail)) return fieldError('sg_mail','Ese correo no es valido.');
-      if (!isPhoneVE(wa)) return fieldError('sg_wa','El WhatsApp lleva de 10 a 15 digitos.');
+      if (!isPhoneVE(wa)) return fieldError('sg_wa','El WhatsApp lleva de 10 a 15 dígitos.');
       if (pass.length < 8) return fieldError('sg_pass','La contraseña necesita mínimo 8 caracteres.');
 
       var btn = this; btn.disabled = true;
@@ -4233,7 +4261,7 @@ SHEETS.returns = function(){
    solo informa que viene, no promete una fecha. */
 SHEETS.avalta = function(){
   openSheet('<h2>Certifica tu vehículo con AVALTA</h2>' +
-    '<p class="lead">AVALTA certificara el historial real de tu vehículo — mantenimientos, ' +
+    '<p class="lead">AVALTA certificará el historial real de tu vehículo — mantenimientos, ' +
     'reparaciones y revisiones, registradas por el serial del vehículo. ' +
     'Ruedda, Ruedda Repuestos y AVALTA comparten el mismo ecosistema, así que ese historial se ' +
     'construye solo, con cada trabajo que haces aquí.</p>' +
@@ -4283,6 +4311,7 @@ function maybeShowMecPopup(){
     var today = new Date().toISOString().slice(0, 10);
     if (localStorage.getItem('rr_mecpop_seen') === today) return;
     if (document.body.classList.contains('admin-mode')) return;
+    if (!(window.DB.mechanics || []).length) return;
     localStorage.setItem('rr_mecpop_seen', today);
     setTimeout(function(){
       if (location.hash.replace('#','') === '/' || location.hash === '') SHEETS.mecPopup();
@@ -4298,7 +4327,7 @@ SHEETS.venderCarro = function(){
     '<div class="venderpop">' +
       '<div class="vp-ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-7h6v7"/></svg></div>' +
       '<h2>¿Tienes un carro para vender?</h2>' +
-      '<p>Publicalo o subastalo en ruedda.app — miles de compradores ya están buscando ahi.</p>' +
+      '<p>Publícalo o subástalo en ruedda.app, donde la gente ya busca vehículos todos los días.</p>' +
       '<a class="primary" style="display:grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.ruedda.app">Vender o subastar mi carro</a>' +
       '<button class="secondary" data-close>Ahora no</button>' +
     '</div>'
@@ -4448,8 +4477,8 @@ function guestForm(logged){
     var wa   = onlyDigits($('#gs_wa').value, 15);
     var city = cleanText($('#gs_city').value, 60);
     if (name.length < 3) return fieldError('gs_name','Escribe nombre y apellido.');
-    if (!isCI(ci))       return fieldError('gs_ci','La cédula lleva entre 6 y 9 digitos, sin puntos.');
-    if (!isPhoneVE(wa))  return fieldError('gs_wa','El WhatsApp lleva de 10 a 15 digitos.');
+    if (!isCI(ci))       return fieldError('gs_ci','La cédula lleva entre 6 y 9 dígitos, sin puntos.');
+    if (!isPhoneVE(wa))  return fieldError('gs_wa','El WhatsApp lleva de 10 a 15 dígitos.');
     if (city.length < 3) return fieldError('gs_city','Dinos tu ciudad o zona.');
     this.disabled = true;
     var buyer = { name:name, ci:ci, wa:wa, city:city };
@@ -4529,8 +4558,11 @@ function invoiceBlock(r, buyer){
 /* ---------- pasarela de pago: metodo -> detalle -> comprobante ------------ */
 var PM_LABEL = { pago_movil:'Pago Móvil', zelle:'Zelle', binance:'Binance',
                  zinli:'Zinli', efectivo:'Efectivo', transferencia:'Transferencia' };
-var PM_ICON  = { pago_movil:'📱', zelle:'🏦', binance:'₿',
-                 zinli:'💳', efectivo:'💵', transferencia:'🏦' };
+/* moneda en la que se cobra cada metodo: Zelle/Binance/Zinli/efectivo van en
+   dolares; Pago Movil y transferencia en bolivares a tasa BCV */
+var PM_USD   = { zelle:1, binance:1, zinli:1, efectivo:1 };
+var PM_SUB   = { pago_movil:'Bolívares · tasa BCV', transferencia:'Bolívares · tasa BCV',
+                 zelle:'Dólares', binance:'USDT / dólares', zinli:'Dólares', efectivo:'Dólares en efectivo' };
 
 function copyToClipboard(text, okMsg){
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4548,7 +4580,7 @@ function openPaymentGateway(all){
 
     if (!methods.length) {
       openSheet('<h2>' + esc(x.r.store.name || 'Pago') + '</h2>' +
-        '<p class="lead">Esta tienda todavía no configuro métodos de pago aquí. Coordina el pago por WhatsApp.</p>' +
+        '<p class="lead">Esta tienda todavía no configuró métodos de pago aquí. Coordina el pago por WhatsApp.</p>' +
         '<a class="dark" style="display:grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" ' +
         'href="https://wa.me/' + esc(onlyDigits(x.r.store.whatsapp || window.DB.config.whatsapp_soporte, 15)) + '?text=' +
         encodeURIComponent('Hola, quiero pagar mi pedido ' + x.r.invoice.code) + '">Escribir a la tienda</a>' +
@@ -4563,8 +4595,8 @@ function openPaymentGateway(all){
         '<span>$' + money(x.r.order.total_usd) + ' · tasa BCV</span></div>' +
       '<div class="pm-grid">' + methods.map(function(pm, i){
         return '<button type="button" class="pm-card" data-pm="' + i + '">' +
-          '<span class="pm-ico">' + (PM_ICON[pm.kind] || '💰') + '</span>' +
-          '<b>' + esc(PM_LABEL[pm.kind] || pm.kind) + '</b></button>';
+          '<b>' + esc(PM_LABEL[pm.kind] || pm.kind) + '</b>' +
+          '<span class="pm-sub">' + esc(PM_SUB[pm.kind] || '') + '</span></button>';
       }).join('') + '</div>' +
       '<button class="secondary" data-close>Cancelar</button>'
     );
@@ -4576,26 +4608,29 @@ function openPaymentGateway(all){
 
   function stepDetail(pm, bs){
     var x = all[idx];
+    var usd = !!PM_USD[pm.kind];
+    var amtTxt = usd ? '$' + money(x.r.order.total_usd) : bs.toLocaleString('es-VE') + ' bs';
+    var amtCopy = usd ? money(x.r.order.total_usd) : String(Math.round(bs));
     openSheet(
       '<a class="pm-back" id="pm_back">&larr; Elegir otro método</a>' +
       '<h2>' + esc(PM_LABEL[pm.kind] || pm.kind) + '</h2>' +
       '<div class="pm-field"><div class="pf-l"><span>Datos</span><b>' + esc(pm.info) + '</b></div>' +
         '<button type="button" class="pm-copy" id="pm_copy">Copiar</button></div>' +
-      '<div class="pm-field"><div class="pf-l"><span>Monto a pagar</span><b>' + esc(bs.toLocaleString('es-VE')) + ' bs</b></div>' +
+      '<div class="pm-field"><div class="pf-l"><span>Monto a pagar</span><b>' + esc(amtTxt) + '</b></div>' +
         '<button type="button" class="pm-copy" id="pm_copy_amt">Copiar</button></div>' +
       '<p class="lead">¿Ya pagaste? Deja el número de referencia para que la tienda confirme más rápido.</p>' +
       field('pm_ref','Número de referencia','0000123456','maxlength="40"') +
-      '<button class="primary" id="pm_confirm">Ya pague, enviar comprobante</button>'
+      '<button class="primary" id="pm_confirm">Ya pagué, enviar comprobante</button>'
     );
     $('#pm_back').onclick = stepMethods;
     $('#pm_copy').onclick = function(){ copyToClipboard(pm.info, 'Datos copiados'); };
-    $('#pm_copy_amt').onclick = function(){ copyToClipboard(String(Math.round(bs)), 'Monto copiado'); };
+    $('#pm_copy_amt').onclick = function(){ copyToClipboard(amtCopy, 'Monto copiado'); };
     $('#pm_confirm').onclick = function(){
       clearErrors();
       var ref = cleanText($('#pm_ref').value, 40);
       if (ref.length < 3) return fieldError('pm_ref','Escribe el número de referencia del pago.');
       var btn = this; btn.disabled = true;
-      API.submitPaymentConfirmation(x.r.order.id, pm.kind, ref, bs).then(function(){
+      API.submitPaymentConfirmation(x.r.order.id, pm.kind, ref, usd ? null : bs).then(function(){
         idx++;
         if (idx < all.length) { toast('Comprobante enviado'); stepMethods(); }
         else { closeSheet(); toast('Comprobante enviado. La tienda confirma tu pago.'); }
@@ -4611,8 +4646,8 @@ function showInvoices(results, buyer){
   openSheet(
     '<h2>' + (multi ? 'Órdenes de compra' : 'Orden de compra') + '</h2>' +
     '<p class="lead">' + (multi
-      ? 'Tu pedido salio de ' + results.length + ' tiendas, así que va una orden por cada una. Guarda los códigos.'
-      : 'Guarda este código. Con el sigues tu pedido y la tienda te ubica.') + '</p>' +
+      ? 'Tu pedido salió de ' + results.length + ' tiendas, así que va una orden por cada una. Guarda los códigos.'
+      : 'Guarda este código. Con él sigues tu pedido y la tienda te ubica.') + '</p>' +
     results.map(function(r){ return invoiceBlock(r, buyer); }).join('') +
     '<button class="primary" id="inv_pay">Pagar ahora</button>' +
     '<button class="dark" id="inv_wa">Coordinar por WhatsApp</button>'
@@ -5506,7 +5541,7 @@ var AD_PANELS = {
           var phone = onlyDigits($('#mc_phone').value, 15);
           var rating = parseFloat($('#mc_rating').value);
           if (name.length < 2) return fieldError('mc_name','Escribe el nombre completo.');
-          if (phone && !isPhoneVE(phone)) return fieldError('mc_phone','Teléfono de 10 a 15 digitos.');
+          if (phone && !isPhoneVE(phone)) return fieldError('mc_phone','Teléfono de 10 a 15 dígitos.');
           if (!(rating >= 0 && rating <= 5)) return fieldError('mc_rating','El rating va de 0 a 5.');
 
           var data = {
@@ -5900,7 +5935,7 @@ var AD_PANELS = {
         var wa = onlyDigits($('#cf_wa').value, 15);
         if (!(rate > 0)) return fieldError('cf_rate','La tasa tiene que ser mayor que cero.');
         if (!(com >= 0 && com <= 50)) return fieldError('cf_com','La comisión va entre 0 y 50.');
-        if (!isPhoneVE(wa)) return fieldError('cf_wa','El WhatsApp lleva de 10 a 15 digitos.');
+        if (!isPhoneVE(wa)) return fieldError('cf_wa','El WhatsApp lleva de 10 a 15 dígitos.');
         API.setConfig({ bs_rate:rate, commission_pct:com, whatsapp_soporte:wa })
           .then(function(){ toast('Configuracion guardada'); adminPanel(); });
       };
@@ -6117,7 +6152,7 @@ function runHomeSearch(){
   var q = [ $('#fMarca').value, $('#fParte').value, $('#fModelo').value, $('#fMedida').value, $('#fCat').value ]
     .map(function(v){ return cleanText(v, 40); }).filter(Boolean).join(' ');
   var year = onlyDigits($('#fAnio').value, 4);
-  if (year && (year.length !== 4 || +year < 1950 || +year > 2100)) return toast('El año va con 4 digitos, ej: 2014.');
+  if (year && (year.length !== 4 || +year < 1950 || +year > 2100)) return toast('El año va con 4 dígitos, ej: 2014.');
   if (!q && !year) return toast('Escribe al menos una marca, número de parte o año.');
   var f = {};
   if (q) f.q = q;
@@ -6187,8 +6222,9 @@ $('#dSearchForm').addEventListener('submit', function(e){
   // [2026-10-04] sección "estamos construyendo algo increíble": mismo video del hero, carga al acercarse;
   // las palabras se encienden según cuánto de la sección ya recorrió la pantalla
   // TEASER = true: el inicio solo muestra la portada y esta sección. Para el lanzamiento: false
-  var TEASER = true;
+  var TEASER = false;
   if (TEASER) document.body.classList.add('rx-teaser');
+  else { var rbx = document.getElementById('rxBuild'); if (rbx) rbx.parentNode.removeChild(rbx); }
   var bs = document.getElementById('rxBuild'), bv = document.getElementById('rxBuildV');
   if (bs) {
     var bdesk = window.matchMedia('(min-width:1100px)').matches;
