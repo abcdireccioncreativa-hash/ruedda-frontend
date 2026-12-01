@@ -4,7 +4,7 @@
 <script src="/pausa.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#f4f4f2">
 <meta name="description" content="Repuestos de carro en Venezuela. Busca por número de parte, compra sin crear cuenta y paga en dólares o bolívares a tasa BCV. Envíos a toda Venezuela.">
 <!-- CSP: en produccion mover a header HTTP y usar nonce/hash en vez de unsafe-inline -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ve.dolarapi.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
@@ -1355,9 +1355,258 @@ html,body{background:#f4f4f2}
 .ci-ph{position:relative}
 .pdp-hero{position:relative}
 .pdp-hero .pdp-badge,.card .ph .rec,.card .ph .soldout{z-index:1}
+
+/* =====================================================================
+   V247 RETAIL (2026-11-30): entrada fija con "Entrar", inicio de tienda,
+   categorías con carros de perfil y fotos reales editables desde admin.
+   ===================================================================== */
+:root{--r-ink:#0d0e10;--r-mute:#62666b;--r-line:#e3e3df;--r-soft:#f4f4f2;--r-card:#fff;--r-ease:cubic-bezier(.22,.8,.2,1)}
+html,body{background:var(--r-soft)}
+.rr-xbanner{background:var(--r-soft);color:#4a4e52;border-bottom:1px solid var(--r-line)}
+.rr-xbanner b{color:var(--r-ink)}
+
+/* ---------- entrada ---------- */
+html.rxi-on,html.rxi-on body{overflow:hidden;height:100%}
+.rxi{position:absolute;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:900;background:var(--r-soft);color:var(--r-ink);
+  display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 18px);
+  font-family:var(--rx-sys);transition:opacity .6s var(--r-ease),visibility 0s .6s}
+.rxi[hidden]{display:none}
+.rxi-top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 4px;flex:0 0 auto}
+.rxi-brand{display:flex;align-items:center;gap:9px;font-size:17px;letter-spacing:-.02em;color:var(--r-ink)}
+.rxi-brand .logomark{height:26px;width:auto;filter:none}
+.rxi-brand b{font-weight:700}
+.rxi-brand span span{font-weight:400;color:#55595d}
+.rxi-login{font:600 14px var(--rx-sys);color:var(--r-ink);background:#fff;border:1px solid var(--r-line);height:36px;padding:0 15px;border-radius:18px}
+.rxi-ph{position:relative;flex:1 1 auto;min-height:0;margin:10px 0 0;border-radius:28px;overflow:hidden;background:#d9d9d5}
+.rxi-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.2s var(--r-ease)}
+.rxi-ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent)}
+.rxi-ph figcaption{position:absolute;left:18px;bottom:16px;z-index:1;color:#fff;font:600 11px var(--rx-sys);letter-spacing:.16em;text-transform:uppercase;opacity:.92}
+.rxi-txt{flex:0 0 auto;padding:22px 6px 0}
+.rxi-txt h1{font:700 32px/1.04 var(--rx-sys);letter-spacing:-.04em;margin:0;max-width:14ch}
+.rxi-txt p{font:400 14.5px/1.45 var(--rx-sys);color:var(--r-mute);margin:10px 0 0}
+.rxi-cta{display:flex;flex-direction:column;gap:6px;margin-top:20px}
+.rxi-go{height:56px;border-radius:28px;background:var(--r-ink);color:#fff;font:600 16.5px var(--rx-sys);letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:10px;border:0;transition:transform .2s var(--r-ease)}
+.rxi-go:active{transform:scale(.98)}
+.rxi-go svg{transition:transform .3s var(--r-ease)}
+.rxi-alt{height:44px;display:grid;place-items:center;font:600 14.5px var(--rx-sys);color:var(--r-ink);text-decoration:none}
+.rxi-top,.rxi-txt h1,.rxi-txt p,.rxi-cta{opacity:0;transform:translateY(10px);transition:opacity .7s var(--r-ease),transform .7s var(--r-ease)}
+.rxi.in .rxi-top,.rxi.in .rxi-txt h1,.rxi.in .rxi-txt p,.rxi.in .rxi-cta{opacity:1;transform:none}
+.rxi.in .rxi-txt h1{transition-delay:.08s}.rxi.in .rxi-txt p{transition-delay:.16s}.rxi.in .rxi-cta{transition-delay:.24s}
+.rxi.in .rxi-ph img{transform:scale(1)}
+.rxi.out{opacity:0;visibility:hidden;pointer-events:none}
+.rxi.out .rxi-ph{transform:scale(.97);transition:transform .6s var(--r-ease)}
+.rxi.out .rxi-go svg{transform:translateX(6px)}
+#frame.rx-enter{animation:rxEnter .7s var(--r-ease) both}
+@keyframes rxEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rxi *,.rxi{transition:none!important}#frame.rx-enter{animation:none}}
+@media (min-width:900px){
+  .rxi{display:grid;grid-template-columns:minmax(380px,1fr) 1.25fr;grid-template-rows:auto 1fr;column-gap:56px;padding:24px 24px 24px 56px}
+  .rxi[hidden]{display:none}
+  .rxi-top{grid-column:1;grid-row:1}
+  .rxi-ph{grid-column:2;grid-row:1 / span 2;margin:0;border-radius:32px}
+  .rxi-txt{grid-column:1;grid-row:2;align-self:center;padding:0 0 40px}
+  .rxi-txt h1{font-size:64px;max-width:11ch}
+  .rxi-txt p{font-size:17px;margin-top:16px}
+  .rxi-cta{flex-direction:row;align-items:center;gap:18px;margin-top:34px}
+  .rxi-go{padding:0 34px}
+  .rxi-alt{padding:0 8px}
+  .rxi-login{position:absolute;top:40px;right:44px;z-index:2;background:rgba(255,255,255,.92)}
+}
+
+/* ---------- inicio ---------- */
+#v-home > .rx-hero,#v-home > .quick,#v-home > .link-center,#v-home > .side-cats,#v-home > .catteaser-d{display:none!important}
+.rh-search{padding:22px var(--pad,18px) 18px;background:#fff;border-bottom:1px solid var(--r-line);font-family:var(--rx-sys)}
+.rh-kick{font:600 11px var(--rx-sys);letter-spacing:.16em;text-transform:uppercase;color:#7b7f83;margin:0 0 8px}
+.rh-h{font:700 28px/1.08 var(--rx-sys);letter-spacing:-.035em;color:var(--r-ink);margin:0 0 14px}
+.rh-form{display:flex;align-items:center;gap:8px;height:54px;padding:0 6px 0 16px;border-radius:27px;background:var(--r-soft);border:1px solid var(--r-line);transition:border-color .2s,box-shadow .2s}
+.rh-form:focus-within{border-color:#111;box-shadow:0 0 0 4px rgba(0,0,0,.05);background:#fff}
+.rh-form svg{flex:0 0 auto;color:#6b6f72}
+.rh-form input{flex:1;min-width:0;border:0;background:transparent;font:400 16px var(--rx-sys);color:var(--r-ink);outline:0;height:100%}
+.rh-form input::placeholder{color:#8d918e}
+.rh-form button{height:42px;padding:0 18px;border-radius:21px;border:0;background:var(--r-ink);color:#fff;font:600 14px var(--rx-sys)}
+.rh-chips{display:flex;gap:8px;overflow-x:auto;margin:12px calc(-1 * var(--pad,18px)) 0;padding:0 var(--pad,18px);scrollbar-width:none}
+.rh-chips::-webkit-scrollbar{display:none}
+.rh-chips > *{flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--r-line);background:#fff;color:var(--r-ink);
+  font:600 13.5px var(--rx-sys);display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap}
+.rh-chips > *.on{background:var(--r-ink);color:#fff;border-color:var(--r-ink)}
+#v-home > .filter{display:none}
+#v-home > .filter.rh-open{display:block;margin:12px var(--pad,18px) 0;border-radius:20px;animation:fade .25s ease}
+.rh-sec{padding:28px 0 6px;font-family:var(--rx-sys)}
+.rh-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--pad,18px);margin-bottom:14px}
+.rh-head h2{font:700 21px var(--rx-sys);letter-spacing:-.03em;color:var(--r-ink);margin:0}
+.rh-head a{font:600 13.5px var(--rx-sys);color:#55595d;text-decoration:none}
+.rh-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad,18px) 6px;scrollbar-width:none;scroll-padding:0 var(--pad,18px)}
+.rh-row::-webkit-scrollbar{display:none}
+.rh-row > *{scroll-snap-align:start}
+
+/* carro de perfil (tarjeta tipo concesionario) */
+.car-card{position:relative;display:block;overflow:hidden;border-radius:22px;text-decoration:none;color:var(--r-ink);
+  background:linear-gradient(180deg,#fff 0%,#f1f2f3 62%,#e6e8ea 100%);border:1px solid var(--r-line);isolation:isolate;
+  transition:transform .35s var(--r-ease),box-shadow .35s var(--r-ease)}
+.car-card .cc-t{position:absolute;left:18px;top:16px;right:18px;z-index:2}
+.car-card .cc-k{font:600 10.5px var(--rx-sys);letter-spacing:.16em;text-transform:uppercase;color:#7b7f83}
+.car-card h3{font:700 24px/1.05 var(--rx-sys);letter-spacing:-.035em;margin:4px 0 0}
+.car-card .cc-b{font:400 12.5px/1.35 var(--rx-sys);color:var(--r-mute);margin-top:5px;max-width:26ch}
+.car-card .cc-img{position:absolute;z-index:1;right:-4%;bottom:10%;width:96%;height:50%;object-fit:contain;object-position:right bottom;
+  filter:drop-shadow(0 14px 14px rgba(0,0,0,.16));transition:transform .5s var(--r-ease)}
+.car-card::before{content:"";position:absolute;z-index:0;left:14%;right:2%;bottom:11%;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(3px)}
+.car-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(180deg,#e2e4e6,#d9dbdd);z-index:0}
+.car-card .cc-go{position:absolute;z-index:2;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--r-ink);color:#fff;display:grid;place-items:center;transition:transform .3s var(--r-ease)}
+.car-card .cc-t{right:62px}
+.car-card .cc-n{display:block;margin-top:7px;font:600 11.5px var(--rx-sys);color:#55595d}
+.car-card::before{bottom:8%}
+.car-card::after{height:10%}
+.car-card[data-o="pesada"] .cc-img{height:56%;bottom:9%;right:2%;width:80%}
+@media (hover:hover){.car-card:hover .cc-go{transform:translateX(3px)}}
+@media (hover:hover){.car-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.28)}.car-card:hover .cc-img{transform:translateX(-8px)}}
+.rh-row .car-card{flex:0 0 82%;height:228px}
+
+/* tipos de repuesto con foto */
+.pt-card{position:relative;display:block;border-radius:18px;overflow:hidden;background:#ddd;text-decoration:none;isolation:isolate}
+.pt-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--r-ease)}
+.pt-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.08) 55%,rgba(0,0,0,0) 100%)}
+.pt-card span{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;color:#fff;font:600 14.5px/1.15 var(--rx-sys);letter-spacing:-.01em}
+.pt-card .pc-ghost{display:none}
+@media (hover:hover){.pt-card:hover img{transform:scale(1.05)}}
+.rh-row .pt-card{flex:0 0 38%;aspect-ratio:4/5}
+
+/* confianza */
+.rh-trust{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:26px var(--pad,18px) 4px}
+.rh-trust div{background:#fff;border:1px solid var(--r-line);border-radius:18px;padding:14px;font-family:var(--rx-sys)}
+.rh-trust svg{color:var(--r-ink)}
+.rh-trust b{display:block;font:600 14px var(--rx-sys);color:var(--r-ink);margin-top:8px;letter-spacing:-.01em}
+.rh-trust span{display:block;font:400 12.5px/1.35 var(--rx-sys);color:var(--r-mute);margin-top:3px}
+
+/* vende con nosotros */
+.rh-sell{position:relative;display:block;margin:28px var(--pad,18px) 6px;border-radius:24px;overflow:hidden;min-height:300px;color:#fff;text-decoration:none;font-family:var(--rx-sys);background:#222;cursor:pointer}
+.rh-sell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rh-sell::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 70%)}
+.rh-sell div{position:absolute;z-index:1;left:20px;right:20px;bottom:20px}
+.rh-sell p{font:600 11px var(--rx-sys);letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin:0}
+.rh-sell h3{font:700 26px/1.08 var(--rx-sys);letter-spacing:-.035em;margin:6px 0 8px;max-width:16ch}
+.rh-sell span{font:400 14px/1.45 var(--rx-sys);opacity:.88;display:block;max-width:34ch}
+.rh-sell b{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:20px;background:#fff;color:#111;font:600 14px var(--rx-sys);margin-top:14px}
+
+/* bloques heredados, ordenados y en claro */
+#v-home .rx-trio{margin:28px var(--pad,18px) 0;border-radius:24px;min-height:420px}
+#v-home .mecbar{margin:22px var(--pad,18px) 0;background:#fff;border:1px solid var(--r-line);border-radius:20px}
+#v-home .promo-grid{margin-top:22px}
+#v-home .track-widget{background:transparent}
+#v-home .ship-banner{font-family:var(--rx-sys)}
+#v-home .flotaiq-banner{margin:22px var(--pad,18px) 26px}
+#v-home .recent-row{padding-top:26px}
+#v-home .top-search{padding-top:24px}
+
+/* ---------- categorías ---------- */
+.cx{font-family:var(--rx-sys);padding-top:22px}
+.cx-hero h1{font:700 34px/1.04 var(--rx-sys);letter-spacing:-.04em;margin:0;color:var(--r-ink)}
+.cx-hero > p{font:400 15px/1.45 var(--rx-sys);color:var(--r-mute);margin:8px 0 16px}
+.cx-h{display:flex;align-items:baseline;justify-content:space-between;font:700 20px var(--rx-sys);letter-spacing:-.03em;color:var(--r-ink);margin:30px 0 14px}
+.cx-h small{font:500 13px var(--rx-sys);color:#7b7f83;letter-spacing:0}
+#catList.cx-origins{display:grid;grid-template-columns:1fr;gap:12px}
+#catList .car-card{height:232px}
+#v-categorias .pc-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+#v-categorias .pt-card{aspect-ratio:4/3;height:auto}
+.cx-brands{display:flex;flex-wrap:wrap;gap:8px}
+.cx-brands a{height:38px;padding:0 15px;border-radius:19px;border:1px solid var(--r-line);background:#fff;color:var(--r-ink);font:600 13.5px var(--rx-sys);display:inline-flex;align-items:center;text-decoration:none}
+.cx-more{display:inline-flex;margin-top:14px;font:600 14px var(--rx-sys);color:var(--r-ink)}
+.cx-help{margin-top:30px;border-radius:22px;background:var(--r-ink);color:#fff;padding:22px 20px}
+.cx-help b{display:block;font:700 20px/1.15 var(--rx-sys);letter-spacing:-.03em}
+.cx-help p{font:400 14px/1.45 var(--rx-sys);opacity:.78;margin:6px 0 14px}
+.cx-help a,.cx-help button{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:21px;background:#fff;color:#111;font:600 14px var(--rx-sys);border:0;text-decoration:none}
+#v-categorias .cat-foot{margin-top:18px}
+#v-categorias .cat-foot .qbtn{background:#fff;border:1px solid var(--r-line);color:var(--r-ink);font-family:var(--rx-sys);font-weight:600}
+
+/* ---------- pie en claro ---------- */
+.dfooter{background:#fff;color:#3a3d40;border-top:1px solid var(--r-line)}
+.dfooter .logomark.on-dark{filter:none}
+.dfooter p,.dfooter-col a,.dfooter-col button{color:#55595d}
+.dfooter-col h4{color:var(--r-ink)}
+.dfooter-pay span{border-color:var(--r-line)!important;color:#55595d!important;background:var(--r-soft)!important}
+.dfooter-trust{border-color:var(--r-line)!important}
+.dfooter-trust .dft-item{background:var(--r-soft)!important;border-color:var(--r-line)!important;color:var(--r-ink)!important}
+.dfooter-bottom{border-color:var(--r-line)!important;color:#7b7f83}
+.dfooter .rr-credits{font:400 11px/1.5 var(--rx-sys);color:#8d918e;padding:0 var(--pad,18px) 18px}
+.dfooter .rr-credits summary{cursor:pointer}
+.dfooter .rr-credits a{color:#6b6f72}
+
+/* ---------- admin: fotos del sitio ---------- */
+.ad-sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:0 0 8px}
+.ad-sm-it{border:1px solid #23262a;border-radius:14px;overflow:hidden;background:#111316}
+.ad-sm-it img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#1b1d20}
+.ad-sm-it div{padding:10px 12px}
+.ad-sm-it b{display:block;font-size:13px;color:#eee}
+.ad-sm-it span{display:block;font-size:11.5px;color:#8a8f94;margin:2px 0 8px}
+
+/* ---------- escritorio ---------- */
+@media (min-width:1100px){
+  body:not(.admin-mode) #v-home.on{display:block!important}
+  #v-home > *{grid-area:auto!important}
+  .rh-search{border:1px solid var(--r-line);border-radius:28px;margin:22px 0 0;padding:44px 48px 34px}
+  .rh-h{font-size:46px;max-width:16ch}
+  .rh-form{height:62px;border-radius:31px;max-width:760px}
+  .rh-chips{margin:16px 0 0;padding:0;flex-wrap:wrap}
+  .rh-head{padding:0}
+  .rh-sec{padding-top:44px}
+  .rh-head h2{font-size:28px}
+  .rh-row{display:grid;overflow:visible;padding:0;gap:16px}
+  #rhOrigins{grid-template-columns:repeat(4,1fr)}
+  #rhOrigins .car-card{height:250px}
+  #rhParts{grid-template-columns:repeat(7,1fr)}
+  #rhParts .pt-card{aspect-ratio:3/4}
+  .rh-trust{grid-template-columns:repeat(4,1fr);padding:44px 0 0;gap:16px}
+  .rh-sell{margin:44px 0 0;min-height:380px}
+  .rh-sell div{left:48px;bottom:44px}
+  .rh-sell h3{font-size:44px}
+  #v-home .rx-trio,#v-home .mecbar,#v-home .flotaiq-banner{margin-left:0;margin-right:0}
+  #v-home > .filter.rh-open{margin:16px 0 0}
+  #v-home .promo-grid{margin:28px 0 0;grid-template-columns:repeat(4,1fr)}
+  #v-home .spon{border-radius:22px;margin-top:22px}
+  .cx{max-width:1180px;margin:0 auto;padding-top:40px}
+  .cx-hero h1{font-size:52px}
+  #catList.cx-origins{grid-template-columns:repeat(2,1fr);gap:16px}
+  #catList .car-card{height:300px}
+  #catList .car-card h3{font-size:34px}
+  #v-categorias .pc-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+}
+@media (min-width:700px) and (max-width:1099px){
+  .rh-row .car-card{flex-basis:46%}
+  .rh-row .pt-card{flex-basis:22%}
+}
+
+/* V247 ajustes */
+.dfooter-trust{display:none!important}
+#v-home .mecbar .ico{color:var(--r-ink)}
+#v-home .mecbtn{background:var(--r-ink);border-radius:16px}
+#v-home .mecbtn b{color:#fff;font-family:var(--rx-sys);font-weight:700;letter-spacing:0}
+#v-home .mecbtn .gear svg{fill:#fff}
+#v-home .mecbtn .vchk{display:none}
+#v-home .mecbar p{font-family:var(--rx-sys);font-weight:600;letter-spacing:-.01em}
+#v-home .avalta-soon{background:#f1f1ee;color:#55595d}
+#v-home .avalta-teaser .av-bd b,#v-home .avalta-teaser .av-bd span{color:var(--r-ink)}
+#v-home .avalta-teaser .av-bd span{color:var(--r-mute)}
+#v-home .dot .circ img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
+<div id="rxIntro" class="rxi" hidden role="dialog" aria-label="Bienvenido a Ruedda Repuestos">
+  <div class="rxi-top"><span class="rxi-brand"><i class="logomark" aria-hidden="true"></i><span><b>ruedda</b> <span>repuestos</span></span></span><button type="button" class="rxi-login" id="rxiLogin">Iniciar sesión</button></div>
+  <figure class="rxi-ph"><img id="rxiImg" data-sm="intro" src="/repuestos/media/hero-m.jpg" alt="" fetchpriority="high"><figcaption>Hub nacional de repuestos</figcaption></figure>
+  <div class="rxi-txt">
+    <h1>Los repuestos de tu carro, en un solo lugar.</h1>
+    <p>Tiendas verificadas, precio en dólares y bolívares, envíos a toda Venezuela.</p>
+    <div class="rxi-cta"><button type="button" class="rxi-go" id="rxiGo">Entrar <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="rxi-alt" href="#/categorias" id="rxiCats">Ver categorías</a></div>
+  </div>
+</div>
+<script>/* entrada: una vez por sesión y solo al llegar al inicio (los enlaces directos entran sin pasar por aquí) */
+(function(){try{var h=location.hash.replace(/^#\/?/,''),seen=sessionStorage.getItem('rr_intro');
+var el=document.getElementById('rxIntro'),img=document.getElementById('rxiImg');
+var desk=matchMedia('(min-width:900px)').matches;if(desk){img.setAttribute('data-sm','intro_d');img.src='/repuestos/media/hero.jpg';}
+try{var sm=JSON.parse(localStorage.getItem('rr_sm')||'{}'),k=img.getAttribute('data-sm');if(sm[k])img.src=sm[k];}catch(e){}
+if(h===''&&!seen&&!/[?&]nointro/.test(location.search)){el.hidden=false;document.documentElement.classList.add('rxi-on');
+requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('in');});});}
+else if(el.parentNode)el.parentNode.removeChild(el);}catch(e){}})();</script>
 <a class="rr-xbanner" href="https://www.ruedda.app" target="_blank" rel="noopener">¿Buscas comprar un vehículo? <b>Cómo comprar en ruedda.app →</b></a>
 <div id="dtop">
   <header class="hdr-d">
@@ -1436,17 +1685,19 @@ html,body{background:#f4f4f2}
 
   <!-- ===== HOME ===== -->
   <section class="view on" id="v-home">
-    <!-- [RX] hero en video — el poster pinta al instante; el video entra después de cargar la página -->
-    <header class="rx-hero" id="rxHero">
-      <img class="rx-hero-p" src="/repuestos/media/hero-m.jpg" alt="" aria-hidden="true" fetchpriority="high">
-      <video class="rx-hero-v" id="rxHeroV" muted playsinline loop preload="none" aria-hidden="true"></video>
-      <div class="rx-hero-scrim"></div>
-      <div class="rx-hero-in">
-        <p class="rx-eyebrow">HUB NACIONAL DE REPUESTOS</p>
-        <div class="rx-mark" role="img" aria-label="ruedda repuestos"><i class="logomark"></i><span><b>ruedda</b><em>repuestos</em></span></div>
-        <div class="rx-cta"><button type="button" class="rx-in" id="rxEntrar">Entrar</button><a class="rx-out" href="#/categorias">Ver repuestos</a></div>
+    <!-- [V247] inicio de tienda: buscador primero (la portada vive en la entrada #rxIntro) -->
+    <section class="rh-search" aria-label="Buscar repuestos">
+      <p class="rh-kick">Hub nacional de repuestos</p>
+      <h1 class="rh-h">¿Qué repuesto necesitas?</h1>
+      <form class="rh-form" id="rhForm" role="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="rhQ" type="search" enterkeyhint="search" placeholder="Pieza, marca o número de parte" maxlength="60" autocomplete="off" aria-label="Buscar repuestos"><button type="submit">Buscar</button></form>
+      <div class="rh-chips">
+        <button type="button" id="rhCar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 0 1 9.4 10h5.2a2 2 0 0 1 1.9 1.5L18 17"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>Mi carro</button>
+        <button type="button" id="rhAdv">Por número de parte</button>
+        <a href="#/tiendas">Tiendas oficiales</a>
+        <a href="#/marcas">Marcas</a>
+        <a href="#/categorias">Categorías</a>
       </div>
-         </header>
+    </section>
     <!-- [2026-10-04] sección al hacer scroll: primer video + "estamos construyendo algo increíble" -->
     <section class="rx-build" id="rxBuild" aria-label="estamos construyendo algo increíble">
       <img class="rx-build-p" src="/repuestos/media/hero-m.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1457,6 +1708,24 @@ html,body{background:#f4f4f2}
         <h2><span>estamos</span> <span>construyendo</span> <span>algo</span> <span>increíble.</span></h2>
       </div>
     </section>
+    <div class="filter">
+      <h2>FILTRA TU BÚSQUEDA</h2>
+      <button type="button" class="mycar-btn" id="myCarBtn">🚗 Mi carro</button>
+      <div class="f-row">
+        <input class="inp" id="fMarca" placeholder="Marca..." maxlength="40" autocomplete="off">
+        <input class="inp" id="fAnio" placeholder="Año..." maxlength="4" inputmode="numeric">
+      </div>
+      <input class="inp" id="fParte" placeholder="Número de parte..." maxlength="40" autocomplete="off">
+      <p class="f-note">*Si no conseguimos tu número de parte, Ruedda Repuestos se encarga de conseguirla</p>
+      <button class="f-adv" id="btnAdv">FILTRO AVANZADO</button>
+      <div class="f-extra" id="fExtra">
+        <input class="inp" id="fModelo" placeholder="Modelo..." maxlength="40">
+        <input class="inp" id="fMedida" placeholder="Medida..." maxlength="24">
+        <input class="inp full" id="fCat" placeholder="Categoría (frenos, cauchos...)" maxlength="30">
+        <button class="f-go" id="btnBuscar">BUSCAR</button>
+      </div>
+    </div>
+
     <div class="ship-banner">
       <svg class="ship-truck" viewBox="0 0 44 26" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g class="stline" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" opacity=".45">
@@ -1487,33 +1756,19 @@ html,body{background:#f4f4f2}
       <div class="spon-dots" id="sponDots"></div>
     </div>
 
-    <div class="track-widget">
-      <b>Rastrea tu pedido</b>
-      <div class="tw-row">
-        <input class="inp" id="homeTrackInput" placeholder="RR-9F3K2-A7QX" maxlength="24" autocapitalize="characters">
-        <button id="homeTrackGo" aria-label="Buscar pedido">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </button>
-      </div>
-    </div>
+    <section class="rh-sec" aria-label="Compra por tu carro">
+      <div class="rh-head"><h2>Compra por tu carro</h2><a href="#/categorias">Ver todo</a></div>
+      <div class="rh-row" id="rhOrigins"></div>
+    </section>
+    <section class="rh-sec" aria-label="Categorías">
+      <div class="rh-head"><h2>Categorías</h2><a href="#/categorias">Ver todas</a></div>
+      <div class="rh-row" id="rhParts"></div>
+    </section>
+    <div class="top-search" id="topSearch" hidden></div>
+    <div class="recent-row" id="recentRow" hidden></div>
 
-    <div class="filter">
-      <h2>FILTRA TU BÚSQUEDA</h2>
-      <button type="button" class="mycar-btn" id="myCarBtn">🚗 Mi carro</button>
-      <div class="f-row">
-        <input class="inp" id="fMarca" placeholder="Marca..." maxlength="40" autocomplete="off">
-        <input class="inp" id="fAnio" placeholder="Año..." maxlength="4" inputmode="numeric">
-      </div>
-      <input class="inp" id="fParte" placeholder="Número de parte..." maxlength="40" autocomplete="off">
-      <p class="f-note">*Si no conseguimos tu número de parte, Ruedda Repuestos se encarga de conseguirla</p>
-      <button class="f-adv" id="btnAdv">FILTRO AVANZADO</button>
-      <div class="f-extra" id="fExtra">
-        <input class="inp" id="fModelo" placeholder="Modelo..." maxlength="40">
-        <input class="inp" id="fMedida" placeholder="Medida..." maxlength="24">
-        <input class="inp full" id="fCat" placeholder="Categoría (frenos, cauchos...)" maxlength="30">
-        <button class="f-go" id="btnBuscar">BUSCAR</button>
-      </div>
-    </div>
+    <div class="dots" id="homeDots"></div>
+
 
     <div class="quick">
       <a class="qbtn" href="#/tiendas">TIENDAS<br>OFICIALES</a>
@@ -1559,30 +1814,45 @@ html,body{background:#f4f4f2}
     </div>
 
 
+    <div class="rh-trust" aria-label="Por qué comprar aquí">
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Tiendas verificadas</b><span>Cada tienda pasa revisión antes de vender.</span></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><b>Paga como prefieras</b><span>Pago móvil, Zelle, Binance, transferencia y más.</span></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b>Envíos nacionales</b><span>A toda Venezuela, con seguimiento del pedido.</span></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b>Factura con QR</b><span>Cada compra queda registrada y verificable.</span></div>
+    </div>
     <!-- [RX] 3 videos (DEMO): fondo de 3 columnas como UT Racing. Para cambiarlos,
          reemplaza /repuestos/media/v1..v3 (.mp4 vertical + .jpg de portada). -->
     <section class="rx-trio" id="rxReels">
       <div class="rx-trio-bg" aria-hidden="true">
-          <div class="rx-trio-c"><img src="/repuestos/media/v1.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="/repuestos/media/v1.mp4" aria-hidden="true"></video></div>
-          <div class="rx-trio-c"><img src="/repuestos/media/v2.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="/repuestos/media/v2.mp4" aria-hidden="true"></video></div>
-          <div class="rx-trio-c"><img src="/repuestos/media/v3.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="/repuestos/media/v3.mp4" aria-hidden="true"></video></div>
+          <div class="rx-trio-c"><img data-sm="how1" src="/repuestos/media/v1.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="/repuestos/media/v1.mp4" aria-hidden="true"></video></div>
+          <div class="rx-trio-c"><img data-sm="how2" src="/repuestos/media/v2.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="/repuestos/media/v2.mp4" aria-hidden="true"></video></div>
+          <div class="rx-trio-c"><img data-sm="how3" src="/repuestos/media/v3.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="/repuestos/media/v3.mp4" aria-hidden="true"></video></div>
       </div>
       <div class="rx-trio-in">
         <p class="rx-eyebrow">CÓMO FUNCIONA</p>
         <h2>Busca.<br>Confirma.<br>Recibe.</h2>
       </div>
     </section>
+    <div class="track-widget">
+      <b>Rastrea tu pedido</b>
+      <div class="tw-row">
+        <input class="inp" id="homeTrackInput" placeholder="RR-9F3K2-A7QX" maxlength="24" autocapitalize="characters">
+        <button id="homeTrackGo" aria-label="Buscar pedido">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <a class="rh-sell" href="javascript:void(0)" data-sheet="seller">
+      <img data-sm="sell" src="/repuestos/media/cat/taller.jpg" alt="" loading="lazy" decoding="async">
+      <div><p>Para tiendas y talleres</p><h3>Vende tus repuestos en todo el país.</h3><span>Abre tu tienda, publica tu inventario y cobra con tus propios métodos de pago.</span><b>Quiero vender</b></div>
+    </a>
     <a class="flotaiq-banner" href="https://www.flotaiq.com" target="_blank" rel="noopener">
       <span class="flotaiq-tag">FlotaIQ · del mismo ecosistema Ruedda</span>
       <h3>Mantenimiento predictivo de flota, por WhatsApp</h3>
       <p>FlotaIQ te avisa qué le toca a cada vehículo, cuándo y cuánto cuesta dejarlo pasar — con un reporte semanal (ICO) por unidad. Sin GPS, sin instalar nada.</p>
       <span class="flotaiq-cta">Conocer FlotaIQ →</span>
     </a>
-
-    <div class="top-search" id="topSearch" hidden></div>
-    <div class="recent-row" id="recentRow" hidden></div>
-
-    <div class="dots" id="homeDots"></div>
 
     <!-- ===== desktop-only: se posicionan por grid-area en la media query ===== -->
     <aside class="side-cats" id="sideCats" aria-label="Categorías"></aside>
@@ -1605,11 +1875,24 @@ html,body{background:#f4f4f2}
 
   <!-- ===== CATEGORIAS ===== -->
   <section class="view" id="v-categorias">
-    <div class="screen-pad">
-      <h2 class="sc-title">CATEGORÍAS</h2>
-      <div id="catList"></div>
-      <h2 class="sc-title" style="margin-top:30px">POR TIPO DE REPUESTO</h2>
+    <div class="screen-pad cx">
+      <header class="cx-hero">
+        <p class="rh-kick">Catálogo</p>
+        <h1>Categorías</h1>
+        <p>Busca por el origen de tu carro o por el tipo de repuesto.</p>
+        <form class="rh-form" id="cxForm" role="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cxQ" type="search" enterkeyhint="search" placeholder="Pieza, marca o número de parte" maxlength="60" autocomplete="off" aria-label="Buscar repuestos"><button type="submit">Buscar</button></form>
+      </header>
+      <h2 class="cx-h">Por origen de tu carro</h2>
+      <div class="cx-origins" id="catList"></div>
+      <h2 class="cx-h">Por tipo de repuesto <small id="pcCount"></small></h2>
       <div class="pc-grid" id="partCatList"></div>
+      <h2 class="cx-h">Marcas de repuestos <a class="cx-more" style="margin:0" href="#/marcas">Ver todas</a></h2>
+      <div class="cx-brands" id="cxBrands"></div>
+      <div class="cx-help">
+        <b>¿No encuentras tu pieza?</b>
+        <p>Dinos qué necesitas y te ayudamos a conseguirla con una tienda verificada.</p>
+        <button type="button" data-sheet="support">Pedir una pieza</button>
+      </div>
       <div class="cat-foot">
         <a class="qbtn" href="#/servicios">Servicios y<br>suscripciones</a>
         <a class="qbtn" href="#/tiendas">Tiendas oficiales</a>
@@ -1813,6 +2096,7 @@ html,body{background:#f4f4f2}
       </div>
     </div>
   </div>
+  <details class="rr-credits"><summary>Créditos de fotos</summary><p>Fotos de Wikimedia Commons, algunas recortadas o volteadas. <a href="https://commons.wikimedia.org/wiki/File:2008-07-23_VW_Golf_crossing_railroad_in_Durham.jpg" target="_blank" rel="noopener">Euro</a>: Ildar Sagdejev (Specious), CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Chevrolet_Silverado_High_Country_2018_(44665133611).jpg" target="_blank" rel="noopener">Americanos</a>: RL GNZLZ from Chile, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_Cross_Hybrid_SEG_(Colombia)_side_view.png" target="_blank" rel="noopener">Chinos / japoneses</a>: Autosdeprimera, CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Actros_1848_BlueTec_5-6.JPG" target="_blank" rel="noopener">Línea pesada</a>: Manecke, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Olejov%C3%BD_filtr_s_t%C4%9Bsn%C4%9Bn%C3%ADm.jpg" target="_blank" rel="noopener">Filtros</a>: Voton.cz autodíly, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Disk_brake_dsc03682.jpg" target="_blank" rel="noopener">Frenos</a>: , CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Wiesmann_Sports_Cars,_Wiesmann_Spyder_Concept_--_2018_--_9574.jpg" target="_blank" rel="noopener">Suspensión</a>: Dietmar Rabich, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W113_230_SL_Motor_0417RM0310.jpg" target="_blank" rel="noopener">Motor</a>: Ermell, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Zahnriemenantriebe.jpg" target="_blank" rel="noopener">Distribución</a>: Walther Flender, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Spark_plug_insulator.jpeg" target="_blank" rel="noopener">Encendido</a>: User:Industry shill, Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gombak_Malaysia_Tyre-repair-shop-01.jpg" target="_blank" rel="noopener">Cauchos</a>: CEphoto, Uwe Aranas, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_BMW_Mini_--_2016_--_5065-71.jpg" target="_blank" rel="noopener">Iluminación</a>: Dietmar Rabich, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Auto_Bertels,_Toyota_GR_Supra_--_2021_--_9574.jpg" target="_blank" rel="noopener">Accesorios</a>: Dietmar Rabich, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Car_repair_garage_in_Brastad.jpg" target="_blank" rel="noopener">Vende</a>: W.carter, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Car_battery_charging_20180405.jpg" target="_blank" rel="noopener">Baterías</a>: Santeri Viinamäki, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:The_Pit_Stop,_Mount_Shasta-02687.jpg" target="_blank" rel="noopener">Aceites</a>: Frank Schulenburg, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Clutch_Kit_(553673775).jpg" target="_blank" rel="noopener">Embrague</a>: dave_7 from Lethbridge, Canada, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Greased_roller_bearing_and_race_2013-07-22_10-12.jpg" target="_blank" rel="noopener">Rodamientos</a>: User:SkyMWard, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Diecast</a>: Tahmid Rubayet Hossan, CC BY 4.0</p></details>
   <div class="dfooter-bottom">
     <span>© 2026 Ruedda Repuestos · parte del ecosistema Ruedda</span>
     <span style="letter-spacing:.08em;opacity:.75">RUEDDA MARKETPLACE C.A. · RIF J-50460850-9</span>
@@ -5199,6 +5483,7 @@ window.addEventListener('hashchange', route);
 /* ---------- 6. RENDER: HOME ---------- */
 function renderSponsors(){
   API.listSponsors().then(function(list){
+  list = list.filter(function(s){ return realImg(s.image_url); });
   document.body.classList.toggle('rr-nospon', !list.length);
   var track = $('#sponTrack'), dots = $('#sponDots');
   track.innerHTML = list.map(function(s){
@@ -5232,9 +5517,9 @@ function renderHomeDots(){
              : target.indexOf('category:') === 0 ? '#/resultados/' + esc(target.slice(9))
              : '#/servicios';
     return '<a class="dot" href="' + href + '">' +
-      '<span class="circ">' + (d.image_url ? '<img src="' + esc(d.image_url) + '" alt="" loading="lazy">'
+      '<span class="circ">' + (dotPhoto(d) ? '<img src="' + esc(dotPhoto(d)) + '" alt="" loading="lazy">'
                                            : '<b class="circ-i" aria-hidden="true">' + catInitial(d.label) + '</b>') + '</span>' +
-      '<span>' + esc(d.label) + '</span></a>';
+      '<span>' + esc(niceName(d.label)) + '</span></a>';
   }).join('');
   });
 }
@@ -5242,10 +5527,11 @@ function renderHomeDots(){
 /* ---------- 7. RENDER: CATEGORIAS ---------- */
 function renderCategories(){
   API.listCategories().then(function(list){
-  $('#catList').innerHTML = list.map(function(c){
-    return photoCard(c, 'cat', '#/resultados/o=' + encodeURIComponent(c.origin));
-  }).join('');
+  var html = list.map(function(c){ return carCard(c, countBy('origin', c.origin)); }).join('');
+  $('#catList').innerHTML = html;
+  var ho = $('#rhOrigins'); if (ho) ho.innerHTML = html;
   });
+  renderBrandChips();
 }
 
 /* Card contenedor de foto. Si hay image_url la usa; si no, cae en un
@@ -5254,20 +5540,20 @@ function renderCategories(){
 function photoCard(c, cls, href){
   var hue = c.hue == null ? 210 : c.hue;
   return '<a class="' + cls + '" href="' + href + '" style="--h:' + hue + '">' +
-    (c.image_url
-      ? '<img src="' + esc(c.image_url) + '" alt="' + esc(c.name) + '" loading="lazy">'
+    ((c.key ? partPhoto(c) : realImg(c.image_url))
+      ? '<img src="' + esc(c.key ? partPhoto(c) : realImg(c.image_url)) + '" alt="' + esc(c.name) + '" loading="lazy">'
       : '<span class="pc-fill"><span class="pc-ghost">' + catInitial(c.name) + '</span></span>') +
     '<span class="pc-scrim"></span>' +
-    '<span class="pc-label">' + esc(c.name) + '</span>' +
+    '<span class="pc-label">' + esc(niceName(c.name)) + '</span>' +
   '</a>';
 }
 
 function renderPartCategories(){
   var el = $('#partCatList'); if (!el) return;
   API.listPartCategories().then(function(list){
-    el.innerHTML = list.map(function(c){
-      return photoCard(c, 'pc-card', '#/resultados/p=' + encodeURIComponent(c.id));
-    }).join('');
+    el.innerHTML = list.map(ptCard).join('');
+    var n = $('#pcCount'); if (n) n.textContent = list.length + ' tipos';
+    var hp = $('#rhParts'); if (hp) hp.innerHTML = list.map(ptCard).join('');
   });
 }
 
@@ -5790,7 +6076,7 @@ function productCard(p){
   var fav = STATE.favorites.indexOf(p.id) !== -1;
   return '<div class="card" data-pid="' + esc(p.id) + '">' +
     '<a href="#/p/' + esc(p.id) + '">' +
-      '<span class="ph">' + ((p.images && p.images[0]) ? '<img src="' + esc(p.images[0]) + '" alt="" loading="lazy">' : '') +
+      '<span class="ph">' + ((p.images && realImg(p.images[0])) ? '<img src="' + esc(p.images[0]) + '" alt="" loading="lazy">' : '') +
       (p.recommended ? '<span class="rec">Marca recomendada</span>' : '') +
       (p.stock === 0 ? '<span class="soldout">Agotado</span>' : '') +
       (p.condition && p.condition !== 'nuevo' ? '<span class="cond-tag">' + esc(CONDITION_LABEL[p.condition] || p.condition) + '</span>' : '') + '</span>' +
@@ -6705,6 +6991,7 @@ SHEETS.misSolicitudes = function(){
 };
 
 function maybeShowMecPopup(){
+  return; // retirado (V247): la tienda no interrumpe con popups de mecánico
   try {
     var today = new Date().toISOString().slice(0, 10);
     if (localStorage.getItem('rr_mecpop_seen') === today) return;
@@ -6740,7 +7027,7 @@ function maybeShowVenderCarroPopup(){
     if (document.body.classList.contains('admin-mode')) return;
     localStorage.setItem('rr_vendercarro_seen', String(now));
     setTimeout(function(){
-      if ((location.hash.replace('#','') === '/' || location.hash === '') && !$('.sheet.on')) SHEETS.venderCarro();
+      if ((location.hash.replace('#','') === '/' || location.hash === '') && !$('.sheet.on') && !document.documentElement.classList.contains('rxi-on')) SHEETS.venderCarro();
     }, 9000);
   } catch (e) { /* localStorage bloqueado: no insiste */ }
 }
@@ -8265,7 +8552,7 @@ var AD_PANELS = {
               (row.image_url ? '<span class="ad-dot-ok" title="tiene foto">●</span>' : '') + '</td></tr>';
         }));
     }
-    $('#adBody').innerHTML =
+    $('#adBody').innerHTML = adminSiteMediaHTML() +
       '<h3 class="ad-h">Categorías por origen <span class="ad-n">' + D.categories.length + '</span></h3>' +
       tabla('categories', D.categories, [{h:'Origen', k:'origin'}]) +
       '<h3 class="ad-h">Tipos de repuesto <span class="ad-n">' + D.part_categories.length + '</span></h3>' +
@@ -8448,7 +8735,7 @@ function adminSetImage(table, id){
   var row = (window.DB[table] || []).filter(function(x){ return x.id === id; })[0];
   if (!row) return;
   openSheet('<h2>Foto de ' + esc(row.name || row.label) + '</h2>' +
-    '<p class="lead">Sube una imagen desde tu computadora. Mientras no subas una, la tarjeta muestra el fondo de color.</p>' +
+    '<p class="lead">Sube una imagen desde tu computadora. Mientras no subas una, la tienda usa la foto original de Ruedda' + (table === 'categories' ? ' (el carro de perfil). Para que se vea igual, sube un PNG o WEBP del carro de lado, sin fondo.' : '.') + '</p>' +
     '<div class="field"><label for="im_file">Imagen</label>' +
       '<input class="inp" id="im_file" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></div>' +
     '<p class="hint-sm" id="im_upstate"></p>' +
@@ -10411,6 +10698,7 @@ function boot(){
       ]);
     })
     .then(function(){
+      loadSiteMedia();
       renderSponsors();
       renderHomeDots();
       renderCategories();
@@ -10446,6 +10734,188 @@ function boot(){
       route();
     });
 }
+
+/* =====================================================================
+   V247 RETAIL: fotos reales por defecto, carros de perfil, entrada,
+   fotos del sitio editables desde admin (tabla site_media, sql/19).
+   ===================================================================== */
+/* las fotos de prueba (picsum) nunca se muestran: se usa la foto real de Ruedda */
+var NICE_NAMES = { 'Linea pesada':'Línea pesada', 'Suspension':'Suspensión', 'Distribucion':'Distribución', 'Encendido / Electrico':'Encendido / Eléctrico',
+  'Baterias':'Baterías', 'Iluminacion':'Iluminación', 'Chinos / Japoneses':'Chinos / japoneses' };
+function niceName(n){ return NICE_NAMES[n] || n; }
+function realImg(u){ return u && !/picsum\.photos/i.test(String(u)) ? String(u) : ''; }
+var PC_PHOTO_KEYS = ['filtros','frenos','suspension','motor','embrague','rodamientos','distribucion','encendido','cauchos','baterias','iluminacion','aceites','accesorios','diecast'];
+function dotPhoto(d){
+  var u = realImg(d.image_url); if (u) return u;
+  var tg = String(d.target || '');
+  if (tg.indexOf('part:') === 0) {
+    var pc = (window.DB.part_categories || []).filter(function(x){ return x.id === tg.slice(5); })[0];
+    if (pc) return partPhoto(pc);
+  }
+  return '';
+}
+function partPhoto(c){
+  var u = realImg(c.image_url); if (u) return u;
+  return PC_PHOTO_KEYS.indexOf(c.key) !== -1 ? '/repuestos/media/cat/' + c.key + '.jpg' : '';
+}
+var ORIGIN_INFO = {
+  euro:      { k:'Europeos',  b:'Volkswagen, BMW, Mercedes-Benz, Peugeot, Renault, Fiat' },
+  americano: { k:'Americanos', b:'Chevrolet, Ford, Jeep, Dodge, Chrysler' },
+  asiatico:  { k:'Asiáticos', b:'Toyota, Chery, Hyundai, Kia, Mitsubishi, Nissan' },
+  pesada:    { k:'Carga y trabajo', b:'Camiones, autobuses y maquinaria' }
+};
+function originCar(c){
+  return realImg(c.image_url) || (ORIGIN_INFO[c.origin] ? '/repuestos/media/car/' + c.origin + '.webp' : '');
+}
+function carCard(c, count){
+  var inf = ORIGIN_INFO[c.origin] || { k:'Origen', b:'' };
+  var img = originCar(c);
+  return '<a class="car-card" data-o="' + esc(c.origin) + '" href="#/resultados/o=' + encodeURIComponent(c.origin) + '">' +
+    '<span class="cc-t"><span class="cc-k">' + esc(inf.k) + '</span><h3>' + esc(niceName(c.name)) + '</h3>' +
+      (inf.b ? '<span class="cc-b" style="display:block">' + esc(inf.b) + '</span>' : '') +
+      (count ? '<span class="cc-n">' + count + (count === 1 ? ' repuesto publicado' : ' repuestos publicados') + '</span>' : '') + '</span>' +
+    (img ? '<img class="cc-img" src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '') +
+    '<span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+  '</a>';
+}
+function ptCard(c){
+  var img = partPhoto(c);
+  return '<a class="pt-card" href="#/resultados/p=' + encodeURIComponent(c.id) + '">' +
+    (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '') +
+    '<span>' + esc(niceName(c.name)) + '</span></a>';
+}
+function countBy(field, val){
+  try { return (window.DB.products || []).filter(function(p){ return p[field] === val && (!p.status || p.status === 'published'); }).length; }
+  catch (e) { return 0; }
+}
+function renderBrandChips(){
+  var el = $('#cxBrands'); if (!el) return;
+  API.listBrands().then(function(all){
+    var seen = {}, out = [];
+    all.forEach(function(b){
+      if (b.kind === 'diecast' || b.category === 'diecast' || seen[b.name]) return;
+      seen[b.name] = 1; out.push(b);
+    });
+    out.sort(function(a, b){ return (b.oficial ? 1 : 0) - (a.oficial ? 1 : 0); });
+    el.innerHTML = out.slice(0, 18).map(function(b){
+      return '<a href="javascript:void(0)" data-brand="' + esc(b.name) + '">' + esc(b.name) + '</a>';
+    }).join('');
+  });
+}
+
+/* ---------- fotos del sitio (admin → Catálogo → Fotos del sitio) ---------- */
+var SITE_MEDIA_DEF = {
+  intro:   { label:'Entrada (celular)',     hint:'Vertical, mínimo 1080 × 1350', url:'/repuestos/media/hero-m.jpg' },
+  intro_d: { label:'Entrada (computadora)', hint:'Horizontal, mínimo 1600 × 1000', url:'/repuestos/media/hero.jpg' },
+  how1:    { label:'Cómo funciona · 1',     hint:'Vertical', url:'/repuestos/media/v1.jpg' },
+  how2:    { label:'Cómo funciona · 2',     hint:'Vertical', url:'/repuestos/media/v2.jpg' },
+  how3:    { label:'Cómo funciona · 3',     hint:'Vertical', url:'/repuestos/media/v3.jpg' },
+  sell:    { label:'Banda "Vende tus repuestos"', hint:'Horizontal, mínimo 1200 × 750', url:'/repuestos/media/cat/taller.jpg' }
+};
+var SITE_MEDIA = {};
+function siteImg(k){ return realImg(SITE_MEDIA[k]) || (SITE_MEDIA_DEF[k] ? SITE_MEDIA_DEF[k].url : ''); }
+function applySiteMedia(){
+  $$('[data-sm]').forEach(function(img){
+    var u = siteImg(img.getAttribute('data-sm'));
+    if (u && img.getAttribute('src') !== u) img.src = u;
+  });
+}
+function loadSiteMedia(){
+  if (typeof sb === 'undefined' || !sb || !sb.from) return Promise.resolve();
+  return sb.from('site_media').select('key,url').then(function(r){
+    if (r.error) return; // sin la tabla (sql/19 pendiente) quedan las fotos originales
+    SITE_MEDIA = {};
+    (r.data || []).forEach(function(x){ if (x.url) SITE_MEDIA[x.key] = x.url; });
+    try { localStorage.setItem('rr_sm', JSON.stringify(SITE_MEDIA)); } catch (e) {}
+    applySiteMedia();
+  }, function(){});
+}
+function adminSiteMediaHTML(){
+  return '<h3 class="ad-h">Fotos del sitio <span class="ad-n">' + Object.keys(SITE_MEDIA_DEF).length + '</span></h3>' +
+    '<div class="ad-sm">' + Object.keys(SITE_MEDIA_DEF).map(function(k){
+      var d = SITE_MEDIA_DEF[k], own = !!realImg(SITE_MEDIA[k]);
+      return '<div class="ad-sm-it"><img src="' + esc(siteImg(k)) + '" alt="" loading="lazy"><div>' +
+        '<b>' + esc(d.label) + '</b><span>' + esc(d.hint) + (own ? ' · foto propia' : ' · foto original') + '</span>' +
+        adBtn('Cambiar foto', 'data-adsm="' + k + '"') + (own ? adBtn('Usar la original', 'data-adsmreset="' + k + '"') : '') +
+      '</div></div>';
+    }).join('') + '</div>' +
+    '<p class="ad-note">Las categorías sin foto propia usan las fotos reales de Ruedda. Lo que subas aquí sale en la tienda al instante.</p>';
+}
+function adminSetSiteMedia(k){
+  var d = SITE_MEDIA_DEF[k]; if (!d) return;
+  openSheet('<h2>' + esc(d.label) + '</h2><p class="lead">' + esc(d.hint) + '. JPG o WEBP, idealmente menos de 600 KB.</p>' +
+    '<div class="field"><label for="sm_file">Imagen</label>' +
+    '<input class="inp" id="sm_file" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></div>' +
+    '<p class="hint-sm" id="sm_state"></p>');
+  $('#sm_file').onchange = function(){
+    var file = this.files[0]; if (!file) return;
+    $('#sm_state').textContent = 'Subiendo...';
+    var ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    var path = 'site/' + k + '-' + Date.now() + '.' + ext;
+    sb.storage.from('rr-catalogo').upload(path, file, { upsert: true }).then(function(res){
+      if (res.error) { $('#sm_state').textContent = 'No se pudo subir: ' + res.error.message; return; }
+      var url = sb.storage.from('rr-catalogo').getPublicUrl(path).data.publicUrl;
+      sb.from('site_media').upsert({ key: k, url: url, updated_at: new Date().toISOString() }).then(function(r){
+        if (r.error) { $('#sm_state').textContent = /site_media/.test(r.error.message) ? 'Falta correr sql/19_FOTOS.sql en Supabase.' : 'No se pudo guardar: ' + r.error.message; return; }
+        SITE_MEDIA[k] = url; try { localStorage.setItem('rr_sm', JSON.stringify(SITE_MEDIA)); } catch (e) {}
+        applySiteMedia(); closeSheet(); adminRefresh('Foto del sitio actualizada');
+      });
+    });
+  };
+}
+function adminResetSiteMedia(k){
+  adminConfirm('¿Volver a la foto original?', function(){
+    sb.from('site_media').delete().eq('key', k).then(function(r){
+      if (r.error) return toast(r.error.message);
+      delete SITE_MEDIA[k]; try { localStorage.setItem('rr_sm', JSON.stringify(SITE_MEDIA)); } catch (e) {}
+      applySiteMedia(); adminRefresh('Foto original restaurada');
+    });
+  });
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest && e.target.closest('[data-adsm],[data-adsmreset]'); if (!t || !isAdmin()) return;
+  if (t.dataset.adsm) adminSetSiteMedia(t.dataset.adsm); else adminResetSiteMedia(t.dataset.adsmreset);
+});
+
+/* ---------- entrada ---------- */
+function rxIntroLeave(after){
+  var el = $('#rxIntro');
+  try { sessionStorage.setItem('rr_intro', '1'); } catch (e) {}
+  if (!el || el.classList.contains('out')) { if (after) after(); return; }
+  el.classList.add('out');
+  var fr = $('#frame'); if (fr) { fr.classList.remove('rx-enter'); void fr.offsetWidth; fr.classList.add('rx-enter'); }
+  setTimeout(function(){
+    document.documentElement.classList.remove('rxi-on');
+    window.scrollTo(0, 0);
+    el.remove();
+    if (after) after();
+  }, 560);
+}
+(function(){
+  var go = $('#rxiGo'), lg = $('#rxiLogin'), ct = $('#rxiCats');
+  if (go) go.onclick = function(){ rxIntroLeave(); };
+  if (lg) lg.onclick = function(){ rxIntroLeave(function(){ openAccountDesktop(); }); };
+  if (ct) ct.onclick = function(e){ e.preventDefault(); rxIntroLeave(function(){ location.hash = '#/categorias'; }); };
+  // si se navega mientras está la entrada (p. ej. un enlace interno), se va sola
+  window.addEventListener('hashchange', function(){ if ($('#rxIntro')) rxIntroLeave(); });
+  function search(form, input){
+    var f = $(form); if (!f) return;
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = cleanText($(input).value, 60);
+      if (!v) { $(input).focus(); return toast('Escribe una pieza, marca o número de parte.'); }
+      $(input).blur(); goFilter({ q: v });
+    });
+  }
+  search('#rhForm', '#rhQ'); search('#cxForm', '#cxQ');
+  var car = $('#rhCar'); if (car) car.onclick = function(){ var b = $('#myCarBtn'); if (b) b.click(); };
+  var adv = $('#rhAdv'); if (adv) adv.onclick = function(){
+    var f = $('#v-home > .filter'); if (!f) return;
+    var on = f.classList.toggle('rh-open'); adv.classList.toggle('on', on);
+    if (on) { var ex = $('#fExtra'); if (ex) ex.classList.add('on'); setTimeout(function(){ var p = $('#fParte'); if (p) p.focus(); }, 60); }
+  };
+})();
+applySiteMedia();
 
 boot();
 </script>
