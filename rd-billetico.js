@@ -52,6 +52,15 @@
     '.rd-bm-go{margin-top:18px;width:100%;height:52px;border-radius:26px;border:0;background:#03E3AB;color:#02251c;font:600 15px OpenSauceOne,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}',
     '.rd-bm-go img{width:22px;height:22px}',
     '.rd-bm-nt{margin:12px 4px 0;text-align:center;font-size:11.5px;line-height:1.5;color:var(--muted,#888)}',
+    '.rd-bm-pop{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:6px;border:1px solid #e3e3e0;background:#f6f6f4;color:#0b0b0b;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.rd-bm-pop img{width:30px;height:30px;flex:0 0 30px}',
+    '.rd-bm-pop b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}',
+    '.rd-bm-pop small{display:block;margin-top:2px;font-size:12px;color:#666}',
+    '.rd-bm-pop i{margin-left:auto;font-style:normal;font-size:18px;color:#999}',
+    '.rd-bm-pill{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:99980;transform:translate(-50%,20px);opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);',
+    'display:flex;align-items:center;gap:9px;height:46px;padding:0 18px 0 8px;border-radius:23px;border:0;background:#fff;color:#0b0b0b;font:700 13.5px OpenSauceOne,-apple-system,sans-serif;white-space:nowrap;box-shadow:0 14px 36px -10px rgba(0,0,0,.5);cursor:pointer}',
+    '.rd-bm-pill.on{opacity:1;transform:translate(-50%,0)}',
+    '.rd-bm-pill img{width:30px;height:30px}',
     '.rd-bm-x{display:block;margin:6px auto 0;background:none;border:0;color:var(--muted,#888);font:500 13px OpenSauceOne,sans-serif;padding:8px;cursor:pointer}'
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -138,5 +147,41 @@
     new MutationObserver(decorar).observe(box, { childList: true, subtree: true });
     decorar();
   }
+
+  /* al tocar el corazón de un carro: la opción de Billetico aparece en el aviso de "guardado" */
+  function ofrecer(id){
+    var l = listing(id); if (!l || !(Number(l.precio_usd || l.price) > 0)) return;
+    var pops = document.querySelectorAll('.rdp:not(.out)'), pop = null;
+    for (var i = pops.length - 1; i >= 0; i--) if (/guardado/i.test(pops[i].textContent) && pops[i].querySelector('.rdp-btn[data-a="fav"]')) { pop = pops[i]; break; }
+    var m = precio12(l);
+    if (pop && !pop.querySelector('.rd-bm-pop')) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'rd-bm-pop';
+      b.innerHTML = '<img src="/assets/billetico-mark.png" alt=""><span><b>Hazlo tu meta en Billetico</b><small>' + money(m) + ' al mes y lo tienes en 1 año</small></span><i>›</i>';
+      b.addEventListener('click', function(e){ e.stopPropagation(); var x = pop.querySelector('.rdp-x'); if (x) x.click(); hoja(l); });
+      pop.querySelector('.rdp-btn[data-a="fav"]').insertAdjacentElement('afterend', b);
+      return;
+    }
+    var old = document.querySelector('.rd-bm-pill'); if (old) old.remove();
+    var p = document.createElement('button'); p.type = 'button'; p.className = 'rd-bm-pill';
+    p.innerHTML = '<img src="/assets/billetico-mark.png" alt="">Hazlo tu meta · ' + money(m) + '/mes';
+    document.body.appendChild(p);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ p.classList.add('on'); }); });
+    var t = setTimeout(quitar, 6000);
+    function quitar(){ clearTimeout(t); p.classList.remove('on'); setTimeout(function(){ p.remove(); }, 300); }
+    p.addEventListener('click', function(){ quitar(); hoja(l); });
+  }
+  function precio12(l){ return Number(l.precio_usd || l.price || 0) / 12; }
+  function envolver(){
+    if (typeof window._persistFav !== 'function') return setTimeout(envolver, 500);
+    if (window._persistFav.__bm) return;
+    var orig = window._persistFav;
+    var w = function(key, add){
+      var r = orig.apply(this, arguments);
+      try { if (add && /^mkt-/.test(String(key))) { var id = String(key).slice(4); setTimeout(function(){ ofrecer(id); }, 120); } } catch (e) {}
+      return r;
+    };
+    w.__bm = true; window._persistFav = w;
+  }
+  envolver();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enganchar); else enganchar();
 })();
