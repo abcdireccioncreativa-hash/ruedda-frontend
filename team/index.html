@@ -169,6 +169,13 @@ footer{margin-top:clamp(120px,14vw,180px);border-top:1px solid var(--line)}
   .ex{flex-direction:column-reverse;align-items:stretch}
   .ex .bt{justify-content:center}
 }
+/* aplicaciones cerradas: aviso encima del formulario, que queda velado debajo */
+.cz{position:relative;z-index:2;margin:48px auto 0;max-width:520px;padding:36px 32px 34px;border-radius:16px;background:rgba(18,18,20,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.55);text-align:center}
+.cz-f{width:64px;height:68px;margin:0 auto 22px;color:#fff}
+.cz h3{font-size:28px;font-weight:500;letter-spacing:-.035em}
+.cz p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mute)}
+.fm-x{margin-top:-180px;max-height:560px;overflow:hidden;filter:blur(5px);opacity:.4;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+@media (max-width:640px){.cz{padding:30px 22px 28px}.cz h3{font-size:24px}.fm-x{margin-top:-160px;max-height:440px}}
 </style>
 </head>
 <body>
@@ -211,9 +218,14 @@ footer{margin-top:clamp(120px,14vw,180px);border-top:1px solid var(--line)}
 
   <section class="sec w" id="aplicar">
     <h2 class="rv">Cuéntanos quién eres.</h2>
-    <p class="sub rv">Los campos con <span style="color:var(--y)">*</span> son obligatorios. Lo que escribas se guarda en este dispositivo mientras llenas.</p>
+    <p class="sub rv" hidden>Los campos con <span style="color:var(--y)">*</span> son obligatorios. Lo que escribas se guarda en este dispositivo mientras llenas.</p>
 
-    <div class="fm" id="fm">
+    <div class="cz" role="status">
+      <div class="cz-f" id="czf" aria-hidden="true"></div>
+      <h3>Aplicaciones cerradas.</h3>
+      <p>Gracias a todos los que aplicaron. Estamos revisando cada respuesta entre los tres socios; si es contigo, te escribimos por el contacto que dejaste.</p>
+    </div>
+    <div class="fm fm-x" id="fm" inert aria-hidden="true">
       <aside class="fm-n" aria-label="Partes del formulario">
         <ol>
           <li><a href="#p1" class="on">Lo esencial <small>9</small></a></li>
@@ -368,6 +380,21 @@ footer{margin-top:clamp(120px,14vw,180px);border-top:1px solid var(--line)}
   <small>© 2026 Ruedda · Caracas, Venezuela</small>
 </div></footer>
 
+<script>
+// Bandera Ruedda ondeando (mismo trazo que _rdWaveFlag de la app), blanca.
+(function(){var el=document.getElementById('czf');if(!el)return;
+var L=[[110,25,120,90,1],[0,115,110,100,.82],[230,115,120,100,.82],[110,215,120,90,.9],[230,300,120,100,.78]],SW=2,P=Math.PI;
+function wy(x,t){return 1.7*(10*Math.sin(x*.012-P/4*SW*t)+3*Math.sin(x*.025-P/2*SW*t+1.3))}
+function pp(x0,y0,w,h,t){var x1=x0+w,y1=y0+h,mx=(x0+x1)/2,a=wy(x0,t),b=wy(x1,t),m=wy(mx,t),tl=y0+a,tr=y0+b,tm=y0+m,bl=y1+a,br=y1+b,bm=y1+m;
+return 'M'+x0+' '+tl+' Q'+mx+' '+(2*tm-(tl+tr)/2)+' '+x1+' '+tr+' L'+x1+' '+br+' Q'+mx+' '+(2*bm-(bl+br)/2)+' '+x0+' '+bl+' Z'}
+var NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-20 0 400 420');s.setAttribute('width','100%');s.setAttribute('height','100%');
+var g=document.createElementNS(NS,'g');g.style.transformOrigin='180px 200px';s.appendChild(g);
+var ps=L.map(function(p){var e=document.createElementNS(NS,'path');e.setAttribute('fill','currentColor');e.setAttribute('fill-opacity',p[4]);g.appendChild(e);return e});el.appendChild(s);
+function paint(t){L.forEach(function(p,i){ps[i].setAttribute('d',pp(p[0],p[1],p[2],p[3],t))});g.style.transform='rotate('+Math.sin(t*P/4*SW)*1.4+'deg)'}
+paint(0);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var st=null,last=0,vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(el);
+function fr(n){if(st==null){st=n;last=n}if(vis&&n-last>=1000/30){last=n;paint(((n-st)/1000)%8)}requestAnimationFrame(fr)}requestAnimationFrame(fr)})();
+</script>
 <script>
 (function(){
   var f=document.getElementById('f'), K='rd_team_v1';
