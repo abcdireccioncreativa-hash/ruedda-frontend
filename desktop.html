@@ -1629,6 +1629,20 @@ html[data-theme="light"] .rd-dtheme-th{transform:none;background:#fff;box-shadow
   .landing-hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(var(--rd-green-rgb),.04) 0%,transparent 65%)}
   .landing-visual{position:relative;width:90%;max-width:580px;padding:40px 0}
   .landing-float-badge{position:absolute;bottom:60px;right:20px;background:var(--gc2);backdrop-filter:blur(16px);border:1px solid var(--w10);border-radius:14px;padding:14px 18px;min-width:170px}
+  /* [2026-12-04] portada en vivo: punto que late, cifras reales y la subasta que cierra primero, con su cuenta regresiva */
+  .lh-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:9px;vertical-align:1px;animation:lhPulse 1.8s ease-out infinite}
+  @keyframes lhPulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}100%{box-shadow:0 0 0 9px rgba(61,220,132,0)}}
+  .lh-live{display:flex;gap:22px;margin:-22px 0 34px;font-size:13px;color:var(--w50)}
+  .lh-live b{display:block;font-size:22px;font-weight:800;letter-spacing:-.6px;color:var(--w85);font-variant-numeric:tabular-nums;line-height:1.1}
+  .lh-badge{font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:230px;max-width:280px;transition:transform .25s ease,opacity .35s ease,border-color .2s}
+  .lh-badge:hover{transform:translateY(-3px);border-color:var(--w25)}
+  .lh-badge.lh-out{opacity:0;transform:translateY(6px)}
+  .lh-k{display:flex;align-items:center;font-size:10px;font-weight:700;color:var(--w45);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+  .lh-k .lh-dot{width:6px;height:6px;margin-right:7px;vertical-align:0}
+  .lh-t{font-size:13px;font-weight:600;color:var(--w70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lh-p{font-size:22px;font-weight:800;letter-spacing:-.6px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .lh-m{font-size:12px;color:var(--w45);margin-top:3px;font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){.lh-dot{animation:none}}
   .landing-footer{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-top:1px solid var(--w6);flex-shrink:0}
   .landing-footer-link{font-size:12px;color:var(--w30);cursor:pointer;transition:color .15s}
   .landing-footer-link:hover{color:var(--w70)}
@@ -2875,9 +2889,10 @@ html[data-theme="light"] .marcas-hero{background:#fff;border-bottom:1px solid rg
   <!-- HERO -->
   <div class="landing-hero">
     <div class="landing-hero-left">
-      <div class="landing-hero-eyebrow">venezuela · 2025</div>
-      <h1 class="landing-hero-title">El marketplace<br>automotriz que<br><span class="landing-hero-muted">Venezuela</span><br>necesitaba.</h1>
+      <div class="landing-hero-eyebrow"><i class="lh-dot"></i>venezuela · en vivo</div>
+      <h1 class="landing-hero-title">El mercado<br>de vehículos<br>de <span class="landing-hero-muted">Venezuela.</span></h1>
       <p class="landing-hero-sub">Compra, vende y <strong>subasta</strong> carros<br>con transparencia, en tiempo real.</p>
+      <div class="lh-live" id="lh-live" hidden></div>
       <div class="landing-ctas">
         <button class="landing-cta-primary" onclick="enterApp()">
           <div>
@@ -2974,11 +2989,12 @@ html[data-theme="light"] .marcas-hero{background:#fff;border-bottom:1px solid rg
           <path d="M110 255 Q290 245 500 252" stroke="var(--w7)" stroke-width="1"/>
         </svg>
         <!-- floating badge -->
-        <div class="landing-float-badge">
-          <div style="font-size:10px;font-weight:700;color:var(--w40);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">subasta activa</div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:-.4px">$43.000</div>
-          <div style="font-size:12px;color:var(--w45);margin-top:2px">7 ofertas · 22h restantes</div>
-        </div>
+        <button type="button" class="landing-float-badge lh-badge" id="lh-badge" hidden>
+          <div class="lh-k"><i class="lh-dot"></i><span id="lh-k"></span></div>
+          <div class="lh-t" id="lh-t"></div>
+          <div class="lh-p" id="lh-p"></div>
+          <div class="lh-m" id="lh-m"></div>
+        </button>
       </div>
     </div>
   </div>
@@ -8952,6 +8968,54 @@ async function renderLandingPortada(retriesLeft){
     if(retriesLeft>0) setTimeout(()=>renderLandingPortada(retriesLeft-1),1500);
   }
 }
+/* [2026-12-04] portada en vivo: cifras reales del market y la subasta que cierra primero.
+   Lee AUCTIONS y MARKET_LISTINGS (los llena la app al arrancar). Si no hay datos, no muestra nada inventado. */
+(function(){
+  var rot=0, cur=null, tick=0, tries=0;
+  function money(n){ return '$'+Math.round(n||0).toLocaleString('es-VE'); }
+  function left(ms){ if(ms<=0) return 'cerrando'; var s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60, p=function(v){return String(v).padStart(2,'0');};
+    return d>0? d+'d '+p(h)+'h '+p(m)+'m' : p(h)+':'+p(m)+':'+p(x); }
+  function lista(){ try{ return (typeof AUCTIONS!=='undefined'?AUCTIONS:[]).filter(function(a){ return a&&!a.programada&&a.endTime>Date.now(); }).sort(function(a,b){ return a.endTime-b.endTime; }).slice(0,4); }catch(e){ return []; } }
+  function venta(){ try{ var l=(typeof MARKET_LISTINGS!=='undefined'?MARKET_LISTINGS:[]).filter(function(m){ return m&&!m.vendido&&m.price>0; }); var d=l.filter(function(m){return m.destacado;}); return (d.length>=3?d:l).slice(0,6).map(function(m){ return {mkt:true,id:m.id,title:m.title,currentBid:m.price,loc:m.location,views:m.viewCount}; }); }catch(e){ return []; } }
+  function fuente(){ var l=lista(); return l.length?l:venta(); }
+  function pinta(){
+    var b=document.getElementById('lh-badge'); if(!b) return;
+    if(!cur){ b.hidden=true; return; }
+    document.getElementById('lh-k').textContent=cur.mkt?'en venta ahora':'subasta en vivo';
+    document.getElementById('lh-t').textContent=cur.title||'';
+    document.getElementById('lh-p').textContent=money(cur.currentBid);
+    if(cur.mkt){ document.getElementById('lh-m').textContent=[cur.loc,cur.views?cur.views.toLocaleString('es-VE')+' vistas':''].filter(Boolean).join(' · ')||'ver en el market'; b.hidden=false; return; }
+    var n=cur.bidCount||0;
+    document.getElementById('lh-m').textContent=(n? n+' oferta'+(n===1?'':'s')+' · ' : 'sin ofertas aún · ')+'cierra en '+left(cur.endTime-Date.now());
+    b.hidden=false;
+  }
+  function cifras(){
+    var el=document.getElementById('lh-live'); if(!el) return;
+    var nm=0, na=0; try{ nm=(typeof MARKET_LISTINGS!=='undefined'?MARKET_LISTINGS.filter(function(m){return m&&!m.vendido;}).length:0); na=lista().length?(typeof AUCTIONS!=='undefined'?AUCTIONS.filter(function(a){return a&&!a.programada&&a.endTime>Date.now();}).length:0):0; }catch(e){}
+    var nv=0; try{ (typeof MARKET_LISTINGS!=='undefined'?MARKET_LISTINGS:[]).forEach(function(m){ if(m&&!m.vendido) nv+=(+m.viewCount||0); }); }catch(e){}
+    if(!nm&&!na){ el.hidden=true; return; }
+    el.innerHTML=(nm?'<div><b>'+nm.toLocaleString('es-VE')+'</b>carros a la venta</div>':'')+(nv>=100?'<div><b>'+nv.toLocaleString('es-VE')+'</b>vistas en el market</div>':'')+(na?'<div><b>'+na+'</b>subasta'+(na===1?'':'s')+' en vivo</div>':'');
+    el.hidden=false;
+  }
+  function siguiente(){
+    var l=fuente(); if(!l.length){ cur=null; pinta(); return; }
+    var b=document.getElementById('lh-badge');
+    var n=l[rot++%l.length];
+    if(b&&!b.hidden&&cur&&n.id!==cur.id){ b.classList.add('lh-out'); setTimeout(function(){ cur=n; pinta(); b.classList.remove('lh-out'); },320); }
+    else { cur=n; pinta(); }
+  }
+  function arranca(){
+    var b=document.getElementById('lh-badge');
+    if(b) b.addEventListener('click',function(){ if(!cur) return; try{ enterApp(); if(cur.mkt) openMarketDetail(cur.id); else openDetail(cur.id); }catch(e){} });
+    var espera=setInterval(function(){
+      tries++; cifras();
+      if(fuente().length){ clearInterval(espera); setTimeout(function(){ cifras(); siguiente(); setInterval(siguiente,6000); },lista().length?0:1500); }
+      else if(tries>40) clearInterval(espera);
+    },500);
+    setInterval(function(){ if(document.hidden) return; if(cur) pinta(); if(++tick%10===0) cifras(); },1000);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',arranca); else arranca();
+})();
 function _landingPortadaSetPhoto(url){
   // [perf] las fotos que sube el admin (PNG de hasta 8 MB) pasan por el mismo redimensionado de Supabase Pro que las de los carros
   url=_tImg(url,{width:960});
