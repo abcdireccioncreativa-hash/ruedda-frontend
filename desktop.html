@@ -1630,19 +1630,33 @@ html[data-theme="light"] .rd-dtheme-th{transform:none;background:#fff;box-shadow
   .landing-visual{position:relative;width:90%;max-width:580px;padding:40px 0}
   .landing-float-badge{position:absolute;bottom:60px;right:20px;background:var(--gc2);backdrop-filter:blur(16px);border:1px solid var(--w10);border-radius:14px;padding:14px 18px;min-width:170px}
   /* [2026-12-04] portada en vivo: punto que late, cifras reales y la subasta que cierra primero, con su cuenta regresiva */
-  .lh-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:9px;vertical-align:1px;animation:lhPulse 1.8s ease-out infinite}
-  @keyframes lhPulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}100%{box-shadow:0 0 0 9px rgba(61,220,132,0)}}
   .lh-live{display:flex;gap:22px;margin:-22px 0 34px;font-size:13px;color:var(--w50)}
   .lh-live b{display:block;font-size:22px;font-weight:800;letter-spacing:-.6px;color:var(--w85);font-variant-numeric:tabular-nums;line-height:1.1}
   .lh-badge{font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:230px;max-width:280px;transition:transform .25s ease,opacity .35s ease,border-color .2s}
   .lh-badge:hover{transform:translateY(-3px);border-color:var(--w25)}
   .lh-badge.lh-out{opacity:0;transform:translateY(6px)}
   .lh-k{display:flex;align-items:center;font-size:10px;font-weight:700;color:var(--w45);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
-  .lh-k .lh-dot{width:6px;height:6px;margin-right:7px;vertical-align:0}
   .lh-t{font-size:13px;font-weight:600;color:var(--w70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lh-p{font-size:22px;font-weight:800;letter-spacing:-.6px;margin-top:2px;font-variant-numeric:tabular-nums}
   .lh-m{font-size:12px;color:var(--w45);margin-top:3px;font-variant-numeric:tabular-nums}
-  @media (prefers-reduced-motion:reduce){.lh-dot{animation:none}}
+  /* [2026-12-04 v2] portada sobria: titular un color, Open Sauce -0,04em; botones gemelos (mismo alto, radio y tipo) */
+  .landing-hero-title{font-family:var(--font);font-weight:500;letter-spacing:-.04em;line-height:1.02;font-size:clamp(44px,5vw,72px);margin-bottom:26px}
+  .landing-hero-sub{letter-spacing:-.01em;margin-bottom:34px}
+  .lh-live{margin:-8px 0 36px;gap:36px}
+  .lh-live b{font-weight:500;letter-spacing:-.04em;font-size:26px}
+  .landing-ctas{max-width:340px;gap:10px}
+  .landing-cta-primary,.landing-cta-secondary{height:54px;padding:0 24px 0 26px;border-radius:100px;font-family:var(--font);font-size:15px;font-weight:500;letter-spacing:-.01em;box-shadow:none;transition:background .2s,border-color .2s,color .2s}
+  .landing-cta-primary{background:var(--white);color:var(--bg);border:1px solid var(--white)}
+  .landing-cta-primary>div>div:first-child{font-size:15px!important;font-weight:500!important}
+  .landing-cta-primary svg{opacity:1!important}
+  #landing-cta-sub{display:none}
+  .landing-cta-primary:hover{background:var(--w85);border-color:var(--w85);box-shadow:none}
+  .landing-cta-secondary{display:flex;align-items:center;background:transparent;color:var(--white);border:1px solid var(--w20)}
+  .landing-cta-secondary:hover{background:var(--w5);border-color:var(--w40);box-shadow:none}
+  .lh-badge{border-radius:12px;padding:14px 18px}
+  .lh-k{letter-spacing:.14em;font-weight:500;color:var(--w45)}
+  .lh-p{font-weight:500;letter-spacing:-.04em;font-size:24px}
+  .lh-t{font-weight:500}
   .landing-footer{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-top:1px solid var(--w6);flex-shrink:0}
   .landing-footer-link{font-size:12px;color:var(--w30);cursor:pointer;transition:color .15s}
   .landing-footer-link:hover{color:var(--w70)}
@@ -2889,8 +2903,7 @@ html[data-theme="light"] .marcas-hero{background:#fff;border-bottom:1px solid rg
   <!-- HERO -->
   <div class="landing-hero">
     <div class="landing-hero-left">
-      <div class="landing-hero-eyebrow"><i class="lh-dot"></i>venezuela · en vivo</div>
-      <h1 class="landing-hero-title">El mercado<br>de vehículos<br>de <span class="landing-hero-muted">Venezuela.</span></h1>
+      <h1 class="landing-hero-title">El mercado<br>de vehículos<br>de Venezuela.</h1>
       <p class="landing-hero-sub">Compra, vende y <strong>subasta</strong> carros<br>con transparencia, en tiempo real.</p>
       <div class="lh-live" id="lh-live" hidden></div>
       <div class="landing-ctas">
@@ -2990,7 +3003,7 @@ html[data-theme="light"] .marcas-hero{background:#fff;border-bottom:1px solid rg
         </svg>
         <!-- floating badge -->
         <button type="button" class="landing-float-badge lh-badge" id="lh-badge" hidden>
-          <div class="lh-k"><i class="lh-dot"></i><span id="lh-k"></span></div>
+          <div class="lh-k" id="lh-k"></div>
           <div class="lh-t" id="lh-t"></div>
           <div class="lh-p" id="lh-p"></div>
           <div class="lh-m" id="lh-m"></div>
