@@ -756,6 +756,13 @@ html:not([data-theme="light"]) .btn-vender:active{background:#e8e8e8}
 .mkt-hub-btn svg,.mkt-hub-btn img{width:21px;height:21px;display:block} /* [RC] historias/partners/store nivelados a la misma línea */
 .mkt-hub-btn span{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:.1px}
 .mkt-hub-btn:active{opacity:.55}
+/* [2026-12-04] accesos debajo del título "market": píldoras de vidrio en fila */
+.mkt-row-left .mkt-hub-actions{flex-wrap:wrap;gap:8px;margin-top:18px}
+.mkt-row-left .mkt-hub-btn{flex-direction:row;gap:8px;height:38px;padding:0 16px 0 12px;border-radius:100px;background:var(--w6);border:1px solid var(--w10);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .18s,border-color .18s}
+.mkt-row-left .mkt-hub-btn:hover{background:var(--w10);border-color:var(--w20)}
+.mkt-row-left .mkt-hub-btn svg,.mkt-row-left .mkt-hub-btn img{width:17px;height:17px}
+.mkt-row-left .mkt-hub-btn span{font-size:13px;font-weight:500;color:var(--w85);letter-spacing:-.01em}
+.mkt-row-left .mkt-hub-btn #story-badge{top:7px!important;left:24px;right:auto!important}
 
 /* SPONSOR SLIDER */
 .sponsor-slider{position:relative;overflow:hidden;aspect-ratio:40/7;border-radius:18px;margin:14px 14px 0;touch-action:pan-y}
@@ -3181,26 +3188,6 @@ html[data-theme="light"] .marcas-hero{background:#fff;border-bottom:1px solid rg
       </div>
     </div>
 
-    <!-- MARKET HUB ACTIONS — solo market -->
-    <div class="mkt-hub-actions" id="mkt-hub-actions" style="display:flex">
-      <button class="mkt-hub-btn" onclick="openStories()" style="position:relative">
-        <span id="story-badge" style="display:none;position:absolute;top:0px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--lime);border:1.5px solid #000"></span>
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="13" height="17" rx="3.2"/><path d="M17 7.2l3 1.4v10.8l-3 1.4"/></svg>
-        <span>historias</span>
-      </button>
-      <button class="mkt-hub-btn" onclick="openCarsCoffeeSoon()">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M17 9h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M7 3c-.5 1 .5 1.5 0 3M11 3c-.5 1 .5 1.5 0 3"/></svg>
-        <span>cafés</span>
-      </button>
-      <button class="mkt-hub-btn" onclick="openPartnersModal()">
-        <img src="/assets/inline/1a575256ae.png" alt="" style="width:21px;height:21px;object-fit:contain">
-        <span>partners</span>
-      </button>
-      <button class="mkt-hub-btn" onclick="_openStore()">
-        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11l1 12.5h-13z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
-        <span>store</span>
-      </button>
-    </div>
     <div class="rd-sec-right" style="display:none"><span class="section-link" id="section-como-funciona-link" style="display:none" onclick="showView('como-funciona')">como funciona</span><div class="rd-region" id="rd-region" role="tablist" aria-label="mercado de subastas" style="display:none"><i class="rd-region-thumb" aria-hidden="true"></i><button type="button" role="tab" aria-selected="true" data-r="ve" class="on" onclick="rdRegion('ve')">ven</button><button type="button" role="tab" aria-selected="false" data-r="us" onclick="rdRegion('us')">usa</button></div></div>
   </div>
 
@@ -3286,6 +3273,26 @@ function ap(v){try{v=typeof v==='string'?JSON.parse(v):v;}catch(e){return;}if(!v
 try{ap(localStorage.getItem('rd_market_slogan'));}catch(e){}
 var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0b2RzZWd6YmJkY2F1YmxrZ3RwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MjIwOTgsImV4cCI6MjA5NTI5ODA5OH0.WXbnE5_XfNwwVUtDGSWa6Voetcflcl7m2vDOpEofs_w';
 fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=value&key=eq.market_slogan',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d[0]||!d[0].value)return;ap(d[0].value);try{localStorage.setItem('rd_market_slogan',d[0].value);}catch(e){}}).catch(function(){});})();</script>
+        <!-- MARKET HUB ACTIONS — [2026-12-04] debajo del título market, en píldoras -->
+    <div class="mkt-hub-actions" id="mkt-hub-actions" style="display:flex">
+      <button class="mkt-hub-btn" onclick="openStories()" style="position:relative">
+        <span id="story-badge" style="display:none;position:absolute;top:0px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--lime);border:1.5px solid #000"></span>
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="13" height="17" rx="3.2"/><path d="M17 7.2l3 1.4v10.8l-3 1.4"/></svg>
+        <span>historias</span>
+      </button>
+      <button class="mkt-hub-btn" onclick="openCarsCoffeeSoon()">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M17 9h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M7 3c-.5 1 .5 1.5 0 3M11 3c-.5 1 .5 1.5 0 3"/></svg>
+        <span>cafés</span>
+      </button>
+      <button class="mkt-hub-btn" onclick="openPartnersModal()">
+        <img src="/assets/inline/1a575256ae.png" alt="" style="width:21px;height:21px;object-fit:contain">
+        <span>partners</span>
+      </button>
+      <button class="mkt-hub-btn" onclick="_openStore()">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11l1 12.5h-13z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span>store</span>
+      </button>
+    </div>
       </div>
 
       <!-- SPONSOR SLIDER — [RDV] el espacio queda reservado desde el frame 1 con
