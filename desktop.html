@@ -17284,6 +17284,10 @@ function initLanding(){
       return;
     }
   }catch(e){}
+  // [2026-12-04] en la web la portada es /portada (estática). Esta vieja ya no sale nunca:
+  // recargar /market, /subastas, etc. deja al usuario donde estaba. Solo la app nativa la conserva.
+  let _nativa=false; try{ _nativa=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()); }catch(e){}
+  if(!_nativa){ enterApp(); return; }
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-landing').classList.add('active');
   document.body.classList.add('on-landing');
