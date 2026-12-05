@@ -33,6 +33,13 @@
       "continue": true
     },
     {
+      "src": "^/portada/(.*)\\.webp$",
+      "headers": {
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"
+      },
+      "continue": true
+    },
+    {
       "src": "^/assets/(fonts|inline)/(.*)$",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
@@ -314,7 +321,7 @@
       "headers": {
         "Vary": "User-Agent"
       },
-      "dest": "/desktop.html"
+      "dest": "/portada/index.html"
     },
     {
       "src": "^/$",

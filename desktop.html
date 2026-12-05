@@ -17258,6 +17258,23 @@ function _rdStoredSession(){
 function initLanding(){
   try{ const _ss=_rdStoredSession(); if(_ss) _rdLandingAuthPaint(true,_ss.name); }catch(e){}
   if(!isDesktop())return;
+  // [portada estática /portada] se viene de la portada nueva: directo al market, sin volver a
+  // mostrar esta, y se hace lo que se tocó allá (registrarse, vender, cuenta, partners…)
+  try{
+    const _g=sessionStorage.getItem('rd_go');
+    if(_g!==null){
+      sessionStorage.removeItem('rd_go');
+      const g=JSON.parse(_g)||{};
+      enterApp();
+      setTimeout(()=>{ try{
+        if(g.view) showView(g.view);
+        if(g.auth) showLandingAuth(g.auth);
+        if(g.vender) openVenderModal();
+        if(g.popup==='partners'){ let n=0; (function p(){ if(window.rdPartnersPopup) window.rdPartnersPopup(); else if(++n<40) setTimeout(p,125); })(); }
+      }catch(e){} },0);
+      return;
+    }
+  }catch(e){}
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-landing').classList.add('active');
   document.body.classList.add('on-landing');
