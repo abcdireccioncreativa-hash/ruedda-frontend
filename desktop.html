@@ -15,12 +15,17 @@
     try{ var s=JSON.parse(localStorage.getItem('ruedda-auth')||'null'); if(s&&s.access_token&&(!s.expires_at||s.expires_at*1000>Date.now()+60000)) auth='Bearer '+s.access_token; }catch(e){}
     var norm=function(u){ return String(u).replace(/&end_time=gte\.[^&]*/,''); };
     var q={};
+    // [perf] la portada (/portada) ya pidió estas mismas consultas mientras la mirabas: si la
+    // respuesta tiene <90 s y es de la misma sesión, se usa ya, sin esperar la red.
+    var pre={}; try{ pre=JSON.parse(sessionStorage.getItem('rd_pre_v1')||'{}')||{}; sessionStorage.removeItem('rd_pre_v1'); }catch(e){}
     var go=function(url){
+      var x=pre[norm(url)];
+      if(x&&x.a===auth&&x.s===200&&Date.now()-x.t<90000){ q[norm(url)]={a:auth,t:Date.now(),p:Promise.resolve(x)}; return; }
       q[norm(url)]={a:auth,t:Date.now(),p:fetch(url,{headers:{apikey:K,Authorization:auth,'Accept-Profile':'public'}}).then(function(r){
         return r.text().then(function(b){ var h={}; r.headers.forEach(function(v,k){ h[k]=v; }); return {s:r.status,h:h,b:b}; });
       }).catch(function(){ return null; })};
     };
-    go('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/listings?select=id%2Cuser_id%2Ctitulo%2Cmarca%2Cmodelo%2Cyear%2Ckm%2Cprecio_usd%2Cprecio_anterior%2Cview_count%2Ctransmision%2Ccombustible%2Cmotor%2Ctraccion%2Ccolor%2Ctipo_vehiculo%2Cclasificacion%2Cduenos%2Cestado_fisico%2Cciudad%2Cdescripcion%2Ccondicion%2Cconcesionario_id%2Cwhatsapp%2Clisting_photos%28url%2Corden%29%2Ces_destacado%2Cvendido%2Cvendido_at%2Cauditado_ruedda%2Cfinanciamiento_disponible%2Cfinanciamiento_detalle%2Cpme_usd%2Cpme_delta%2Cpme_classification%2Cpme_confianza%2Cpme_basado_en&estado=eq.activa&order=created_at.desc&limit=300');
+    go('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/listings?select=id%2Cuser_id%2Ctitulo%2Cmarca%2Cmodelo%2Cyear%2Ckm%2Cprecio_usd%2Cprecio_anterior%2Cview_count%2Ctransmision%2Ccombustible%2Cmotor%2Ctraccion%2Ccolor%2Ctipo_vehiculo%2Cclasificacion%2Cduenos%2Cestado_fisico%2Cciudad%2Cdescripcion%2Ccondicion%2Cconcesionario_id%2Cwhatsapp%2Clisting_photos%28url%2Corden%29%2Ces_destacado%2Cvendido%2Cvendido_at%2Cauditado_ruedda%2Ces_chocado%2Ctipo_dano%2Cestado_chocado%2Cfinanciamiento_disponible%2Cfinanciamiento_detalle%2Cpme_usd%2Cpme_delta%2Cpme_classification%2Cpme_confianza%2Cpme_basado_en&estado=eq.activa&order=created_at.desc&limit=300');
     go('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/auctions?select=id%2Ctitulo%2Cmarca%2Cmodelo%2Cyear%2Ckm%2Ccurrent_bid%2Cbid_count%2Cend_time%2Csin_reserva%2Cprecio_reserva%2Ctransmision%2Ccombustible%2Cmotor%2Ctraccion%2Ccolor%2Ctipo_vehiculo%2Cclasificacion%2Cduenos%2Cestado_fisico%2Ccondicion%2Cciudad%2Cdescripcion%2Cview_count%2Cuser_id%2Ces_chocado%2Ctipo_dano%2Cestado_chocado%2Ces_destacado%2Ces_programada%2Cfecha_inicio_programada%2Cauditado_ruedda%2Cpme_usd%2Cpme_delta%2Cpme_classification%2Cpme_confianza%2Cpme_basado_en&tipo=eq.subasta&estado=eq.activa&or=%28es_chocado.is.null%2Ces_chocado.eq.false%29&end_time=gte.{T}&order=end_time.asc'.replace('{T}',encodeURIComponent(new Date(Date.now()-48*3600*1000).toISOString())));
     var nf=window.fetch;
     window.fetch=function(input,init){
@@ -96,8 +101,8 @@ try{
 <meta name="apple-mobile-web-app-title" content="Ruedda">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f8f8f4">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
 <link rel="manifest" href="/manifest.json">
@@ -2797,7 +2802,9 @@ html[data-theme="light"] .marcas-hero{background:#fff;border-bottom:1px solid rg
       // vueltas dentro de la misma sesión entran directo (con el fundido de siempre).
       var _rdSplashSeen=false;
       try{ _rdSplashSeen=sessionStorage.getItem('rd_splash_s')==='1'; sessionStorage.setItem('rd_splash_s','1'); }catch(e){}
+      window._rdSplashSeen=_rdSplashSeen;
       if(_rdSplashSeen){
+        box.style.transition='opacity .14s ease';
         window._rdSplashDone = Promise.resolve();
       } else {
       window._rdSplashDone = new Promise(function(res){
@@ -18236,7 +18243,7 @@ async function _loadAuctions(){
 // ── [pwa-perf] abrir con el último feed guardado (stale-while-revalidate) ──
 // Al abrir, si hay un feed de market/subastas de las últimas 6 h en este teléfono,
 // se pinta de inmediato; la carga real de Supabase llega después y lo reemplaza.
-const _RD_SNAP_KEY='rd_feed_snap_v1', _RD_SNAP_MAX_AGE=6*3600*1000;
+const _RD_SNAP_KEY='rd_feed_snap_v1', _RD_SNAP_MAX_AGE=7*24*3600*1000; // [perf] 7 días: se pinta al instante y la red lo reemplaza en <1 s
 let _rdSnapTimer=null;
 function _rdSnapSave(){
   clearTimeout(_rdSnapTimer);
@@ -18262,6 +18269,8 @@ function _rdSnapRestore(){
 async function _loadMarket(){
   if(!_supa) return;
   try{
+    // [OJO perf] si cambias estas columnas, cambia IGUAL la consulta adelantada del <head> (go('…/listings?select=…'));
+    // si no coinciden letra por letra, el market espera la red en negro al abrir.
     const _mktCols='id,user_id,titulo,marca,modelo,year,km,precio_usd,precio_anterior,view_count,transmision,combustible,motor,traccion,color,tipo_vehiculo,clasificacion,duenos,estado_fisico,ciudad,descripcion,condicion,concesionario_id,whatsapp,listing_photos(url,orden),es_destacado,vendido,vendido_at,auditado_ruedda,es_chocado,tipo_dano,estado_chocado';
     const _pjCols=',pme_usd,pme_delta,pme_classification,pme_confianza,pme_basado_en';
     // [fix egress] techo de 300 filas más recientes — antes bajaba la tabla 'activa'
@@ -18928,7 +18937,15 @@ const _pbi=document.getElementById('pb-mobile');if(_pbi&&window.innerWidth<768)_
   let revealed=false;
 
   setTimeout(_reveal,MAX_MS); // red de seguridad: pase lo que pase, esto no se queda colgado
-  bootReady.then(_waitVisibleImages).then(()=>floor.then(_reveal));
+  if(window._rdSplashSeen){
+    // [perf 2026-12-05] sin bandera (vienes de la portada, recargas o vuelves en la sesión): se revela
+    // apenas hay datos — ya mismo si hay copia guardada del feed — sin esperar a que bajen las fotos
+    // (entran solas con su fundido). Techo 700 ms. Antes esperaba data + TODAS las fotos visibles
+    // + 0,5 s de fundidos: ~1,5 s en negro al hacer clic en "ir al market".
+    const _hay=()=>{ try{ return MARKET_LISTINGS.length>0||AUCTIONS.length>0; }catch(e){ return false; } };
+    if(_hay()) requestAnimationFrame(_reveal);
+    else Promise.race([bootReady,new Promise(res=>setTimeout(res,700))]).then(()=>requestAnimationFrame(_reveal));
+  } else bootReady.then(_waitVisibleImages).then(()=>floor.then(_reveal));
 
   function _waitVisibleImages(){
     const active=document.querySelector('.view.active');
@@ -18957,6 +18974,9 @@ const _pbi=document.getElementById('pb-mobile');if(_pbi&&window.innerWidth<768)_
   function _reveal(){
     if(revealed) return; revealed=true;
     const splash=document.getElementById('boot-splash');
+    // [perf] sin bandera: corte directo al market ya armado (como cualquier página), sin cascada
+    // que arranque desde cero; las fotos siguen entrando con su propio fundido.
+    if(window._rdSplashSeen){ if(splash) splash.remove(); return; }
     const active=document.querySelector('.view.active');
     // 1) los hijos se ponen invisibles YA, mientras el splash todavía tapa todo —
     // así no hay ni un frame donde se vea el contenido ya completo antes de animar.
@@ -18967,7 +18987,7 @@ const _pbi=document.getElementById('pb-mobile');if(_pbi&&window.innerWidth<768)_
     // la coreografía — si arrancan a la vez, el movimiento pasa tapado detrás del
     // negro y para cuando se ve algo ya casi terminó: eso era lo que se veía como
     // "abre todo cargado, sin coreografía".
-    setTimeout(()=>{ splash.remove(); _playCascade(kids); },270);
+    setTimeout(()=>{ splash.remove(); _playCascade(kids); },window._rdSplashSeen?150:270);
   }
 
   function _prepCascade(container){
