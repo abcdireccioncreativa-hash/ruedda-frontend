@@ -67,6 +67,11 @@ html:not([data-theme="light"]) .theme-switch-btn[data-mode="dark"],html[data-the
 .landing-cta-secondary{background:transparent;color:var(--white);border:1px solid var(--w20)}
 .landing-cta-secondary:hover{background:#e6f03b;border-color:#e6f03b;color:#0a0a0a}
 
+.lh-users{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;color:var(--w50);letter-spacing:-.01em}
+.lh-users[hidden]{display:none}
+.lh-users b{color:var(--w85);font-weight:500}
+.lh-av{display:flex;padding-left:8px}
+.lh-av img{width:24px;height:24px;border-radius:50%;object-fit:cover;margin-left:-8px;border:2px solid var(--bg);background:var(--surface-mid)}
 .landing-hero-right{position:relative;background:#080808;border-left:1px solid var(--w6);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .landing-hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(var(--rd-green-rgb),.04) 0%,transparent 65%)}
 .landing-portada-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
@@ -79,7 +84,7 @@ html:not([data-theme="light"]) .theme-switch-btn[data-mode="dark"],html[data-the
 .lh-t{font-size:13px;font-weight:500;color:var(--w70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lh-p{font-size:24px;font-weight:500;letter-spacing:-.04em;margin-top:2px;font-variant-numeric:tabular-nums}
 .lh-m{font-size:12px;color:var(--w45);margin-top:3px;font-variant-numeric:tabular-nums}
-</style></head> <body> <div class="landing"> <nav class="landing-nav"> <a class="landing-nav-logo" href="/market" data-go="{}"><img src="/portada/logo.webp" alt="ruedda" width="103" height="28"></a> <div class="landing-nav-links"> <a href="/market" data-go="{}">market</a> <a href="/subastas" data-go="{}">subastas</a> <a href="/concesionarios" data-go="{}">concesionarios</a> <a href="/market" data-go="{&quot;view&quot;:&quot;como-funciona&quot;}">cómo funciona</a> <a href="/market" data-go="{&quot;popup&quot;:&quot;partners&quot;}">partners</a> <a href="/hub">hub</a> </div> <div class="landing-nav-right"> <div class="theme-switch" role="group" aria-label="tema"> <button class="theme-switch-btn" data-mode="light" title="modo claro" aria-label="modo claro"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path></svg> </button> <button class="theme-switch-btn" data-mode="dark" title="modo oscuro" aria-label="modo oscuro"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg> </button> </div> <button class="btn-vender" data-go="{&quot;vender&quot;:1}">vender</button> <button class="landing-register-btn" id="landing-register-btn" data-go="{&quot;auth&quot;:&quot;register&quot;}">registrate</button> </div> </nav> <div class="landing-hero"> <div class="landing-hero-left"> <h1 class="landing-hero-title">El mercado<br>de vehículos<br>de Venezuela.</h1> <p class="landing-hero-sub">Compra, vende y subasta carros con transparencia, en tiempo real.</p> <div class="lh-live" id="lh-live" hidden></div> <div class="landing-ctas"> <a class="landing-cta-primary" href="/market" data-go="{}"> <span>ir al market</span> <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg> </a> <button class="landing-cta-secondary" id="landing-cta-2" data-go="{&quot;auth&quot;:&quot;register&quot;}">registrate y vende</button> </div> </div> <div class="landing-hero-right"> <img class="landing-portada-img" id="portada" alt="" src="/portada/portada-960.webp" srcset="/portada/portada-960.webp 960w, /portada/portada-1600.webp 1600w" sizes="50vw" fetchpriority="high" decoding="sync" data-src="https://ltodsegzbbdcaublkgtp.supabase.co/storage/v1/object/public/assets/landing-portada_1786432482795.png"> <div class="landing-visual"> <button type="button" class="lh-badge" id="lh-badge" hidden> <div class="lh-k" id="lh-k"></div> <div class="lh-t" id="lh-t"></div> <div class="lh-p" id="lh-p"></div> <div class="lh-m" id="lh-m"></div> </button> </div> </div> </div> </div> <script>(function(){const K = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0b2RzZWd6YmJkY2F1YmxrZ3RwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MjIwOTgsImV4cCI6MjA5NTI5ODA5OH0.WXbnE5_XfNwwVUtDGSWa6Voetcflcl7m2vDOpEofs_w";
+</style></head> <body> <div class="landing"> <nav class="landing-nav"> <a class="landing-nav-logo" href="/market" data-go="{}"><img src="/portada/logo.webp" alt="ruedda" width="103" height="28"></a> <div class="landing-nav-links"> <a href="/market" data-go="{}">market</a> <a href="/subastas" data-go="{}">subastas</a> <a href="/concesionarios" data-go="{}">concesionarios</a> <a href="/market" data-go="{&quot;view&quot;:&quot;como-funciona&quot;}">cómo funciona</a> <a href="/market" data-go="{&quot;popup&quot;:&quot;partners&quot;}">partners</a> <a href="/hub">hub</a> </div> <div class="landing-nav-right"> <div class="theme-switch" role="group" aria-label="tema"> <button class="theme-switch-btn" data-mode="light" title="modo claro" aria-label="modo claro"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"></path></svg> </button> <button class="theme-switch-btn" data-mode="dark" title="modo oscuro" aria-label="modo oscuro"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg> </button> </div> <button class="btn-vender" data-go="{&quot;vender&quot;:1}">vender</button> <button class="landing-register-btn" id="landing-register-btn" data-go="{&quot;auth&quot;:&quot;register&quot;}">registrate</button> </div> </nav> <div class="landing-hero"> <div class="landing-hero-left"> <h1 class="landing-hero-title">El mercado<br>de vehículos<br>de Venezuela.</h1> <p class="landing-hero-sub">Compra, vende y subasta carros con transparencia, en tiempo real.</p> <div class="lh-live" id="lh-live" hidden></div> <div class="landing-ctas"> <a class="landing-cta-primary" href="/market" data-go="{}"> <span>ir al market</span> <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg> </a> <button class="landing-cta-secondary" id="landing-cta-2" data-go="{&quot;auth&quot;:&quot;register&quot;}">registrate y vende</button> </div> <div class="lh-users" id="lh-users" hidden><span id="lh-users-t"></span><span class="lh-av" id="lh-av"></span></div> </div> <div class="landing-hero-right"> <img class="landing-portada-img" id="portada" alt="" src="/portada/portada-960.webp" srcset="/portada/portada-960.webp 960w, /portada/portada-1600.webp 1600w" sizes="50vw" fetchpriority="high" decoding="sync" data-src="https://ltodsegzbbdcaublkgtp.supabase.co/storage/v1/object/public/assets/landing-portada_1786432482795.png"> <div class="landing-visual"> <button type="button" class="lh-badge" id="lh-badge" hidden> <div class="lh-k" id="lh-k"></div> <div class="lh-t" id="lh-t"></div> <div class="lh-p" id="lh-p"></div> <div class="lh-m" id="lh-m"></div> </button> </div> </div> </div> </div> <script>(function(){const K = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0b2RzZWd6YmJkY2F1YmxrZ3RwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MjIwOTgsImV4cCI6MjA5NTI5ODA5OH0.WXbnE5_XfNwwVUtDGSWa6Voetcflcl7m2vDOpEofs_w";
 
 (function(){
   var SB='https://ltodsegzbbdcaublkgtp.supabase.co', H={apikey:K,Authorization:'Bearer '+K};
@@ -158,6 +163,25 @@ html:not([data-theme="light"]) .theme-switch-btn[data-mode="dark"],html[data-the
   }
   try{ var c=JSON.parse(localStorage.getItem(K_C)||'null'); if(c) pintaCifras(c); }catch(e){}
 
+  /* ---- "+350 usuarios registrados" con fotos de perfil chiquitas (número real, redondeado hacia abajo) ---- */
+  var K_U='rd_portada_usuarios_v1';
+  function pintaUsuarios(u){
+    if(!u||!u.n) return;
+    var n=u.n>=100?Math.floor(u.n/50)*50:u.n;
+    $('lh-users-t').innerHTML='<b>+'+n.toLocaleString('es-VE')+'</b> usuarios registrados';
+    var av=$('lh-av'); av.textContent='';
+    (u.av||[]).forEach(function(src){ var i=new Image(); i.alt=''; i.decoding='async'; i.width=24; i.height=24; i.src=src; i.onerror=function(){ i.remove(); }; av.appendChild(i); });
+    $('lh-users').hidden=false;
+  }
+  try{ pintaUsuarios(JSON.parse(localStorage.getItem(K_U)||'null')); }catch(e){}
+  Promise.all([
+    fetch(SB+'/rest/v1/users?select=id&limit=1',{headers:Object.assign({Prefer:'count=exact'},H)}).then(function(r){ var m=(r.headers.get('content-range')||'').split('/')[1]; return +m||0; }),
+    fetch(SB+'/rest/v1/users?select=avatar_url&avatar_url=like.https*&order=created_at.desc&limit=5',{headers:H}).then(function(r){ return r.json(); })
+  ]).then(function(x){
+    var av=(Array.isArray(x[1])?x[1]:[]).map(function(a){ return String(a.avatar_url).replace('/storage/v1/object/public/','/storage/v1/render/image/public/')+'?width=64&height=64&resize=cover&quality=70'; });
+    var u={n:x[0],av:av}; try{ localStorage.setItem(K_U,JSON.stringify(u)); }catch(e){} pintaUsuarios(u);
+  }).catch(function(){});
+
   /* ---- tarjeta que rota: la subasta que cierra primero, o carros en venta ---- */
   var lista=[], rot=0, cur=null, tick=0;
   function money(n){ return '$'+Math.round(n||0).toLocaleString('es-VE'); }
@@ -204,6 +228,15 @@ html:not([data-theme="light"]) .theme-switch-btn[data-mode="dark"],html[data-the
   datos();
   setInterval(function(){ if(!document.hidden) datos(); },60000);
   setInterval(function(){ if(document.hidden) return; if(cur&&!cur.mkt) pinta(); },1000);
+
+  /* ---- "ir al market" rápido: con la portada ya pintada, se baja el código del market a la caché
+     (los /_rd/*.js son inmutables) para que al hacer clic no haya que descargar ~2 MB ---- */
+  addEventListener('load',function(){ setTimeout(function(){
+    var pf=function(h,as){ var l=document.createElement('link'); l.rel='prefetch'; l.href=h; if(as) l.as=as; document.head.appendChild(l); };
+    fetch('/market',{credentials:'same-origin'}).then(function(r){ return r.text(); }).then(function(t){
+      var m=t.match(/\/(_rd|vendor)\/[\w.-]+\.js/g)||[]; m.filter(function(v,i){ return m.indexOf(v)===i; }).forEach(function(h){ pf(h,'script'); });
+    }).catch(function(){});
+  },600); });
 
   /* ---- avisos de cookies / crear cuenta (mismo módulo de desktop), cuando la página ya cargó ---- */
   addEventListener('load',function(){
