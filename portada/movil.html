@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="es"> <head><script src="/pausa.js"></script><script>
+// red de seguridad: dentro de la app (Capacitor) o abierta como PWA desde la pantalla de inicio → la app de siempre
+(function(){
+  var app=window.Capacitor||(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.bridge)||navigator.standalone===true;
+  try{ if(!app&&matchMedia('(display-mode: standalone)').matches) app=true; }catch(e){}
+  if(app) location.replace('/index.html'+location.search+location.hash);
+})();
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Ruedda | Vende o subasta tu vehículo</title><meta name="description" content="Ruedda es el mercado de vehículos de Venezuela. Compra, vende y subasta tu carro con fotos reales, precio en dólares y gente verificada."><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"><link rel="canonical" href="https://www.ruedda.app/"><meta name="apple-mobile-web-app-title" content="Ruedda"><meta name="apple-itunes-app" content="app-id=6812039590"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/manifest.json"><meta property="og:type" content="website"><meta property="og:site_name" content="Ruedda"><meta property="og:title" content="Ruedda | Vende o subasta tu vehículo"><meta property="og:description" content="El mercado de vehículos de Venezuela. Compra, vende y subasta tu carro con gente verificada."><meta property="og:url" content="https://www.ruedda.app/"><meta property="og:image" content="https://www.ruedda.app/assets/og/ruedda.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_VE"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.ruedda.app/assets/og/ruedda.jpg"><link rel="preload" href="/assets/fonts/opensauceone-500.0fc79baa.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="/portada/portada-960.webp" imagesrcset="/portada/portada-960.webp 960w, /portada/portada-1600.webp 1600w" imagesizes="100vw" fetchpriority="high"><link rel="preconnect" href="https://ltodsegzbbdcaublkgtp.supabase.co" crossorigin><script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/market","/subastas","/concesionarios","/publicar"]},"eagerness":"moderate"}]}</script><style>
+@font-face{font-family:'OpenSauceOne';src:url('/assets/fonts/opensauceone-400.d20e72bf.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'OpenSauceOne';src:url('/assets/fonts/opensauceone-500.0fc79baa.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'OpenSauceOne';src:url('/assets/fonts/opensauceone-700.d946f077.woff2') format('woff2');font-weight:700;font-display:swap}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#000;--white:#fff;--font:'OpenSauceOne',-apple-system,BlinkMacSystemFont,sans-serif;
+  --surface-mid:#161616;--gc2:rgba(14,14,14,.62);--muted:#7a7a7a;--border:rgba(255,255,255,.08);
+  --w6:rgba(255,255,255,.06);--w10:rgba(255,255,255,.1);--w14:rgba(255,255,255,.14);--w20:rgba(255,255,255,.2);
+  --w32:rgba(255,255,255,.32);--w45:rgba(255,255,255,.45);--w55:rgba(255,255,255,.55);--w70:rgba(255,255,255,.7);--w85:rgba(255,255,255,.85);
+  --tb:0px;--ease:cubic-bezier(.2,.9,.25,1);
+}
+html,body{background:var(--bg);color:var(--white);font-family:var(--font);color-scheme:dark}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+a{color:inherit}
+
+/* ---- portada a sangre (sin fixed/sticky: Safari iOS 26 deja ver la foto detrás de la hora) ---- */
+html.tb{--tb:62px}
+.hero{position:relative;min-height:calc(100svh + var(--tb));padding-top:var(--tb);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2;pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) calc(var(--tb) + 120px),rgba(0,0,0,.08) 26%,rgba(0,0,0,.62) 46%,rgba(0,0,0,.9) 68%,#000 100%)}
+.hd{position:absolute;top:var(--tb);left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 0;z-index:2}
+.hd-logo img{height:24px;width:auto;display:block}
+.hd-r{display:flex;align-items:center;gap:8px}
+.hd-cuenta{font-size:14px;font-weight:500;color:var(--w85);text-decoration:none;padding:8px 10px;letter-spacing:-.01em}
+.hd-cuenta b{font-weight:700;color:#fff}
+.btn-vender{display:inline-flex;align-items:center;height:38px;background:#e6f03b;color:#0a0a0a;border-radius:100px;padding:0 20px;font-size:15px;font-weight:700;letter-spacing:-.1px;text-decoration:none}
+.btn-vender:active{transform:scale(.97);background:#d4dd2c}
+
+.hero-c{margin-top:auto;padding:calc(env(safe-area-inset-top,0px) + 96px) 20px calc(env(safe-area-inset-bottom,0px) + 30px)}
+.bd-wrap{padding:26px 20px 0}
+.lh-badge{display:block;width:100%;background:var(--gc2);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--w14);border-radius:14px;padding:13px 16px;font:inherit;color:inherit;text-align:left;text-decoration:none;transition:transform .25s ease,opacity .35s ease}
+.lh-badge[hidden]{display:none}
+.lh-badge.lh-out{opacity:0;transform:translateY(6px)}
+.lh-badge:active{transform:scale(.985)}
+.lh-k{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:500;color:var(--w55);text-transform:uppercase;letter-spacing:.14em;margin-bottom:5px}
+.lh-k i{width:6px;height:6px;border-radius:50%;background:#e6f03b;box-shadow:0 0 0 3px rgba(230,240,59,.18)}
+.lh-t{font-size:13px;font-weight:500;color:var(--w70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh-p{font-size:22px;font-weight:500;letter-spacing:-.04em;margin-top:2px;font-variant-numeric:tabular-nums}
+.lh-m{font-size:12px;color:var(--w55);margin-top:2px;font-variant-numeric:tabular-nums}
+
+.title{font-weight:500;letter-spacing:-.045em;line-height:1;font-size:clamp(36px,10.6vw,48px);margin-bottom:14px}
+.sub{font-size:15px;color:var(--w70);line-height:1.55;letter-spacing:-.01em;max-width:330px;margin-bottom:24px}
+.lh-live{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 26px;margin-bottom:26px;font-size:12px;color:var(--w55);line-height:1.3}
+.lh-live[hidden]{display:none}
+.lh-live b{display:block;font-size:22px;font-weight:500;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
+.ctas{display:flex;flex-direction:column;gap:10px}
+.cta{display:flex;align-items:center;height:56px;padding:0 22px 0 24px;border-radius:100px;font-size:16px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
+.cta-1{justify-content:space-between;background:#fff;color:#000}
+.cta-1 svg{width:20px;height:20px}
+.cta-2{justify-content:center;color:#fff;border:1px solid var(--w32);background:rgba(0,0,0,.18)}
+.cta:active{transform:scale(.985)}
+.cta-2:active{background:#e6f03b;border-color:#e6f03b;color:#0a0a0a}
+.lh-users{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;font-size:13px;color:var(--w55);letter-spacing:-.01em}
+.lh-users[hidden]{display:none}
+.lh-users b{color:var(--w85);font-weight:500}
+.lh-av{display:flex;padding-left:8px}
+.lh-av img{width:24px;height:24px;border-radius:50%;object-fit:cover;margin-left:-8px;border:2px solid #000;background:var(--surface-mid);position:relative;
+  opacity:0;transform:translate3d(calc(var(--i)*-16px),0,0) scale(.9);transition:transform .38s var(--ease),opacity .22s ease;transition-delay:calc(var(--i)*28ms)}
+.lh-av img:nth-child(1){z-index:5}.lh-av img:nth-child(2){z-index:4}.lh-av img:nth-child(3){z-index:3}.lh-av img:nth-child(4){z-index:2}.lh-av img:nth-child(5){z-index:1}
+.lh-av.abierto img{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.lh-av img,.lh-badge,.rd-mark{transition:none}}
+
+/* ---- debajo de la portada ---- */
+.eco{padding:34px 20px 8px}
+.eco-k{display:block;font-size:11px;color:var(--w32);margin-bottom:12px}
+.eco-l{display:flex;align-items:center;gap:30px}
+.lh-cubica{display:block;width:72px;height:18px;background:#fff;-webkit-mask:url(/portada/cubica.webp) left center/contain no-repeat;mask:url(/portada/cubica.webp) left center/contain no-repeat}
+.lh-avalta{display:block;color:#fff}
+.lh-avalta svg{height:19px;width:auto;display:block}
+
+.why{padding:40px 20px 8px;margin-top:30px;border-top:1px solid var(--border)}
+.why h3{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+.why p{font-size:15px;line-height:1.6;color:var(--muted);max-width:420px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px;margin-top:30px}
+.stat b{display:inline-block;font-size:21px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
+.stat span{display:block;margin-top:9px;font-size:13px;line-height:1.45;color:var(--muted)}
+.rd-mark{background-image:linear-gradient(rgba(230,240,59,.88),rgba(230,240,59,.88));background-repeat:no-repeat;background-position:0 50%;background-size:0% 100%;padding:0 .14em;margin-left:-.14em;border-radius:3px;transition:background-size 1s cubic-bezier(.65,0,.35,1) .2s,color .35s ease .65s}
+.rd-mark.on{background-size:100% 100%;color:#000}
+
+.ft{padding:0 20px;margin-top:44px}
+.ft-brand{padding:36px 0 28px;border-top:1px solid var(--border)}
+.ft-brand img{height:24px;width:auto;display:block}
+.ft-brand p{margin-top:14px;font-size:14px;line-height:1.6;color:var(--muted);max-width:320px}
+.ft-apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.badge{display:flex;align-items:center;gap:9px;height:44px;padding:0 15px 0 12px;border-radius:10px;background:#fff;color:#000;text-decoration:none}
+.badge svg{width:20px;height:20px;flex-shrink:0}
+.badge small{display:block;font-size:9.5px;line-height:1;opacity:.75;letter-spacing:.02em}
+.badge b{display:block;font-size:15px;line-height:1.15;font-weight:700;letter-spacing:-.2px}
+.badge.soon{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--w20)}
+.ft-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px 18px;padding:32px 0;border-top:1px solid var(--border)}
+.ft-col h4{margin-bottom:14px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ft-col a{display:block;padding:6px 0;font-size:15px;text-decoration:none;opacity:.88}
+.ft-social{display:flex;gap:10px;padding:0 0 28px}
+.ft-social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--w6)}
+.ft-social svg{width:17px;height:17px}
+.ft-bottom{padding:20px 0 calc(env(safe-area-inset-bottom,0px) + 30px);border-top:1px solid var(--border);font-size:12px;line-height:1.7;color:var(--muted)}
+.ft-bottom .ft-legal{display:flex;gap:18px;margin-top:10px}
+.ft-bottom a{color:var(--muted);text-decoration:none}
+.ft-cubica{display:inline-flex;align-items:center;gap:7px;margin-top:14px}
+.ft-cubica i{display:block;width:58px;height:15px;background:currentColor;-webkit-mask:url(/portada/cubica.webp) left center/contain no-repeat;mask:url(/portada/cubica.webp) left center/contain no-repeat}
+</style></head> <body> <main> <section class="hero" data-hero> <img class="hero-img" id="portada" alt="" src="/portada/portada-960.webp" srcset="/portada/portada-960.webp 960w, /portada/portada-1600.webp 1600w" sizes="100vw" fetchpriority="high" decoding="sync" data-src="https://ltodsegzbbdcaublkgtp.supabase.co/storage/v1/object/public/assets/landing-portada_1786432482795.png"> <header class="hd"> <a class="hd-logo" href="/market" aria-label="ruedda"><img src="/portada/logo.webp" alt="ruedda" width="89" height="24"></a> <div class="hd-r"> <a class="hd-cuenta" id="hd-cuenta" href="/market" hidden></a> <a class="btn-vender" href="/publicar">vender</a> </div> </header> <div class="hero-c"> <h1 class="title">El mercado<br>de vehículos<br>de Venezuela.</h1> <p class="sub">Compra, vende y subasta carros con transparencia, en tiempo real.</p> <div class="lh-live" id="lh-live" hidden></div> <div class="ctas"> <a class="cta cta-1" href="/market"><span>ir al market</span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg></a> <a class="cta cta-2" id="cta-2" href="/publicar">registrate y vende</a> </div> <div class="lh-users" id="lh-users" hidden><span id="lh-users-t"></span><span class="lh-av" id="lh-av"></span></div> </div> </section> <script>(function(){var h=document.documentElement,f=document.querySelector('main')?.firstElementChild;
+if(!f||!f.hasAttribute('data-hero')||!matchMedia('(max-width:760px)').matches)return;h.classList.add('tb');
+function go(){if(scrollY<62&&!location.hash)scrollTo(0,62)}go();addEventListener('pageshow',go);addEventListener('load',go)})()</script> <div class="bd-wrap"> <a class="lh-badge" id="lh-badge" href="/subastas" hidden> <div class="lh-k"><i></i><span id="lh-k"></span></div> <div class="lh-t" id="lh-t"></div> <div class="lh-p" id="lh-p"></div> <div class="lh-m" id="lh-m"></div> </a> </div> <div class="eco"> <span class="eco-k">Soportados por:</span> <div class="eco-l"> <span role="img" aria-label="Cúbica" class="lh-cubica"></span> <span role="img" aria-label="Avalta" class="lh-avalta"><svg viewBox="12 6 343 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="70" r="22"></circle><line x1="62" y1="48" x2="62" y2="92"></line><polyline points="84,58 101,91 134,26"></polyline><circle cx="179" cy="70" r="22"></circle><line x1="201" y1="48" x2="201" y2="92"></line><path d="M225 12 V78 C225 88 231 92 241 92"></path><path d="M259 28 V78 C259 88 265 92 275 92"></path><line x1="247" y1="50" x2="277" y2="50"></line><circle cx="311" cy="70" r="22"></circle><line x1="333" y1="48" x2="333" y2="92"></line></g></svg></span> </div> </div> <section class="why"> <h3>¿Por qué Ruedda?</h3> <p>El marketplace automotriz de Venezuela: precio justo con datos del mercado, compradores verificados y subastas en vivo.</p> <div class="stats"> <div class="stat"><b>Gratis</b><span>publicar tu carro en el market</span></div> <div class="stat"><b>Precio Justo</b><span>cada carro frente al mercado venezolano</span></div> <div class="stat"><b>Verificados</b><span>compradores y vendedores con identidad validada</span></div> <div class="stat"><b>En vivo</b><span>subastas con pujas en tiempo real</span></div> </div> </section> </main> <footer class="ft"> <div class="ft-brand"> <img src="/portada/logo.webp" alt="ruedda" width="89" height="24" loading="lazy"> <p>Tu carro es un activo. Conoce su valor real, síguelo en el mercado y conviértelo en liquidez cuando tú decidas.</p> <div class="ft-apps"> <a class="badge" href="https://apps.apple.com/app/ruedda-la-app-automotriz/id6812039590" rel="noopener"><svg viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.2-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.93.21-9.84-1.96-14.75-6.52-3.13-2.73-7.05-7.41-11.74-14.04-5.03-7.08-9.17-15.29-12.41-24.65-3.47-10.11-5.21-19.9-5.21-29.38 0-10.86 2.35-20.22 7.04-28.07 3.69-6.3 8.6-11.27 14.75-14.92s12.79-5.51 19.95-5.63c3.91 0 9.05 1.21 15.43 3.59 6.36 2.39 10.45 3.6 12.24 3.6 1.34 0 5.88-1.42 13.57-4.24 7.28-2.62 13.42-3.7 18.45-3.28 13.63 1.1 23.87 6.47 30.68 16.15-12.19 7.39-18.22 17.73-18.1 31 .11 10.34 3.86 18.94 11.23 25.77 3.34 3.17 7.07 5.62 11.22 7.36-.9 2.61-1.85 5.11-2.86 7.51zM119.11 7.24c0 8.1-2.96 15.67-8.86 22.67-7.12 8.32-15.73 13.13-25.07 12.37a25.2 25.2 0 0 1-.19-3.07c0-7.78 3.39-16.1 9.4-22.9 3-3.44 6.82-6.31 11.45-8.6 4.62-2.25 8.99-3.5 13.1-3.71.12 1.08.17 2.17.17 3.24z"></path></svg><span><small>Descárgala en el</small><b>App Store</b></span></a> <div class="badge soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.2 2.6 13.5 12l-9.3 9.4a1.6 1.6 0 0 1-.7-1.4V4a1.6 1.6 0 0 1 .7-1.4zm10.4 10.5 2.5 2.5-11.4 6.5 8.9-9zm0-2.2L5.7 1.9l11.4 6.5-2.5 2.5zm3.4-1.9 3 1.7a1.5 1.5 0 0 1 0 2.6l-3 1.7-2.8-2.9 2.8-3.1z"></path></svg><span><small>Muy pronto en</small><b>Google Play</b></span></div> </div> </div> <div class="ft-cols"> <div class="ft-col"><h4>Comprar</h4><a href="/market">Market</a><a href="/subastas">Subastas</a><a href="/concesionarios">Concesionarios</a><a href="/repuestos">Repuestos</a></div> <div class="ft-col"><h4>Vender</h4><a href="/publicar">Vender mi carro</a><a href="/hub">Hub</a></div> <div class="ft-col"><h4>Ruedda</h4><a href="/academy">Academy</a><a href="https://instagram.com/ruedda.app" rel="noopener">Instagram</a></div> <div class="ft-col"><h4>Ayuda</h4><a href="mailto:team@ruedda.app">Contacto</a><a href="/ruedda_legal.html">Términos</a><a href="/ruedda_legal.html">Privacidad</a></div> </div> <div class="ft-social"><a href="https://instagram.com/ruedda.app" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a><a href="mailto:team@ruedda.app" aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></a></div> <div class="ft-bottom"> <div>© <span id="rf-y">2026</span> RUEDDA MARKETPLACE C.A.<br>RIF J-50460850-9 · Hecho en Venezuela</div> <div class="ft-legal"><a href="/ruedda_legal.html">Términos</a><a href="/ruedda_legal.html">Privacidad</a><a href="mailto:team@ruedda.app">Contacto</a></div> <span class="ft-cubica">powered by<i aria-label="Cubica"></i></span> </div> </footer> <script>
+(function(){
+  try{ document.getElementById('rf-y').textContent=new Date().getFullYear(); }catch(e){}
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var el=e.target;
+    if(e.isIntersecting&&e.intersectionRatio>=.9){ el.style.transition=''; el.classList.add('on'); }
+    else if(!e.isIntersecting&&el.classList.contains('on')){ el.style.transition='none'; el.classList.remove('on'); void el.offsetWidth; } }); },{threshold:[0,.9]});
+  document.querySelectorAll('.stat b').forEach(function(el,i){ el.classList.add('rd-mark'); el.style.transitionDelay=(.2+i*.12)+'s,'+(.65+i*.12)+'s'; io.observe(el); });
+})();
+</script> <script>(function(){const K = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0b2RzZWd6YmJkY2F1YmxrZ3RwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MjIwOTgsImV4cCI6MjA5NTI5ODA5OH0.WXbnE5_XfNwwVUtDGSWa6Voetcflcl7m2vDOpEofs_w";
+
+(function(){
+  var SB='https://ltodsegzbbdcaublkgtp.supabase.co', H={apikey:K,Authorization:'Bearer '+K};
+  var $=function(id){ return document.getElementById(id); };
+
+  /* ---- sesión guardada: "hola, nombre" ---- */
+  try{
+    var j=JSON.parse(localStorage.getItem('ruedda-auth')||'null'), ss=j&&(j.currentSession||j);
+    if(ss&&ss.user&&ss.refresh_token){
+      var md=ss.user.user_metadata||{}, nom=(md.nombre||md.full_name||md.name||md.username||'').trim().split(/\s+/)[0]||'';
+      var hc=$('hd-cuenta'); if(nom){ hc.append('hola, '); var bb=document.createElement('b'); bb.textContent=nom; hc.append(bb); } else hc.textContent='mi cuenta';
+      hc.hidden=false;
+      $('cta-2').textContent='vender mi carro';
+    }
+  }catch(e){}
+
+  /* ---- foto de portada: si en Control pusieron otra, se cambia ---- */
+  fetch(SB+'/rest/v1/app_settings?select=value&key=eq.landing_portada_url',{headers:H}).then(function(r){ return r.json(); }).then(function(d){
+    var u=d&&d[0]&&d[0].value, img=$('portada'); if(!u||u===img.getAttribute('data-src')) return;
+    var t=u.replace('/storage/v1/object/public/','/storage/v1/render/image/public/');
+    var n=new Image(); n.decoding='async';
+    n.srcset=t+'?width=960&quality=80&resize=contain 960w, '+t+'?width=1600&quality=80&resize=contain 1600w'; n.sizes='100vw';
+    n.onload=function(){ img.removeAttribute('srcset'); img.src=n.currentSrc; img.setAttribute('data-src',u); };
+  }).catch(function(){});
+
+  /* ---- cifras en vivo, contando hacia arriba (misma caché que la portada de escritorio) ---- */
+  var live=$('lh-live'), shown={nm:0,nv:0,na:0}, K_C='rd_portada_cifras_v1';
+  function fmt(n){ return Math.round(n).toLocaleString('es-VE'); }
+  function pintaCifras(v){
+    if(!v.nm&&!v.na){ live.hidden=true; return; }
+    var nk=[v.nm?'nm':'',v.nv>=100?'nv':'',v.na?'na':''].filter(Boolean).join();
+    var keys=[].map.call(live.querySelectorAll('b'),function(b){ return b.getAttribute('data-k'); }).join();
+    if(keys!==nk){
+      live.innerHTML=(v.nm?'<div><b data-k="nm">0</b>carros<br>a la venta</div>':'')+(v.nv>=100?'<div><b data-k="nv">0</b>vistas<br>en el market</div>':'')+(v.na?'<div><b data-k="na">0</b>subasta'+(v.na===1?'':'s')+'<br>en vivo</div>':'');
+      live.querySelectorAll('b').forEach(function(b){ b.textContent=fmt(shown[b.getAttribute('data-k')]||0); });
+    }
+    live.hidden=false;
+    var from={nm:shown.nm,nv:shown.nv,na:shown.na}, t0=performance.now(), D=1400;
+    (function paso(t){
+      var p=Math.min(1,(t-t0)/D), e=1-Math.pow(2,-10*p);
+      live.querySelectorAll('b').forEach(function(b){ var k=b.getAttribute('data-k'); shown[k]=from[k]+(v[k]-from[k])*(p===1?1:e); b.textContent=fmt(shown[k]); });
+      if(p<1) requestAnimationFrame(paso);
+    })(t0);
+  }
+  try{ var c=JSON.parse(localStorage.getItem(K_C)||'null'); if(c) pintaCifras(c); }catch(e){}
+
+  /* ---- "+350 usuarios registrados" con fotos chiquitas ---- */
+  var K_U='rd_portada_usuarios_v1';
+  function pintaUsuarios(u){
+    if(!u||!u.n) return;
+    var n=u.n>=100?Math.floor(u.n/50)*50:u.n;
+    $('lh-users-t').innerHTML='<b>+'+n.toLocaleString('es-VE')+'</b> usuarios registrados';
+    var av=$('lh-av'), clave=(u.av||[]).join('|');
+    if(av.getAttribute('data-k')!==clave){
+      av.setAttribute('data-k',clave); av.classList.remove('abierto'); av.textContent='';
+      var fotos=(u.av||[]).map(function(src,k){ var i=new Image(); i.alt=''; i.width=24; i.height=24; i.style.setProperty('--i',k); i.decoding='async'; i.src=src; av.appendChild(i);
+        return new Promise(function(ok){ if(i.complete) return ok(); i.onload=ok; i.onerror=function(){ i.remove(); ok(); }; }); });
+      Promise.race([Promise.all(fotos),new Promise(function(ok){ setTimeout(ok,250); })]).then(function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ av.classList.add('abierto'); }); }); });
+    }
+    $('lh-users').hidden=false;
+  }
+  try{ pintaUsuarios(JSON.parse(localStorage.getItem(K_U)||'null')); }catch(e){}
+  Promise.all([
+    fetch(SB+'/rest/v1/users?select=id&limit=1',{headers:Object.assign({Prefer:'count=exact'},H)}).then(function(r){ var m=(r.headers.get('content-range')||'').split('/')[1]; return +m||0; }),
+    fetch(SB+'/rest/v1/users?select=avatar_url&avatar_url=like.https*&order=created_at.desc&limit=5',{headers:H}).then(function(r){ return r.json(); })
+  ]).then(function(x){
+    var av=(Array.isArray(x[1])?x[1]:[]).map(function(a){ return String(a.avatar_url).replace('/storage/v1/object/public/','/storage/v1/render/image/public/')+'?width=48&height=48&resize=cover&quality=60'; });
+    var u={n:x[0],av:av}; try{ localStorage.setItem(K_U,JSON.stringify(u)); }catch(e){} pintaUsuarios(u);
+  }).catch(function(){});
+
+  /* ---- tarjeta que rota: la subasta que cierra primero, o carros en venta ---- */
+  var lista=[], rot=0, cur=null;
+  function money(n){ return '$'+Math.round(n||0).toLocaleString('es-VE'); }
+  function left(ms){ if(ms<=0) return 'cerrando'; var s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60, p=function(v){return String(v).padStart(2,'0');};
+    return d>0? d+'d '+p(h)+'h '+p(m)+'m' : p(h)+':'+p(m)+':'+p(x); }
+  function pinta(){
+    var b=$('lh-badge'); if(!cur){ b.hidden=true; return; }
+    b.href=cur.mkt?'/market?market='+encodeURIComponent(cur.id):'/subastas?auction='+encodeURIComponent(cur.id);
+    $('lh-k').textContent=cur.mkt?'en venta ahora':'subasta en vivo';
+    $('lh-t').textContent=cur.title||'';
+    $('lh-p').textContent=money(cur.currentBid);
+    if(cur.mkt){ $('lh-m').textContent=[cur.loc,cur.views?cur.views.toLocaleString('es-VE')+' vistas':''].filter(Boolean).join(' · ')||'ver en el market'; b.hidden=false; return; }
+    var n=cur.bidCount||0;
+    $('lh-m').textContent=(n? n+' oferta'+(n===1?'':'s')+' · ' : 'sin ofertas aún · ')+'cierra en '+left(cur.endTime-Date.now());
+    b.hidden=false;
+  }
+  function siguiente(){
+    var l=lista.filter(function(a){ return a.mkt||a.endTime>Date.now(); }); if(!l.length){ cur=null; pinta(); return; }
+    var b=$('lh-badge'), n=l[rot++%l.length];
+    if(!b.hidden&&cur&&n.id!==cur.id){ b.classList.add('lh-out'); setTimeout(function(){ cur=n; pinta(); b.classList.remove('lh-out'); },320); }
+    else { cur=n; pinta(); }
+  }
+  var rotando=false;
+  function datos(){
+    var now=new Date().toISOString();
+    var qL=SB+'/rest/v1/listings?select=id,marca,modelo,year,precio_usd,view_count,ciudad,vendido,estado,es_destacado&order=created_at.desc&limit=1000';
+    var qA=SB+'/rest/v1/auctions?select=id,marca,modelo,year,current_bid,bid_count,end_time,view_count,es_programada,fecha_inicio_programada&tipo=eq.subasta&estado=eq.activa&or=(es_chocado.is.null,es_chocado.eq.false)&end_time=gte.'+encodeURIComponent(now)+'&order=end_time.asc';
+    Promise.all([fetch(qL,{headers:H}).then(function(r){return r.json();}),fetch(qA,{headers:H}).then(function(r){return r.json();}),fetch(SB+'/rest/v1/auctions?select=view_count&tipo=eq.subasta&limit=2000',{headers:H}).then(function(r){return r.json();}).catch(function(){return [];})]).then(function(x){
+      var L=Array.isArray(x[0])?x[0]:[], A=Array.isArray(x[1])?x[1]:[], t=Date.now();
+      var enVenta=L.filter(function(l){ return l.estado==='activa'&&!l.vendido; });
+      var vivas=A.filter(function(a){ var f=a.fecha_inicio_programada?new Date(a.fecha_inicio_programada).getTime():0; return !(a.es_programada&&f&&f>t)&&new Date(a.end_time).getTime()>t; });
+      var nv=0; L.forEach(function(l){ nv+=(+l.view_count||0); }); (Array.isArray(x[2])?x[2]:[]).forEach(function(a){ nv+=(+a.view_count||0); });
+      var v={nm:enVenta.length,nv:nv,na:vivas.length};
+      try{ localStorage.setItem(K_C,JSON.stringify(v)); }catch(e){}
+      pintaCifras(v);
+      var subs=vivas.slice(0,4).map(function(a){ return {id:a.id,title:a.year+' '+a.marca+' '+a.modelo,currentBid:a.current_bid||0,bidCount:a.bid_count||0,endTime:new Date(a.end_time).getTime()}; });
+      var dest=enVenta.filter(function(m){ return m.es_destacado&&m.precio_usd>0; }), conP=enVenta.filter(function(m){ return m.precio_usd>0; });
+      var mk=(dest.length>=3?dest:conP).slice(0,6).map(function(m){ return {mkt:true,id:m.id,title:m.year+' '+m.marca+' '+m.modelo,currentBid:m.precio_usd,loc:m.ciudad,views:m.view_count}; });
+      lista=subs.length?subs:mk;
+      if(!rotando&&lista.length){ rotando=true; siguiente(); setInterval(siguiente,6000); }
+    }).catch(function(){});
+  }
+  datos();
+  setInterval(function(){ if(!document.hidden) datos(); },60000);
+  setInterval(function(){ if(document.hidden) return; if(cur&&!cur.mkt) pinta(); },1000);
+})();
+})();</script> </body> </html>

@@ -325,6 +325,28 @@
     },
     {
       "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|Android).*Safari/.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*; wv\\).*"
+        }
+      ],
+      "headers": {
+        "Vary": "User-Agent",
+        "Cache-Control": "no-cache"
+      },
+      "dest": "/portada/movil.html"
+    },
+    {
+      "src": "^/$",
       "headers": {
         "Vary": "User-Agent"
       },
