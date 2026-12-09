@@ -392,6 +392,9 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
   var CARROCERIA = [['sedan','Sedán'],['suv','SUV'],['camioneta','Camioneta'],['pickup','Pickup'],['hatchback','Hatchback'],['crossover','Crossover'],['coupe','Coupé'],
     ['descapotable','Descapotable'],['wagon','Wagon'],['minivan','Minivan'],['van','Van'],['fastback','Fastback'],['roadster','Roadster'],['hothatch','HotHatch'],
     ['liftback','Liftback'],['targa','Targa'],['buggy','Buggy']];
+  var AIRE = [['si','Sí, funciona'],['falla','Sí, no enfría'],['no','No tiene']];
+  var GAS = [['no','No'],['gnv','Sí, GNV']];
+  var EQUIPO = ['Vidrios eléctricos','Cierre centralizado','Alarma','Bluetooth','Pantalla / CarPlay','Cámara de retroceso','Sensores de estacionamiento','Asientos de cuero','Techo solar','Rines de aleación','Bolsas de aire','Frenos ABS','Control de crucero','Encendido por botón','Llave de repuesto'];
   var MODS = [['original','Original'],['esteticas-menores','Estéticas menores'],['estetica','Estética'],['estetica-mecanica','Estética y mecánica'],['swap','Swap de motor']];
   var TRANS = [['automática','automática'],['sincrónica','sincrónica'],['auto CVT','CVT'],['DSG','DSG'],['DCT','DCT'],['automática con levas','con levas'],['secuencial','secuencial']];
   var COMB = [['gasolina','gasolina'],['diesel','diésel'],['híbrido','híbrido'],['eléctrico','eléctrico']];
@@ -415,7 +418,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     x:'<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg>',
     chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
   };
-  var DMIN = 60, MAX_FOTOS = 40, MAX_VIDEOS = 3, MAX_VIDEO_BYTES = 500 * 1024 * 1024, MAX_DOCS = 10, MAX_DRAFTS = 12;
+  var DMIN = 60, MAX_FOTOS = 120, MAX_VIDEOS = 3, MAX_VIDEO_BYTES = 500 * 1024 * 1024, MAX_DOCS = 10, MAX_DRAFTS = 12;
 
   /* —— utilidades —— */
   function h(t, a, c) {
@@ -545,6 +548,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     carro:{k:'el carro',t:'¿Qué tipo de carro es?',r:rCarro,auto:1},
     color:{k:'el carro',t:'¿De qué color?',r:rColor,auto:1},
     hist:{k:'su historia',t:'Su historia.',s:'Lo que el comprador quiere saber.',r:rHist,auto:1},
+    equipo:{k:'equipamiento',t:'¿Qué tiene?',s:'Lo primero que pregunta el comprador.',r:rEquipo,ok:function(){return has(d.aire)&&has(d.gas);}},
     choque:{k:'su historia',t:'¿Está chocado?',r:rChoque,auto:1,skip:function(){return K==='venta'&&d.cond==='nuevo';}},
     ciudad:{k:'ubicación',t:'¿Dónde está el carro?',r:rCiudad,auto:1},
     clase:{k:'el carro',t:'¿Cómo lo clasificas?',r:rClase,auto:1},
@@ -564,8 +568,8 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     fin:{r:rFin}
   };
   var FLOWS = {
-    venta:['fotos','marca','modelo','anio','cond','km','meca','carro','color','hist','choque','ciudad','clase','precio','finan','desc','contacto','extras','rev','fin'],
-    subasta:['fotos','marca','modelo','anio','km','meca','carro','color','hist','choque','ciudad','clase','base','dur','prog','desc','extras','rev','fin'],
+    venta:['fotos','marca','modelo','anio','cond','km','meca','carro','color','hist','equipo','choque','ciudad','clase','precio','finan','desc','contacto','extras','rev','fin'],
+    subasta:['fotos','marca','modelo','anio','km','meca','carro','color','hist','equipo','choque','ciudad','clase','base','dur','prog','desc','extras','rev','fin'],
     alquiler:['fotos','marca','modelo','anio','dir','pdia','dispo','desc','req','rev','fin']
   };
   function kindOf(pvt) { return pvt === 'subasta' ? 'subasta' : pvt === 'alquiler' ? 'alquiler' : 'venta'; }
@@ -1336,12 +1340,12 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
             var a = (d[df.k] || []).slice(), j = a.indexOf(v);
             if (j > -1) a.splice(j, 1); else a.push(v);
             d[df.k] = a; e.currentTarget.classList.toggle('sel', j < 0);
-            em.textContent = a.length ? (a.length === 1 ? a[0] : a.length + ' tipos') : '';
+            em.textContent = a.length ? (a.length === 1 ? a[0] : a.length + (df.u || ' tipos')) : '';
           } else { selOnly(ch, e.currentTarget); d[df.k] = v; em.textContent = t; }
           buzz(); if (df.after) df.after(v, Rr); upd(ri);
         } } }, [t]));
       });
-      if (df.multi) { var a0 = d[df.k] || []; em.textContent = a0.length ? (a0.length === 1 ? a0[0] : a0.length + ' tipos') : ''; }
+      if (df.multi) { var a0 = d[df.k] || []; em.textContent = a0.length ? (a0.length === 1 ? a0[0] : a0.length + (df.u || ' tipos')) : ''; }
       else if (has(d[df.k])) { var m = df.o.filter(function (o) { return (Array.isArray(o) ? o[0] : o) === d[df.k]; })[0]; em.textContent = m ? (Array.isArray(m) ? m[1] : m) : ''; }
       r.appendChild(lb); r.appendChild(ch); if (df.extra) r.appendChild(df.extra); box.appendChild(r); Rr.push(r);
       if (df.hide && df.hide()) r.style.display = 'none';
@@ -1411,6 +1415,18 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     exi.addEventListener('keydown', function (e) { if (e.key === 'Enter' && num(exi.value) >= 4) { exi.blur(); if (has(d.mod)) next(); } });
     exi.addEventListener('change', function () { if (num(exi.value) >= 4 && has(d.mod)) later(next); });
     void Rr;
+  }
+  function rEquipo(el) {
+    rows(el, [
+      { k: 'aire', l: 'Aire acondicionado', o: AIRE, after: refresh },
+      { k: 'gas', l: '¿Tiene gas?', o: GAS, after: refresh },
+      { k: 'equipo', l: 'Equipamiento · puedes marcar varios', o: EQUIPO, multi: 1, u: ' marcados', after: refresh }], next);
+  }
+  function equipoTxt() {
+    var a = [];
+    if (d.aire === 'si') a.push('Aire acondicionado'); else if (d.aire === 'falla') a.push('Aire acondicionado (no enfría)'); else if (d.aire === 'no') a.push('Sin aire acondicionado');
+    if (d.gas === 'gnv') a.push('Gas GNV');
+    return a.concat(d.equipo || []);
   }
   function rChoque(el) {
     var sub = K === 'subasta' ? 'Marca sí si tiene daños estructurales. Ser claro aquí evita sorpresas y genera confianza.' : 'Si tiene daños, sale en la sección Chocados del market. Ser claro genera confianza.';
@@ -1642,6 +1658,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
       meca: ['Técnico', [label(TRANS, d.trans), label(COMB, d.comb), label(MOTOR, d.motor), label(TRAC, d.trac)].filter(Boolean).join(' · ')],
       carro: ['Carrocería', label(CARROCERIA, d.carro)], color: ['Color', d.color],
       hist: ['Historia', [d.estadoF, d.duenos ? (d.duenos === '4+' ? (d.duenosN || '4+') : d.duenos) + (d.duenos === '1' ? ' dueño' : ' dueños') : null, label(MODS, d.mod)].filter(Boolean).join(' · ')],
+      equipo: ['Equipamiento', equipoTxt().join(', ')],
       choque: ['Chocado', d.choc === 'si' ? ['Sí', (d.dano || []).join(', '), d.estado].filter(Boolean).join(' · ') : d.choc === 'no' ? 'No' : ''],
       ciudad: ['Ciudad', d.ciudad], clase: ['Clasificación', label(CLASES, d.clase)],
       precio: ['Precio', '$' + fmt(num(d.precio))], finan: ['Financiamiento', d.finan ? 'Sí' : 'No'],
@@ -1711,7 +1728,8 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
       try { setListingCond(nuevo ? 'nuevo' : 'usado'); } catch (e) {}
       setVal('estado-fisico-select', K === 'venta' ? (nuevo ? 'impecable' : d.estadoF) : '');
       setPH('+58 412 000 0000', K === 'venta' && d.wa ? '+58 ' + waFmt(d.wa) : '');
-      setPH('sé sumamente detallado: estado, equipamiento, historial. no aceptamos descripciones mediocres, el sistema rechaza la publicación.', (d.desc || '').trim());
+      setPH('sé sumamente detallado: estado, equipamiento, historial. no aceptamos descripciones mediocres, el sistema rechaza la publicación.', (d.desc || '').trim() + (K !== 'alquiler' && equipoTxt().length ? '\n\nEquipamiento: ' + equipoTxt().join(', ') + '.' : ''));
+      window._rdEquipo = K !== 'alquiler' ? equipoTxt() : null;
       var choc = d.choc === 'si';
       setChk('chocado-toggle', choc);
       document.querySelectorAll('.dano-pill').forEach(function (p) { p.classList.toggle('active', choc && (d.dano || []).indexOf(p.textContent.trim()) > -1); });

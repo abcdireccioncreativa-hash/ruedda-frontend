@@ -160,7 +160,7 @@
         });
         window._rdNoSignup = 1;
         post({ ev: 'precios', theme: theme(), plans: plans,
-          sub: type === 'subasta' ? 'Elige el tipo de subasta para tu vehículo.' : 'Vende en el marketplace automotriz más avanzado de Venezuela.' });
+          sub: type === 'subasta' ? 'Subastar es gratis para quien vende.' : 'Elige cómo quieres publicar tu vehículo.' });
       } catch (e) { return webPricing.apply(this, arguments); }
     };
   }
