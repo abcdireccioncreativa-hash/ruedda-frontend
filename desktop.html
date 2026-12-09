@@ -5542,14 +5542,14 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
   <div class="vender-sheet">
     <div class="vender-handle"></div>
     <div class="vender-sheet-title">¿cómo quieres publicar?</div>
-    <div class="vender-sheet-sub">Selecciona el tipo de cuenta para continuar</div>
+    <div class="vender-sheet-sub">Elige una modalidad para empezar</div>
     <div class="vender-type-btn" id="vender-btn-particular" onclick="handleVenderClick('particular')">
       <div class="vender-type-icon">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
       <div class="vender-type-info">
-        <h3>venta normal</h3>
-        <p class="vt-sub">vendo mi vehículo personal en el market</p>
+        <h3>venta directa</h3>
+        <p class="vt-sub">fija el precio y vende sin intermediarios</p>
       </div>
     </div>
     <div class="vender-type-btn" id="vender-btn-subasta" onclick="handleVenderClick('subasta')">
@@ -5558,7 +5558,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
       </div>
       <div class="vender-type-info">
         <h3>subasta</h3>
-        <p class="vt-sub">recibe la mejor oferta por tu vehículo deportivo, chocado o comercial</p>
+        <p class="vt-sub">ponlo a competir y recibe la mejor oferta</p>
       </div>
     </div>
     <div class="vender-type-btn" id="vender-btn-consesionario" onclick="handleVenderClick('consesionario')">
@@ -5575,16 +5575,16 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2 11.4 11.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>
       </div>
       <div class="vender-type-info">
-        <h3>vehículo en alquiler</h3>
-        <p class="vt-sub">gana dinero con tu carro cuando no lo estés usando</p>
+        <h3>alquiler</h3>
+        <p class="vt-sub">genera ingresos rentándolo cuando no lo uses</p>
       </div>
     </div>
     <!-- [v40] igual que la hoja nativa: tarjeta de agencia abajo (no para quien ya es concesionario) -->
     <div class="rd-ag-card" id="vender-agency-card" onclick="closeVenderModal();setTimeout(_rdAgencyOpen,300)">
       <i class="rd-ag-flag" aria-hidden="true"></i>
-      <b>¿Tienes un<br>concesionario?</b>
-      <span>Concesionarios fundadores: 6 meses sin costo.</span>
-      <em>Registrar concesionario<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>
+      <b>¿tienes un concesionario<br>o lote?</b>
+      <span>publica y gestiona todo tu inventario</span>
+      <em>registrar agencia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>
     </div>
   </div>
 </div>
