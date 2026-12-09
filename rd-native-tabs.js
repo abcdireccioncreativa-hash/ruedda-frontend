@@ -124,6 +124,8 @@
   var webVender = window.openVenderModal;
   if (typeof webVender === 'function') {
     window.openVenderModal = function () {
+      // [v29] apps sin __RD_NATIVE_VENDER2 (build ≤52) traen textos viejos en la hoja nativa: usan el modal web
+      if (!window.__RD_NATIVE_VENDER2) return webVender.apply(this, arguments);
       try { if (typeof updateVenderModal === 'function') updateVenderModal(); } catch (e) {}
       // el popup de "crear cuenta" no sale encima ni después de la hoja de vender
       window._rdNoSignup = 1;
