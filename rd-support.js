@@ -180,7 +180,7 @@
 
   // CONCESIONARIOS
   {t:'dealer',q:['soy concesionario','cuánto cuesta la vitrina','paquete concesionario'],k:['concesionario','concesionarios','agencia','dealer','vitrina','negocio','empresa','espacios','precio vitrina','fundador'],
-   a:'**Concesionarios fundadores: 6 meses sin costo**, con paquetes de **20 o 10 espacios**. Incluye hasta 120 fotos y videos en HD, tu stock y marca en Instagram e historias, **10 destacados**, publicados hasta que se vendan (el espacio sigue siendo tuyo), asesoría y soporte prioritario, targeting en la app y acceso anticipado a Ruedda Card.\n\nDespués, la vitrina mensual:\n• **10 espacios** (5 destacados) — $29\n• **20** (10) — $53\n• **55** (25) — $135\n• **110** (50) — $249\n• **+180** (80) — $379',x:['concesionarios']},
+   a:'**Concesionarios fundadores: 6 meses sin costo**, con paquetes de **20 o 10 espacios**. Incluye hasta 120 fotos y videos en HD, tu stock y marca en Instagram e historias, **10 destacados**, publicados hasta que se vendan (el espacio sigue siendo tuyo), asesoría y soporte prioritario, targeting en la app y acceso anticipado a nuevos productos.\n\nDespués, la vitrina mensual:\n• **10 espacios** (5 destacados) — $29\n• **20** (10) — $53\n• **55** (25) — $135\n• **110** (50) — $249\n• **+180** (80) — $379',x:['concesionarios']},
   {t:'dealer',q:['cómo administro mi vitrina','venció mi vitrina'],k:['administrar vitrina','vitrina vencida','renovar vitrina','vitrina digital'],
    a:'En **cuenta → administrar vitrina digital** editas tu vitrina. Te avisamos **7 días** y **1 día** antes de que venza. Si tu vitrina se llena, marca un vehículo como **vendido** o **libera un espacio** para publicar otro.',x:['cuenta']},
 
