@@ -62,18 +62,18 @@
     'html[data-theme="light"] .rds{--rds-tile:#fff}html[data-theme="light"] .rds-x em{background:rgba(0,0,0,.06);color:rgba(0,0,0,.75)}',
     'html[data-theme="light"] .rds-a{background:#0b0b0b;color:#fff}',
     // pestaña "subastar es gratis"
-    '.rdg2{position:fixed;left:0;right:0;bottom:0;z-index:9500;overflow:hidden;border-radius:30px 30px 0 0;padding:26px 24px calc(30px + env(safe-area-inset-bottom));color:#fff;transform:translate3d(0,110%,0);transition:transform .62s ' + EZ + ';box-shadow:0 -12px 40px rgba(254,60,1,.28);touch-action:none;font-family:var(--font,inherit)}',
+    '.rdg2{position:fixed;left:0;right:0;bottom:0;z-index:9500;overflow:hidden;border-radius:0;padding:26px 46px calc(30px + env(safe-area-inset-bottom));text-align:center;color:#fff;transform:translate3d(0,110%,0);transition:transform .62s ' + EZ + ';box-shadow:0 -12px 40px rgba(254,60,1,.28);touch-action:none;font-family:var(--font,inherit)}',
     '.rdg2.on{transform:none}.rdg2.out{transition:transform .42s ' + EZC + '}',
     '.rdg2 i.b{position:absolute;inset:0;background:radial-gradient(120% 140% at 0% 0%,#ff6a2b 0%,' + O + ' 55%,#e63500 100%)}',
     '.rdg2 i.y{position:absolute;inset:0;background:' + Y + ';transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}',
     '.rdg2.c i.y{opacity:0}',
     '.rdg2 .tx{position:relative;opacity:0;transform:translate3d(0,8px,0);transition:opacity .5s ease,transform .6s ' + EZ + '}',
     '.rdg2.c .tx{opacity:1;transform:none;transition-delay:.25s}',
-    '.rdg2 h4{margin:0;padding-right:44px;text-wrap:balance;font-size:27px;line-height:1.08;font-weight:700;letter-spacing:-.9px}',
+    '.rdg2 h4{margin:0;white-space:nowrap;font-size:min(26px,5.3vw);line-height:1.1;font-weight:700;letter-spacing:-.6px}',
     '.rdg2 p{margin:6px 0 0;font-size:16px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.86)}',
-    '.rdg2 button{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .4s ease .5s,transform .2s;-webkit-tap-highlight-color:transparent}',
+    '.rdg2 button{position:absolute;top:50%;margin-top:-17px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .4s ease .5s,transform .2s;-webkit-tap-highlight-color:transparent}',
     '.rdg2.c button{opacity:1}.rdg2 button:active{transform:scale(.9)}.rdg2 button svg{width:14px;height:14px}',
-    '@media (min-width:900px){.rdg2{left:50%;right:auto;bottom:20px;width:440px;margin-left:-220px;border-radius:28px;padding-bottom:28px}.rds{bottom:20px;border-radius:32px;left:20px;right:20px}}',
+    '@media (min-width:900px){.rdg2{padding-bottom:30px}.rds{bottom:20px;border-radius:32px;left:20px;right:20px}}',
     '@media (prefers-reduced-motion:reduce){.rds,.rdg2,.rdg2 i.y,.rdg2 .tx{transition-duration:.01s!important}}',
     // lote en las tarjetas
     '.badge-sinreserva.rd-lote{background:rgba(0,0,0,.82)}'
@@ -142,7 +142,7 @@
     if (tab) return;
     try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
     var t = D.createElement('div'); t.className = 'rdg2'; t.setAttribute('role', 'status');
-    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>Subastar vehículos es gratis</h4><p>de por vida</p></div><button type="button" aria-label="Cerrar">' + XI + '</button>';
+    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar vehículos es gratis</h4><p>de por vida</p></div><button type="button" aria-label="Cerrar">' + XI + '</button>';
     D.body.appendChild(t); tab = t;
     requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('on'); }); });
     setTimeout(function () { t.classList.add('c'); }, 520);
