@@ -141,7 +141,7 @@
   function mostrarTab() {
     if (tab) return;
     var t = D.createElement('div'); t.className = 'rdg2'; t.setAttribute('role', 'status');
-    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar vehículos es gratis</h4><p>de por vida</p><img class="fl" src="/assets/ruedda-wordmark-negro.png" alt="Ruedda" width="1200" height="327"><small>Sin costo por publicar. Solo una comisión del 2% sobre el precio final de cada subasta adjudicada. Aplican términos.</small></div><img class="car" src="/assets/rd-sub-4runner.webp" alt="" width="600" height="349"><button type="button" aria-label="Cerrar">' + XI + '</button>';
+    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar tu vehículo es gratis</h4><p>de por vida</p><img class="fl" src="/assets/ruedda-wordmark-negro.png" alt="Ruedda" width="1200" height="327"><small>Sin costo por publicar. Solo una comisión del 2% sobre el precio final de cada subasta adjudicada. Aplican términos.</small></div><img class="car" src="/assets/rd-sub-4runner.webp" alt="" width="600" height="349"><button type="button" aria-label="Cerrar">' + XI + '</button>';
     D.body.appendChild(t); tab = t;
     requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('on'); }); });
     setTimeout(function () { t.classList.add('c'); }, 520);
