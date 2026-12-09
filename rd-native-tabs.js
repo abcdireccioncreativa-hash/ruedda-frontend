@@ -144,7 +144,8 @@
 
   // "consultar precios" (solo ver planes): la misma hoja nativa que vender, si la app la trae (build 35+)
   var webPricing = window.openPricingSheet;
-  if (typeof webPricing === 'function' && window.__RD_NATIVE_PRICES) {
+  // [v26] planes: la app usa la misma hoja web (tarjetas blancas, se eligen y llevan al pago), no la nativa
+  if (false && typeof webPricing === 'function' && window.__RD_NATIVE_PRICES) {
     window.openPricingSheet = function (demo) {
       if (!demo) return webPricing.apply(this, arguments);
       try {

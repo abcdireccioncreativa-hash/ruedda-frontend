@@ -158,11 +158,14 @@
       '<div class="rdpl-w"><div><p>' + esc(n.why) + '</p></div></div>' +
       '<ul class="rdpl-l">' + n.perks.map(function (p) { return '<li>' + ic(p[0]) + '<span>' + esc(p[1]) + '</span>' + (p[2] ? '<em>' + esc(p[2]) + '</em>' : '') + '</li>'; }).join('') + '</ul>' +
       '<div class="rdpl-m" id="plan-msg-' + n.id + '"></div>' +
-      '<button type="button" class="plan-cta rdpl-c" id="plan-cta-' + n.id + '" data-go>' + (n.id === 'gratis' ? (t === 'subasta' ? 'Subastar gratis' : 'Publicar gratis') : 'Continuar con ' + esc(n.name)) + ic('arrow') + '</button>' +
+      '<button type="button" class="plan-cta rdpl-c" id="plan-cta-' + n.id + '" data-go>' + (demo ? 'Elegir ' + esc(n.name) : n.id === 'gratis' ? (t === 'subasta' ? 'Subastar gratis' : 'Publicar gratis') : 'Continuar con ' + esc(n.name)) + ic('arrow') + '</button>' +
       '</div>';
   }
   function abrirPlanes(demo) {
     sync();
+    // elegido antes en "Consultar precios": al publicar va directo a ese nivel (fotos y pago)
+    var pre = window._rdPlanPre;
+    if (!demo && pre && !window._rdRenovar && pre.t === tipo()) { window._rdPlanPre = null; confirmar(pre.id, pre.t); return; }
     window._pricingDemoMode = !!demo;
     if (!window._rdRenovar) window._rdPlanElegido = null;
     var t = tipo(), box = D.getElementById('pricing-plans'), sub = D.getElementById('pricing-subtitle');
@@ -186,7 +189,7 @@
       try { window._rdHapticNow && window._rdHapticNow('LIGHT'); } catch (_) {}
       return;
     }
-    if (e.target.closest('[data-go]')) { e.stopPropagation(); confirmar(id, t); return; }
+    if (e.target.closest('[data-go]')) { e.stopPropagation(); if (window._pricingDemoMode) preElegir(id, t); else confirmar(id, t); return; }
     elegir(id, t);
   });
   function elegir(id, t) {
@@ -194,13 +197,18 @@
     D.querySelectorAll('#pricing-plans .rdpl').forEach(function (x) {
       var on = x.getAttribute('data-id') === id;
       x.classList.toggle('selected', on);
-      var b = x.querySelector('.rdpl-c'); if (b) b.style.display = on && !window._pricingDemoMode ? 'flex' : 'none';
+      var b = x.querySelector('.rdpl-c'); if (b) b.style.display = on ? 'flex' : 'none';
       var m = x.querySelector('.rdpl-m'); if (m) m.style.display = 'none';
     });
-    if (window._pricingDemoMode) {
-      var m = D.getElementById('plan-msg-' + id);
-      if (m) { m.textContent = 'Vista previa. Publica tu vehículo para elegir tu nivel.'; m.style.display = 'block'; }
-    }
+    try { window._rdHapticNow && window._rdHapticNow('LIGHT'); } catch (_) {}
+  }
+
+  // "Consultar precios" (en medio del formulario): guarda el nivel; al tocar publicar va directo al pago
+  function preElegir(id, t) {
+    var n = lista(t).filter(function (x) { return x.id === id; })[0];
+    window._rdPlanPre = { id: id, t: t };
+    try { closePricingSheet(); } catch (e) {}
+    toast(id === 'gratis' ? (t === 'subasta' ? 'Subasta gratis. ' : 'Gratis elegido. ') + 'Al publicar pasa directo a revisión.' : n.name + ' elegido. Al publicar vas directo al pago.');
     try { window._rdHapticNow && window._rdHapticNow('LIGHT'); } catch (_) {}
   }
 
@@ -488,7 +496,7 @@
     sync();
     if (typeof window.openPricingSheet === 'function') window.openPricingSheet = abrirPlanes;
     if (typeof window.confirmPlan === 'function') window.confirmPlan = function (id, t, e) { if (e) e.stopPropagation(); return confirmar(id, t || tipo()); };
-    if (typeof window.openVenderForm === 'function') { var ovf = conEspacio(window.openVenderForm); window.openVenderForm = function () { window._rdRenovar = null; window._rdPagando = false; return ovf.apply(this, arguments); }; }
+    if (typeof window.openVenderForm === 'function') { var ovf = conEspacio(window.openVenderForm); window.openVenderForm = function () { window._rdRenovar = null; window._rdPagando = false; window._rdPlanPre = null; return ovf.apply(this, arguments); }; }
     if (typeof window.handlePublicar === 'function') window.handlePublicar = conEspacio(window.handlePublicar);
     if (typeof window.publishListing === 'function') window.publishListing = pubWrap(window.publishListing);
     if (typeof window._rdInsertarSeguro === 'function') { window._rdInsertarSeguro = insWrap(window._rdInsertarSeguro); insHooked = true; }
