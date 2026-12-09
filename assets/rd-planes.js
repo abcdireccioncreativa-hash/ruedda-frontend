@@ -86,6 +86,8 @@
   css.textContent = [
     '#pricing-plans .rdpl{position:relative;background:#fff;color:#0b0b0b;border-radius:22px;padding:16px 16px 14px;border:1px solid rgba(0,0,0,.06);box-shadow:0 1px 0 rgba(255,255,255,.04),0 10px 30px -18px rgba(0,0,0,.5);cursor:pointer;transition:transform .18s cubic-bezier(.32,.72,0,1),box-shadow .2s,border-color .2s;-webkit-tap-highlight-color:transparent}',
     '#pricing-plans .rdpl:active{transform:scale(.985)}',
+    '#pricing-plans .rdpl-why{margin:0 0 12px;font-size:12.5px;line-height:18px;color:var(--w50,rgba(255,255,255,.55))}',
+    '#pricing-plans .plan-perk>svg{flex:none;width:16px;height:16px}',
     '#pricing-plans .rdpl.selected{border-color:#0b0b0b;box-shadow:0 0 0 1px #0b0b0b,0 10px 30px -18px rgba(0,0,0,.5)}',
     '#pricing-plans .rdpl.top{border-color:rgba(0,0,0,.55)}',
     '.rdpl-h{display:flex;align-items:center;gap:8px}',
@@ -158,25 +160,39 @@
       '<div class="rdpl-w"><div><p>' + esc(n.why) + '</p></div></div>' +
       '<ul class="rdpl-l">' + n.perks.map(function (p) { return '<li>' + ic(p[0]) + '<span>' + esc(p[1]) + '</span>' + (p[2] ? '<em>' + esc(p[2]) + '</em>' : '') + '</li>'; }).join('') + '</ul>' +
       '<div class="rdpl-m" id="plan-msg-' + n.id + '"></div>' +
-      '<button type="button" class="plan-cta rdpl-c" id="plan-cta-' + n.id + '" data-go>' + (demo ? 'Elegir ' + esc(n.name) : n.id === 'gratis' ? (t === 'subasta' ? 'Subastar gratis' : 'Publicar gratis') : 'Continuar con ' + esc(n.name)) + ic('arrow') + '</button>' +
+      '<button type="button" class="plan-cta rdpl-c" id="plan-cta-' + n.id + '" data-go>' + (n.id === 'gratis' ? (t === 'subasta' ? 'Subastar gratis' : 'Publicar gratis') : 'Continuar con ' + esc(n.name)) + ic('arrow') + '</button>' +
       '</div>';
   }
+  var webOpen = null;
   function abrirPlanes(demo) {
     sync();
-    // elegido antes en "Consultar precios": al publicar va directo a ese nivel (fotos y pago)
-    var pre = window._rdPlanPre;
-    if (!demo && pre && !window._rdRenovar && pre.t === tipo()) { window._rdPlanPre = null; confirmar(pre.id, pre.t); return; }
     window._pricingDemoMode = !!demo;
     if (!window._rdRenovar) window._rdPlanElegido = null;
     var t = tipo(), box = D.getElementById('pricing-plans'), sub = D.getElementById('pricing-subtitle');
     try { selectedPlanId = null; } catch (e) {}
     if (sub) sub.textContent = window._rdRenovar ? 'Renueva tu publicación. Vuelve al market después de la revisión.' : t === 'subasta' ? 'Subastar es gratis para quien vende.' : 'Elige cómo quieres publicar tu vehículo.';
     if (!box) return;
-    box.innerHTML = lista(t).map(function (n) { return card(n, t, demo); }).join('') + (t === 'subasta' ? '' : '<p class="rdpl-note">' + COMUN + '</p>');
-    var sh = D.getElementById('pricing-sheet');
-    if (sh) sh.classList.add('open');
-    try { _syncPagosUrl(); } catch (e) {}
-    try { _loadPricingBanner(); } catch (e) {}
+    if (webOpen) {
+      webOpen(demo);
+      if (sub) sub.textContent = window._rdRenovar ? 'Renueva tu publicación. Vuelve al market después de la revisión.' : t === 'subasta' ? 'Subastar es gratis para quien vende.' : 'Elige cómo quieres publicar tu vehículo.';
+      lista(t).forEach(function (n) {
+        var c = D.getElementById('plan-card-' + n.id); if (!c) return;
+        c.querySelectorAll('.plan-perk').forEach(function (k, i) {
+          var g = k.querySelector('svg'), p = n.perks[i];
+          if (g && p) { var w = D.createElement('span'); w.innerHTML = ic(p[0]); g.replaceWith(w.firstChild); }
+        });
+        var inn = c.querySelector('.plan-perks-in');
+        if (inn && n.why) { var q = D.createElement('p'); q.className = 'rdpl-why'; q.textContent = n.why; inn.insertBefore(q, inn.firstChild); }
+        var b = D.getElementById('plan-cta-' + n.id);
+        if (b && n.id !== 'gratis' && t !== 'subasta') b.textContent = 'continuar con ' + n.name;
+      });
+    } else {
+      box.innerHTML = lista(t).map(function (n) { return card(n, t, demo); }).join('') + (t === 'subasta' ? '' : '<p class="rdpl-note">' + COMUN + '</p>');
+      var sh = D.getElementById('pricing-sheet');
+      if (sh) sh.classList.add('open');
+      try { _syncPagosUrl(); } catch (e) {}
+      try { _loadPricingBanner(); } catch (e) {}
+    }
     if (window._rdRenovar) marcarRenovar();
   }
   D.addEventListener('click', function (e) {
@@ -189,7 +205,7 @@
       try { window._rdHapticNow && window._rdHapticNow('LIGHT'); } catch (_) {}
       return;
     }
-    if (e.target.closest('[data-go]')) { e.stopPropagation(); if (window._pricingDemoMode) preElegir(id, t); else confirmar(id, t); return; }
+    if (e.target.closest('[data-go]')) { e.stopPropagation(); confirmar(id, t); return; }
     elegir(id, t);
   });
   function elegir(id, t) {
@@ -200,15 +216,6 @@
       var b = x.querySelector('.rdpl-c'); if (b) b.style.display = on ? 'flex' : 'none';
       var m = x.querySelector('.rdpl-m'); if (m) m.style.display = 'none';
     });
-    try { window._rdHapticNow && window._rdHapticNow('LIGHT'); } catch (_) {}
-  }
-
-  // "Consultar precios" (en medio del formulario): guarda el nivel; al tocar publicar va directo al pago
-  function preElegir(id, t) {
-    var n = lista(t).filter(function (x) { return x.id === id; })[0];
-    window._rdPlanPre = { id: id, t: t };
-    try { closePricingSheet(); } catch (e) {}
-    toast(id === 'gratis' ? (t === 'subasta' ? 'Subasta gratis. ' : 'Gratis elegido. ') + 'Al publicar pasa directo a revisión.' : n.name + ' elegido. Al publicar vas directo al pago.');
     try { window._rdHapticNow && window._rdHapticNow('LIGHT'); } catch (_) {}
   }
 
@@ -494,9 +501,9 @@
 
   function init() {
     sync();
-    if (typeof window.openPricingSheet === 'function') window.openPricingSheet = abrirPlanes;
+    if (typeof window.openPricingSheet === 'function') { webOpen = window.openPricingSheet; window.openPricingSheet = abrirPlanes; }
     if (typeof window.confirmPlan === 'function') window.confirmPlan = function (id, t, e) { if (e) e.stopPropagation(); return confirmar(id, t || tipo()); };
-    if (typeof window.openVenderForm === 'function') { var ovf = conEspacio(window.openVenderForm); window.openVenderForm = function () { window._rdRenovar = null; window._rdPagando = false; window._rdPlanPre = null; return ovf.apply(this, arguments); }; }
+    if (typeof window.openVenderForm === 'function') { var ovf = conEspacio(window.openVenderForm); window.openVenderForm = function () { window._rdRenovar = null; window._rdPagando = false; return ovf.apply(this, arguments); }; }
     if (typeof window.handlePublicar === 'function') window.handlePublicar = conEspacio(window.handlePublicar);
     if (typeof window.publishListing === 'function') window.publishListing = pubWrap(window.publishListing);
     if (typeof window._rdInsertarSeguro === 'function') { window._rdInsertarSeguro = insWrap(window._rdInsertarSeguro); insHooked = true; }
