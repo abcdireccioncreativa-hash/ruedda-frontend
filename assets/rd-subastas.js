@@ -72,7 +72,7 @@
     '.rdg2 h4{margin:0;white-space:nowrap;font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.4px}',
     '.rdg2 p{margin:3px 0 0;font-size:14px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.86)}',
     '.rdg2 button{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .4s ease .5s,transform .2s;-webkit-tap-highlight-color:transparent}',
-    '.rdg2.c button{opacity:1}.rdg2 button:active{transform:scale(.88)}.rdg2 button svg{width:16px;height:16px}','.rdg2 .fl{display:block;width:78px;height:auto;margin:18px 0 0;filter:brightness(0) invert(1)}','.rdg2 small{display:block;width:48%;margin:10px 0 0;font-size:9.5px;line-height:1.28;font-weight:500;letter-spacing:.05px;color:rgba(255,255,255,.7)}','.rdg2 .car{position:absolute;z-index:1;right:-14px;bottom:calc(6px + env(safe-area-inset-bottom));width:min(50%,260px);height:auto;pointer-events:none;opacity:0;transform:translate3d(28px,0,0);transition:opacity .6s ease,transform .9s ' + EZ + '}','.rdg2.c .car{opacity:1;transform:none;transition-delay:.35s}',
+    '.rdg2.c button{opacity:1}.rdg2 button:active{transform:scale(.88)}.rdg2 button svg{width:16px;height:16px}','.rdg2 .fl{display:block;width:78px;height:auto;margin:18px 0 0;filter:brightness(0) invert(1)}','.rdg2 small{display:block;width:48%;margin:10px 0 0;font-size:9.5px;line-height:1.28;font-weight:500;letter-spacing:.05px;color:rgba(255,255,255,.7)}','.rdg2 .car{position:absolute;z-index:1;right:-14px;bottom:calc(4px + env(safe-area-inset-bottom));width:min(50%,260px);height:auto;pointer-events:none;opacity:0;transform:translate3d(28px,0,0);transition:opacity .6s ease,transform .9s ' + EZ + '}','.rdg2.c .car{opacity:1;transform:none;transition-delay:.35s}',
     '@media (min-width:900px){.rdg2{padding-bottom:30px}.rds{bottom:20px;border-radius:32px;left:20px;right:20px}}',
     '@media (prefers-reduced-motion:reduce){.rds,.rdg2,.rdg2 i.y,.rdg2 .tx{transition-duration:.01s!important}}',
     // lote en las tarjetas
@@ -141,7 +141,7 @@
   function mostrarTab() {
     if (tab) return;
     var t = D.createElement('div'); t.className = 'rdg2'; t.setAttribute('role', 'status');
-    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar tu vehículo es gratis</h4><p>de por vida</p><img class="fl" src="/assets/ruedda-wordmark-negro.png" alt="Ruedda" width="1200" height="327"><small>Sin costo por publicar. Solo una comisión del 2% sobre el precio final de cada subasta adjudicada. Aplican términos.</small></div><img class="car" src="/assets/rd-sub-4runner.webp" alt="" width="600" height="349"><button type="button" aria-label="Cerrar">' + XI + '</button>';
+    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar tu vehículo es gratis</h4><p>de por vida</p><img class="fl" src="/assets/ruedda-wordmark-negro.png" alt="Ruedda" width="1200" height="327"><small>Sin costo por publicar. Solo una comisión del 2% sobre el precio final de cada subasta adjudicada. Aplican términos.</small></div><img class="car" src="/assets/rd-sub-4runner2.webp" alt="" width="640" height="399"><button type="button" aria-label="Cerrar">' + XI + '</button>';
     D.body.appendChild(t); tab = t;
     requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('on'); }); });
     setTimeout(function () { t.classList.add('c'); }, 520);
