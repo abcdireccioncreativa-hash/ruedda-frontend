@@ -62,7 +62,7 @@
     'html[data-theme="light"] .rds{--rds-tile:#f4f4ef}html[data-theme="light"] .rds-t{color:#0b0b0b}html[data-theme="light"] .rds-x em{background:rgba(0,0,0,.06);color:rgba(0,0,0,.75)}',
     'html[data-theme="light"] .rds-a{background:#0b0b0b;color:#fff}',
     // pestaña "subastar es gratis"
-    '.rdg2{position:fixed;left:0;right:0;bottom:0;z-index:9500;overflow:hidden;border-radius:30px 30px 0 0;padding:24px 46px calc(30px + env(safe-area-inset-bottom));text-align:center;color:#fff;transform:translate3d(0,110%,0);transition:transform .62s ' + EZ + ';box-shadow:none;touch-action:none;font-family:var(--font,inherit)}',
+    '.rdg2{position:fixed;left:0;right:0;bottom:0;z-index:9500;overflow:hidden;border-radius:30px 30px 0 0;padding:44px 28px calc(22px + env(safe-area-inset-bottom));text-align:center;color:#fff;transform:translate3d(0,110%,0);transition:transform .62s ' + EZ + ';box-shadow:none;touch-action:none;font-family:var(--font,inherit)}',
     '.rdg2.on{transform:none}.rdg2.out{transition:transform .42s ' + EZC + '}',
     '.rdg2 i.b{position:absolute;inset:0;background:radial-gradient(120% 140% at 0% 0%,#ff6a2b 0%,' + O + ' 55%,#e63500 100%)}',
     '.rdg2 i.y{position:absolute;inset:0;background:' + Y + ';transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}',
@@ -71,8 +71,8 @@
     '.rdg2.c .tx{opacity:1;transform:none;transition-delay:.25s}',
     '.rdg2 h4{margin:0;white-space:nowrap;font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.4px}',
     '.rdg2 p{margin:4px 0 0;font-size:14px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.86)}',
-    '.rdg2 button{position:absolute;top:50%;margin-top:-17px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .4s ease .5s,transform .2s;-webkit-tap-highlight-color:transparent}',
-    '.rdg2.c button{opacity:1}.rdg2 button:active{transform:scale(.9)}.rdg2 button svg{width:14px;height:14px}',
+    '.rdg2 button{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .4s ease .5s,transform .2s;-webkit-tap-highlight-color:transparent}',
+    '.rdg2.c button{opacity:1}.rdg2 button:active{transform:scale(.88)}.rdg2 button svg{width:16px;height:16px}','.rdg2 .fl{display:block;width:19px;height:auto;margin:16px auto 0;opacity:.95}','.rdg2 small{display:block;max-width:300px;margin:8px auto 0;font-size:10px;line-height:1.45;font-weight:500;letter-spacing:.1px;color:rgba(255,255,255,.62)}',
     '@media (min-width:900px){.rdg2{padding-bottom:30px}.rds{bottom:20px;border-radius:32px;left:20px;right:20px}}',
     '@media (prefers-reduced-motion:reduce){.rds,.rdg2,.rdg2 i.y,.rdg2 .tx{transition-duration:.01s!important}}',
     // lote en las tarjetas
@@ -142,7 +142,7 @@
     if (tab) return;
     try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
     var t = D.createElement('div'); t.className = 'rdg2'; t.setAttribute('role', 'status');
-    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar vehículos es gratis</h4><p>de por vida</p></div><button type="button" aria-label="Cerrar">' + XI + '</button>';
+    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar vehículos es gratis</h4><p>de por vida</p><img class="fl" src="/assets/ruedda-iso-blanco.png" alt="" width="15" height="16"><small>Publicar una subasta no tiene costo para quien vende. Quien gana paga $60 + 2% del precio final. Sujeto a los términos de Ruedda.</small></div><button type="button" aria-label="Cerrar">' + XI + '</button>';
     D.body.appendChild(t); tab = t;
     requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('on'); }); });
     setTimeout(function () { t.classList.add('c'); }, 520);
