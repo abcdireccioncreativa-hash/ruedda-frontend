@@ -296,9 +296,11 @@
     signup: function (d) { return window.RDCC ? RDCC.nativeSubmit(d) : { ok: false, err: 'actualiza la página e intenta de nuevo' }; },
     vender: function (k) { try { handleVenderClick(k); } catch (e) {} return true; },
     venderWeb: function () { try { webVender(); } catch (e) {} return true; },
-    agencia: function () { try { showView('afiliate'); } catch (e) {} last = ''; state(); return true; },
+    // [v28] registrar concesionario: la hoja web nueva (Ruedda Concesionarios, vitrinas y fundadores); la nativa vieja ya no se usa
+    agencia: function () { try { if (typeof _rdAgencyOpen === 'function') _rdAgencyOpen(); else showView('afiliate'); } catch (e) {} last = ''; state(); return true; },
     // hoja nativa "registrar agencia" (build 37+): datos para precargar y envío al panel (partner_leads → Control › Solicitudes)
     agenciaInfo: function () {
+      return null;
       var u = (typeof USER_STATE === 'object' && USER_STATE) || {};
       var g = guest();
       return { nombre: g ? '' : (u.nombre || ''), tel: g ? '' : (u.telefono || u.celular || ''), ciudad: g ? '' : (u.ciudad || '') };
