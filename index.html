@@ -3335,6 +3335,10 @@ html[data-theme="light"] #dealer-city-menu{background:#fff!important;border-colo
 .rd-agx-fd strong{display:block;margin-top:3px;font-size:17px;line-height:21px;font-weight:700;letter-spacing:-.6px}
 .rd-agx-fd span{display:block;margin-top:4px;font-size:11.5px;line-height:15px;color:rgba(255,255,255,.7)}
 .rd-agx-chips.rd-agx-pk{grid-template-columns:1fr 1fr}
+.rd-agx-chips.rd-agx-qt{grid-template-columns:repeat(5,1fr);gap:6px}
+.rd-agx-qt button{height:46px;font-size:13.5px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.rd-agx-pr{margin:10px 8px 0;font-size:11.5px;line-height:15px;color:#6b6b66}
+.rd-agx-pr b{color:#000;font-weight:700}
 .rd-agx-pk button{height:48px;font-weight:600;font-size:14px}
 .rd-agx-pk button b{font-size:17px;font-weight:700;margin-right:3px}
 .rd-agx-vt{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:0 -18px;padding:0 18px 2px;scrollbar-width:none}
@@ -7244,14 +7248,12 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
       <div class="rd-agx-lock"><i class="rd-agx-mark" aria-label="ruedda"></i><s></s><span>CONCESIONARIOS</span></div>
       <h2>Registra tu concesionario.</h2>
       <p class="rd-agx-legal">Un asesor de Ruedda Concesionarios te contacta para dar de alta tu vitrina y subir tu inventario.</p>
-      <div class="rd-agx-fd"><b>Concesionarios fundadores</b><strong>Medio año gratis, de nuestra parte.</strong><span>Paquetes de 20 y 10 espacios, con los mismos beneficios.</span></div>
+      <div class="rd-agx-fd"><b>Concesionarios fundadores</b><strong>Medio año gratis, de nuestra parte.</strong><span>Todos los beneficios, sin costo, durante tu primer medio año.</span></div>
       <div class="rd-agx-eb">Qué incluye</div>
-      <div class="rd-agx-panel"><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8l1.4-2h6.6l1.4 2h2.8A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13" r="3.5"/></svg></i><div><b>Hasta 120 fotos y videos</b><span>En HD, en cada publicación.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></i><div><b>Instagram e historias</b><span>Tu stock y tu marca en las redes de Ruedda.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i><div><b>10 publicaciones destacadas</b><span>Incluidas en tu paquete.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><div><b>Publicados hasta que se vendan</b><span>Si el vehículo se vende, el espacio sigue siendo tuyo.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11.5l1.6 1.6 3.4-3.6"/></svg></i><div><b>Asesoría y soporte prioritario</b><span>Atención directa para tu concesionario.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></i><div><b>Targeting dentro de la app</b><span>Llega pronto.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></i><div><b>Acceso anticipado a nuevos productos</b><span>Antes del lanzamiento.</span></div></div></div>
-      <div class="rd-agx-eb">Elige tu paquete fundador</div>
-      <div class="rd-agx-chips rd-agx-pk" id="agx-chips"><button type="button" data-v="paquete fundador 20 espacios"><b>20</b> espacios</button><button type="button" data-v="paquete fundador 10 espacios"><b>10</b> espacios</button></div>
-      <div class="rd-agx-eb">Tu vitrina después de los 6 meses</div>
-      <div class="rd-agx-vt"><div><b>10</b><small>espacios</small><span>5 destacados</span><em>$29<i>/mes</i></em></div><div><b>20</b><small>espacios</small><span>10 destacados</span><em>$53<i>/mes</i></em></div><div><b>55</b><small>espacios</small><span>25 destacados</span><em>$135<i>/mes</i></em></div><div><b>110</b><small>espacios</small><span>50 destacados</span><em>$249<i>/mes</i></em></div><div><b>+180</b><small>espacios</small><span>80 destacados</span><em>$379<i>/mes</i></em></div></div>
-      <p class="rd-agx-vn">Mantenimiento mensual. Los destacados van incluidos.</p>
+      <div class="rd-agx-panel"><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8l1.4-2h6.6l1.4 2h2.8A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13" r="3.5"/></svg></i><div><b>Hasta 120 fotos y videos</b><span>En HD, en cada publicación.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></i><div><b>Instagram e historias</b><span>Tu stock y tu marca en las redes de Ruedda.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i><div><b>10 publicaciones destacadas</b><span>Incluidas como fundador.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i><div><b>Publicados hasta que se vendan</b><span>Si el vehículo se vende, el espacio sigue siendo tuyo.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11.5l1.6 1.6 3.4-3.6"/></svg></i><div><b>Asesoría y soporte prioritario</b><span>Atención directa para tu concesionario.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></i><div><b>Targeting dentro de la app</b><span>Llega pronto.</span></div></div><div class="rd-agx-perk"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></i><div><b>Acceso anticipado a nuevos productos</b><span>Antes del lanzamiento.</span></div></div></div>
+      <div class="rd-agx-eb">¿Cuántos vehículos publicas al mismo tiempo?</div>
+      <div class="rd-agx-chips rd-agx-qt" id="agx-chips"><button type="button" data-v="hasta 10 vehículos" data-p="29" data-d="5">1–10</button><button type="button" data-v="hasta 20 vehículos" data-p="53" data-d="10">11–20</button><button type="button" data-v="hasta 55 vehículos" data-p="135" data-d="25">21–55</button><button type="button" data-v="hasta 110 vehículos" data-p="249" data-d="50">56–110</button><button type="button" data-v="más de 110 vehículos" data-p="379" data-d="80">+110</button></div>
+      <p class="rd-agx-pr" id="agx-pr"><b>Gratis los primeros 6 meses.</b> Después, a partir de $29/mes.</p>
       <div class="rd-agx-eb">Datos del concesionario</div>
       <div class="rd-agx-panel rd-agx-fields">
         <input id="agx-agencia" autocomplete="organization" placeholder="Nombre del concesionario" enterkeyhint="next">
@@ -7259,7 +7261,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
         <input id="agx-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp" enterkeyhint="next">
         <input id="agx-ciudad" autocomplete="address-level2" placeholder="Ciudad" enterkeyhint="done">
       </div>
-      <button type="button" class="rd-agx-send" id="agx-send" onclick="_rdAgencySubmit()"><span>Enviar solicitud</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="rd-agx-send" id="agx-send" onclick="_rdAgencySubmit()"><span>Solicitar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="rd-agx-foot">Te escribimos por WhatsApp · solo Ruedda ve tus datos.</p>
     </div>
     <div id="rd-agx-ok" hidden>
@@ -13660,6 +13662,7 @@ function _rdAgencyClose(){
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('#agx-chips button'); if(!b) return;
   _rdAgQty=b.dataset.v||b.textContent; document.querySelectorAll('#agx-chips button').forEach(x=>x.classList.toggle('on',x===b));
+  const pr=document.getElementById('agx-pr'); if(pr&&b.dataset.p) pr.innerHTML='<b>Gratis los primeros 6 meses.</b> Después, $'+b.dataset.p+'/mes · '+b.dataset.d+' destacados incluidos.';
   try{window._rdHapticNow&&window._rdHapticNow('LIGHT')}catch(e){}
 });
 document.addEventListener('keydown',e=>{
@@ -13672,6 +13675,7 @@ async function _rdAgencySubmit(){
   for(const [k,id] of [['agencia','agx-agencia'],['rep','agx-rep'],['tel','agx-tel']]){
     if(!d[k]||(k==='tel'&&d.tel.replace(/\D/g,'').length<7)){ const el=document.getElementById(id); el.classList.remove('rd-shake'); void el.offsetWidth; el.classList.add('rd-shake'); el.focus(); try{window._rdHapticNow&&window._rdHapticNow('HEAVY')}catch(e){} return; }
   }
+  if(!_rdAgQty){ const c=document.getElementById('agx-chips'); c.classList.remove('rd-shake'); void c.offsetWidth; c.classList.add('rd-shake'); try{window._rdHapticNow&&window._rdHapticNow('MEDIUM')}catch(e){} return; }
   const btn=document.getElementById('agx-send'), lbl=btn.querySelector('span');
   if(btn.classList.contains('busy')) return;
   if(!_supa){ showToast('sin conexión'); return; }
@@ -13682,7 +13686,7 @@ async function _rdAgencySubmit(){
   try{ const r=await _supa.from('partner_leads').insert({user_id:(!g&&u.id)?u.id:null,marca_nombre:d.agencia.slice(0,120),representante:d.rep.slice(0,120),telefono:d.tel.slice(0,40),motivo}); if(r.error) err=r.error.message; }catch(e){ err='no se pudo enviar'; }
   btn.classList.remove('busy');
   if(err){ lbl.textContent='No se pudo enviar · reintentar'; return; }
-  lbl.textContent='Enviar solicitud';
+  lbl.textContent='Solicitar';
   document.getElementById('agx-ok-p').textContent='Un asesor de Ruedda Concesionarios te escribirá por WhatsApp para dar de alta '+d.agencia+'.';
   document.getElementById('rd-agx-form').hidden=true; document.getElementById('rd-agx-ok').hidden=false;
   ['agx-agencia'].forEach(id=>{document.getElementById(id).value='';});
