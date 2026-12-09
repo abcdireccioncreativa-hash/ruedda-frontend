@@ -566,7 +566,7 @@ let VIEWS=[
   {h:'Equipo'},
   {id:'team',t:'Equipo fundador',i:'msg',s:'Aplicaciones desde ruedda.app/team'},
   {h:'Cúbica'},
-  {id:'cubica',t:'Solicitudes Cúbica',i:'msg',s:'Proyectos pedidos desde la web de Cúbica (cubica-group.vercel.app)'},
+  {id:'cubica',t:'Solicitudes Cúbica',i:'msg',s:'Proyectos pedidos desde la web de Cúbica (www.cubicagroup.com)'},
   {h:'Precios'},
   {id:'criterio',t:'Criterio Ruedda',i:'bid',s:'Precio justo manual por publicación'},
   {id:'comparativa',t:'Comparativa',i:'act',s:'Histórico de precios por modelo'},
@@ -1766,7 +1766,7 @@ function teamPDF(id){
 async function teamSet(id,estado){ const{error}=await sb.from('team_solicitudes').update({estado}).eq('id',id); if(error) return toast('error: '+error.message,true); toast('estado actualizado'); RENDER.team(++VIEW_TOKEN); }
 async function teamNota(id,notas){ const{error}=await sb.from('team_solicitudes').update({notas:notas.trim()||null}).eq('id',id); if(error) return toast('error: '+error.message,true); toast('nota guardada'); }
 
-/* ── CÚBICA · solicitudes de proyecto desde cubica-group.vercel.app (lib/cubica.js) ── */
+/* ── CÚBICA · solicitudes de proyecto desde www.cubicagroup.com (lib/cubica.js) ── */
 const CUB_EST=[['nueva','Nueva','b'],['en conversacion','En conversación','o'],['propuesta','Propuesta enviada','o'],['cerrada','Cerrada','g'],['descartada','Descartada','r']];
 let CUB_F='activas';
 RENDER.cubica=async(tok)=>{
@@ -1782,7 +1782,7 @@ RENDER.cubica=async(tok)=>{
     ${p.mensaje?`<div style="white-space:pre-wrap;font-size:13.5px;line-height:1.55;margin-top:10px">${esc(p.mensaje)}</div>`:''}
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">${l?`<a class="btn btn-soft" style="height:30px" target="_blank" rel="noopener" href="${esc(l)}">${esc(p.contacto)}</a>`:`<span class="muted" style="font-size:13px">${esc(p.contacto)}</span>`}</div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><select class="input" style="height:32px;max-width:190px" onchange="cubSet('${p.id}',this.value)">${CUB_EST.map(([k,t])=>`<option value="${k}" ${p.estado===k?'selected':''}>${t}</option>`).join('')}</select><input class="input" style="height:32px;flex:1;min-width:160px" placeholder="Notas internas" value="${esc(p.notas||'')}" onchange="cubNota('${p.id}',this.value)">${delBtn(`delRow('cubica_solicitudes','${p.id}','cubica')`)}</div>
-  </div>`;}).join('')}</div>`:`<div class="card">${empty('Sin solicitudes','Las solicitudes de proyecto de la web de Cúbica (cubica-group.vercel.app) llegan aquí.')}</div>`);
+  </div>`;}).join('')}</div>`:`<div class="card">${empty('Sin solicitudes','Las solicitudes de proyecto de la web de Cúbica (www.cubicagroup.com) llegan aquí.')}</div>`);
 };
 async function cubSet(id,estado){ const{error}=await sb.from('cubica_solicitudes').update({estado}).eq('id',id); if(error) return toast('error: '+error.message,true); toast('estado actualizado'); RENDER.cubica(++VIEW_TOKEN); }
 async function cubNota(id,notas){ const{error}=await sb.from('cubica_solicitudes').update({notas:notas.trim()||null}).eq('id',id); if(error) return toast('error: '+error.message,true); toast('nota guardada'); }
