@@ -8750,7 +8750,7 @@ function renderCards(filter){
         ${a.photoUrls&&a.photoUrls[0]
           ?`<img class="rd-lq" src="${_tImg(a.photoUrls[0],{width:40,quality:40})}" alt="" aria-hidden="true" decoding="async"><img src="${_tImg(a.photoUrls[0],{width:900,quality:82})}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .35s ease" loading="${idx<1?'eager':'lazy'}" onload="_rdShow(this);const p=this.parentElement.querySelector('.card-loading-pill');if(p){p.style.opacity='0';setTimeout(()=>p.style.display='none',300)}" onerror="this.style.display='none'"><div class="card-loading-pill"><div class="card-loading-ring"></div></div>`
           :`<div class="car-placeholder" style="background:linear-gradient(${grads[_gidx(a.id)]})">${carPlaceholder(a.id)}</div>`}
-        ${a.sinReserva?'<div class="badge-sinreserva verde">sin reserva</div>':''}
+        ${a.lote?`<div class="badge-sinreserva rd-lote${a.sinReserva?' verde':''}">lote · ${a.lote} vehículos${a.sinReserva?' · sin reserva':''}</div>`:a.sinReserva?'<div class="badge-sinreserva verde">sin reserva</div>':''}
         ${a.chocado?`<div class="badge-sinreserva" style="background:rgba(255,80,80,.75);border-color:rgba(255,80,80,.4)">chocado</div>`:''}
         ${a.recienActivada?'<div class="badge-sinreserva" style="background:rgba(var(--rd-green-rgb),.85);border-color:rgba(var(--rd-green-rgb),.4);color:#fff">recién publicado</div>':''}
         ${a.destacado?'<div class="rd-joya">featured</div>':''}
@@ -15237,7 +15237,7 @@ function _vfPrep(t){
 // arranque): abrir el formulario no le cuesta nada a la app. Aquí solo queda lo mínimo:
 // cargarlo, el "atrás" del sistema mientras está abierto, la capa para el gesto de borde
 // nativo y la lista de borradores para Mis publicaciones (sin tener que bajar el formulario).
-const _PW_SRC='/assets/rd-publicar.js?v=5';
+const _PW_SRC='/assets/rd-publicar.js?v=6';
 let _pwP=null;
 function _pwLoad(){
   if(window.RDPW) return Promise.resolve(window.RDPW);
@@ -21013,7 +21013,7 @@ function _rdMapAuctionRow(a,photos,sellerName){
       // "recién publicado": se activó hace menos de 24h (mismo criterio de gracia
       // que ya usamos para 'vendido' en market)
       const _recienActivada=!!a.es_programada&&!!_fechaProg&&!_esProgramadaAun&&(Date.now()-_fechaProg)<24*3600*1000;
-      return {id:a.id,ownerId:a.user_id,title:`${a.year} ${a.marca} ${a.modelo}`,location:a.ciudad,km:a.km,currentBid:a.current_bid||0,bidCount:a.bid_count||0,endTime:new Date(a.end_time).getTime(),sinReserva:a.sin_reserva,precioReserva:Number(a.precio_reserva||0),owners:a.duenos||'',clasificacion:a.clasificacion||'',tipoVehiculo:a.tipo_vehiculo||'',viewCount:a.view_count||0,chocado:!!a.es_chocado,destacado:!!a.es_destacado,programada:_esProgramadaAun,fechaInicioProgramada:_fechaProg,recienActivada:_recienActivada,condicion:a.condicion||'',transmission:a.transmision,fuel:a.combustible,year:a.year,photos:sortedPhotos.length||0,photoUrls:sortedPhotos.map(p=>p.url),type:'subasta',desc:a.descripcion||'',seller:sellerName||'Vendedor Ruedda',bids:[],comments:[],specs,auditadoRuedda:!!a.auditado_ruedda,pme_usd:a.pme_usd??null,pme_delta:a.pme_delta??null,pme_classification:a.pme_classification||null,pme_confianza:a.pme_confianza||null,pme_basado_en:a.pme_basado_en||null};
+      return {id:a.id,ownerId:a.user_id,title:(/^Lote de \d+ veh/.test(a.titulo||'')?a.titulo:`${a.year} ${a.marca} ${a.modelo}`),lote:+(((a.titulo||'').match(/^Lote de (\d+) veh/)||[])[1]||0),location:a.ciudad,km:a.km,currentBid:a.current_bid||0,bidCount:a.bid_count||0,endTime:new Date(a.end_time).getTime(),sinReserva:a.sin_reserva,precioReserva:Number(a.precio_reserva||0),owners:a.duenos||'',clasificacion:a.clasificacion||'',tipoVehiculo:a.tipo_vehiculo||'',viewCount:a.view_count||0,chocado:!!a.es_chocado,destacado:!!a.es_destacado,programada:_esProgramadaAun,fechaInicioProgramada:_fechaProg,recienActivada:_recienActivada,condicion:a.condicion||'',transmission:a.transmision,fuel:a.combustible,year:a.year,photos:sortedPhotos.length||0,photoUrls:sortedPhotos.map(p=>p.url),type:'subasta',desc:a.descripcion||'',seller:sellerName||'Vendedor Ruedda',bids:[],comments:[],specs,auditadoRuedda:!!a.auditado_ruedda,pme_usd:a.pme_usd??null,pme_delta:a.pme_delta??null,pme_classification:a.pme_classification||null,pme_confianza:a.pme_confianza||null,pme_basado_en:a.pme_basado_en||null};
 }
 // subastas abiertas por id que no están en el feed (p. ej. vendidas, desde un perfil)
 const _rdAucExtra={};
@@ -21503,7 +21503,7 @@ async function _loadChocados(){
     // el mismo item pasa a listarse como chocado activo normal — sin intervención manual.
     const _fechaProg=a.fecha_inicio_programada?new Date(a.fecha_inicio_programada).getTime():null;
     const _esProgramadaAun=!!a.es_programada&&!!_fechaProg&&_fechaProg>Date.now();
-    return {id:a.id,ownerId:a.user_id,title:`${a.year} ${a.marca} ${a.modelo}`,location:a.ciudad,km:a.km,currentBid:a.current_bid||0,bidCount:a.bid_count||0,endTime:new Date(a.end_time).getTime(),owners:a.duenos||'',transmission:a.transmision,fuel:a.combustible,year:a.year,photos:sortedPhotos.length||0,photoUrls:sortedPhotos.map(p=>p.url),type:'subasta',chocado:true,programada:_esProgramadaAun,fechaInicioProgramada:_fechaProg,desc:a.descripcion||'',seller:sellerMap[a.user_id]||'Vendedor Ruedda',specs:{'daño':a.tipo_dano||'—','condición':a.estado_chocado||'—'},bids:[],comments:[]};
+    return {id:a.id,ownerId:a.user_id,title:(/^Lote de \d+ veh/.test(a.titulo||'')?a.titulo:`${a.year} ${a.marca} ${a.modelo}`),lote:+(((a.titulo||'').match(/^Lote de (\d+) veh/)||[])[1]||0),location:a.ciudad,km:a.km,currentBid:a.current_bid||0,bidCount:a.bid_count||0,endTime:new Date(a.end_time).getTime(),owners:a.duenos||'',transmission:a.transmision,fuel:a.combustible,year:a.year,photos:sortedPhotos.length||0,photoUrls:sortedPhotos.map(p=>p.url),type:'subasta',chocado:true,programada:_esProgramadaAun,fechaInicioProgramada:_fechaProg,desc:a.descripcion||'',seller:sellerMap[a.user_id]||'Vendedor Ruedda',specs:{'daño':a.tipo_dano||'—','condición':a.estado_chocado||'—'},bids:[],comments:[]};
   });
   AUCTIONS_CHOCADOS.splice(0,AUCTIONS_CHOCADOS.length,...mapped);
   // [FIX V116] antes solo se re-renderizaba en el caso vacío — los chocados nuevos
@@ -27514,3 +27514,4 @@ html[data-theme="light"] .rd-dtheme-th{transform:none;background:#fff;box-shadow
 })();
 </script>
 <script src="/assets/rd-planes.js?v=4"></script>
+<script src="/assets/rd-subastas.js?v=1"></script>

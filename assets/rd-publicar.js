@@ -141,6 +141,14 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
 .big .un button.on{color:var(--fg)}
 .big .pre{font-size:44px;font-weight:300;color:var(--m)}
 .fld{margin-top:22px}
+.lt{display:flex;flex-direction:column;gap:8px}
+.ltu{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:16px;background:var(--c2)}
+.ltu>i{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font:700 12px var(--font,inherit);font-style:normal;background:var(--c3,rgba(255,255,255,.08))}
+.ltu>div{flex:1;min-width:0}.ltu b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltu small{display:block;margin-top:2px;font-size:12.5px;color:var(--m)}
+.ltu>button{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--m)}.ltu>button svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.ltf{display:flex;flex-direction:column;gap:8px;margin-top:14px}.ltg{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.ltf select.inp{appearance:none;-webkit-appearance:none;color:inherit;background:var(--c2);border:0;outline:0}
+.ltb{margin-top:6px!important;background:var(--c2)!important;color:inherit!important;height:52px!important;min-height:52px!important}
 .fld label{display:block;font-size:13px;color:var(--m);margin-bottom:8px}
 .fld input,.inp{width:100%;height:52px;border-radius:14px;background:var(--c2);padding:0 16px;font-size:17px}
 .fld input::placeholder,.inp::placeholder{color:var(--m2)}
@@ -550,6 +558,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     hist:{k:'su historia',t:'Su historia.',s:'Lo que el comprador quiere saber.',r:rHist,auto:1},
     equipo:{k:'equipamiento',t:'¿Qué tiene?',s:'Lo primero que pregunta el comprador.',r:rEquipo,ok:function(){return has(d.aire)&&has(d.gas);}},
     choque:{k:'su historia',t:'¿Está chocado?',r:rChoque,auto:1,skip:function(){return K==='venta'&&d.cond==='nuevo';}},
+    lote:{k:'el lote',t:'¿Qué va en el lote?',s:'Mínimo 2 vehículos. Marca, modelo, año y kilómetros de cada uno.',r:rLote,ok:function(){return (d.lote||[]).length>=2;}},
     ciudad:{k:'ubicación',t:'¿Dónde está el carro?',r:rCiudad,auto:1},
     clase:{k:'el carro',t:'¿Cómo lo clasificas?',r:rClase,auto:1},
     precio:{k:'precio',t:'¿En cuánto lo vendes?',s:'En dólares. Puedes cambiarlo cuando quieras.',r:rPrecio,ok:function(){return num(d.precio)>0;}},
@@ -570,10 +579,15 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
   var FLOWS = {
     venta:['fotos','marca','modelo','anio','cond','km','meca','carro','color','hist','equipo','choque','ciudad','clase','precio','finan','desc','contacto','extras','rev','fin'],
     subasta:['fotos','marca','modelo','anio','km','meca','carro','color','hist','equipo','choque','ciudad','clase','base','dur','prog','desc','extras','rev','fin'],
-    alquiler:['fotos','marca','modelo','anio','dir','pdia','dispo','desc','req','rev','fin']
+    alquiler:['fotos','marca','modelo','anio','dir','pdia','dispo','desc','req','rev','fin'],
+    // lote: varios vehículos en una sola subasta (flotas, inventario, herencias)
+    lote:['fotos','lote','ciudad','base','dur','prog','desc','extras','rev','fin'],
+    // chocado: se subasta tal como está; lo que decide la oferta es el daño, si arranca, las llaves y los papeles
+    chocado:['fotos','marca','modelo','anio','km','meca','carro','color','choque','ciudad','base','dur','prog','desc','extras','rev','fin']
   };
+  function modo() { return K === 'subasta' ? (d.modo || 'normal') : ''; }
   function kindOf(pvt) { return pvt === 'subasta' ? 'subasta' : pvt === 'alquiler' ? 'alquiler' : 'venta'; }
-  function flow() { return FLOWS[K].filter(function (id) { return !(S[id].skip && S[id].skip()); }); }
+  function flow() { var m = modo(); return FLOWS[m === 'lote' || m === 'chocado' ? m : K].filter(function (id) { return !(S[id].skip && S[id].skip()); }); }
   function isAuto(st) { return st.autoIf ? st.autoIf() : !!st.auto; }
 
   /* —— armado de la pantalla (una sola vez) —— */
@@ -803,6 +817,9 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     freeFotos(F.fotos);
     PVT = pvt || 'particular'; K = kindOf(PVT);
     d = { dur: K === 'subasta' ? 5 : undefined };
+    // formato elegido en "¿qué vas a subastar?" (assets/rd-subastas.js): un vehículo, lote o chocado
+    if (K === 'subasta') { d.modo = window._rdSubModo || 'normal'; if (d.modo === 'chocado') d.choc = 'si'; if (d.modo === 'lote') { d.choc = 'no'; d.lote = []; } }
+    window._rdSubModo = null;
     F = { fotos: [], videos: [], docs: [] };
     DID = uid(); filesDirty = false; coverCache = '';
   }
@@ -1429,6 +1446,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     return a.concat(d.equipo || []);
   }
   function rChoque(el) {
+    if (modo() === 'chocado') return rDano(el);
     var sub = K === 'subasta' ? 'Marca sí si tiene daños estructurales. Ser claro aquí evita sorpresas y genera confianza.' : 'Si tiene daños, sale en la sección Chocados del market. Ser claro genera confianza.';
     el.insertBefore(h('p', { 'class': 'sub' }, [sub]), el.querySelector('h1').nextSibling);
     var cont = h('button', { 'class': 'cta', style: 'margin-top:22px' }, [h('span', null, ['continuar'])]);
@@ -1443,6 +1461,56 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
     cont.style.display = d.choc === 'si' ? '' : 'none';
     cont.addEventListener('click', function () { if (d.choc === 'si' && (d.dano || []).length && has(d.estado)) next(); else toast('marca el tipo de daño y el estado actual'); });
     el.appendChild(cont);
+  }
+  // chocado en subasta: daño principal y secundario, si arranca, llaves y papeles (se vende tal como está)
+  var PAPELES = [['al dia', 'Al día'], ['tramite', 'En trámite'], ['sin', 'Sin papeles']];
+  function rDano(el) {
+    el.querySelector('h1').innerHTML = 'El daño, claro.';
+    el.insertBefore(h('p', { 'class': 'sub' }, ['Se subasta tal como está. Entre más claro, más ofertas.']), el.querySelector('h1').nextSibling);
+    d.choc = 'si';
+    var cont = h('button', { 'class': 'cta', style: 'margin-top:22px' }, [h('span', null, ['continuar'])]);
+    function listo() { return has(d.danoP) && has(d.estado) && has(d.llaves) && has(d.papeles); }
+    function sync() { d.dano = [d.danoP, d.danoS && d.danoS !== 'ninguno' ? d.danoS : null].filter(Boolean); cont.style.opacity = listo() ? '' : '.45'; }
+    rows(el, [
+      { k: 'danoP', l: 'Daño principal', o: DANOS, after: sync },
+      { k: 'danoS', l: 'Daño secundario', o: [['ninguno', 'Ninguno']].concat(DANOS.map(function (x) { return [x, x]; })), after: sync },
+      { k: 'estado', l: '¿Arranca y rueda?', o: ESTADOS, after: sync },
+      { k: 'llaves', l: '¿Tiene llaves?', o: [['si', 'Sí'], ['no', 'No']], after: sync },
+      { k: 'papeles', l: 'Papeles', o: PAPELES, after: sync }], function () {});
+    sync();
+    cont.addEventListener('click', function () { if (listo()) next(); else toast('completa el daño, si arranca, las llaves y los papeles'); });
+    el.appendChild(cont);
+  }
+  // lote: lista de unidades (la primera llena los datos del formulario de siempre)
+  function loteTxt(u) { return [u.anio, u.marca, u.modelo].filter(Boolean).join(' ') + (num(u.km) ? ' · ' + fmt(num(u.km)) + ' km' : ''); }
+  function rLote(el) {
+    d.lote = d.lote || [];
+    var ls = h('div', { 'class': 'lt blk' }), fm = h('div', { 'class': 'ltf' });
+    var mk = h('select', { 'class': 'inp' }), md = h('input', { 'class': 'inp', type: 'text', placeholder: 'Modelo · ej. Hilux', autocomplete: 'off', autocapitalize: 'words' });
+    var yr = h('select', { 'class': 'inp' }), km = h('input', { 'class': 'inp', type: 'text', inputmode: 'numeric', placeholder: 'Kilómetros', autocomplete: 'off' });
+    mk.appendChild(new Option('Marca', '')); optionsOf('marca-select').forEach(function (m) { mk.appendChild(new Option(m, m)); });
+    yr.appendChild(new Option('Año', '')); years().forEach(function (y) { yr.appendChild(new Option(y, y)); });
+    km.addEventListener('input', function () { var n = num(km.value); km.value = n ? fmt(n) : ''; });
+    var add = h('button', { 'class': 'cta ltb' }, [h('span', null, ['agregar al lote'])]);
+    fm.appendChild(h('div', { 'class': 'ltg' }, [mk, yr])); fm.appendChild(md); fm.appendChild(km); fm.appendChild(add);
+    function paint() {
+      ls.innerHTML = '';
+      d.lote.forEach(function (u, i) {
+        ls.appendChild(h('div', { 'class': 'ltu' }, [h('i', null, [String(i + 1)]), h('div', null, [h('b', null, [[u.marca, u.modelo].join(' ')]), h('small', null, [[u.anio, num(u.km) ? fmt(num(u.km)) + ' km' : null].filter(Boolean).join(' · ')])]),
+          h('button', { 'aria-label': 'quitar', html: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', on: { click: function () { d.lote.splice(i, 1); buzz(); paint(); refresh(); } } })]));
+      });
+      ls.style.display = d.lote.length ? '' : 'none';
+      add.querySelector('span').textContent = d.lote.length ? 'agregar otro vehículo' : 'agregar al lote';
+    }
+    add.addEventListener('click', function () {
+      var u = { marca: mk.value, modelo: md.value.trim(), anio: +yr.value || '', km: num(km.value) || '' };
+      if (!u.marca || !u.modelo || !u.anio || !u.km) { toast('marca, modelo, año y kilómetros de cada vehículo'); return; }
+      if (d.lote.length >= 50) { toast('máximo 50 vehículos por lote'); return; }
+      d.lote.push(u); mk.value = ''; md.value = ''; yr.value = ''; km.value = ''; buzz(); paint(); refresh();
+    });
+    el.appendChild(ls); el.appendChild(fm);
+    el.appendChild(h('p', { 'class': 'hint' }, ['Las fotos del paso anterior son del lote completo. Se publica como un solo precio.']));
+    paint();
   }
   function rCiudad(el) {
     var q = srch(el, 'buscar ciudad'), ls = h('div', { 'class': 'ls' }); el.appendChild(ls);
@@ -1645,12 +1713,14 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
   function kmReal() { return d.kmU === 'mi' ? Math.round(num(d.km) * 1.609344) : num(d.km); }
   function kmTxt() { return d.kmU === 'mi' ? fmt(num(d.km)) + ' mi' : fmt(num(d.km)) + ' km'; }
   function precioTxt() { return K === 'alquiler' ? '$' + fmt(num(d.pdia)) + ' / día' : K === 'subasta' ? 'Base $' + fmt(num(d.base)) + ' · ' + (d.dur || 5) + ' días' : '$' + fmt(num(d.precio)); }
-  function titulo() { return [d.marca, d.modelo].filter(Boolean).join(' ') || 'tu carro'; }
+  function titulo() { if (modo() === 'lote') return 'lote de ' + (d.lote || []).length + ' vehículos'; return [d.marca, d.modelo].filter(Boolean).join(' ') || 'tu carro'; }
   function rRev(el) {
     var f = F.fotos[0], im = h('div', { 'class': 'im' }); if (f) im.appendChild(img(f));
     var tt = [d.marca, d.modelo, d.version].filter(Boolean).join(' ');
+    var lot = modo() === 'lote';
+    if (lot) tt = 'Lote de ' + (d.lote || []).length + ' vehículos';
     var meta2 = K === 'alquiler' ? [d.dir, (d.dias || []).length + ' días disponibles'] : [K === 'venta' && d.cond === 'nuevo' ? '0 km · nuevo' : num(d.km) ? kmTxt() : null, d.ciudad, label(TRANS, d.trans)];
-    el.appendChild(h('div', { 'class': 'pv blk' }, [im, h('div', { 'class': 'in' }, [h('div', { 'class': 'tt' }, [tt + (d.anio ? ' · ' + d.anio : '')]),
+    el.appendChild(h('div', { 'class': 'pv blk' }, [im, h('div', { 'class': 'in' }, [h('div', { 'class': 'tt' }, [tt + (d.anio && !lot ? ' · ' + d.anio : '')]),
       h('div', { 'class': 'mt' }, [meta2.filter(Boolean).join(' · ')]), h('div', { 'class': 'pr' }, [precioTxt()])])]));
     var A = {
       fotos: ['Fotos', F.fotos.length + ' fotos'], marca: ['Marca', d.marca], modelo: ['Modelo', [d.modelo, d.version].filter(Boolean).join(' · ')], anio: ['Año', d.anio],
@@ -1660,6 +1730,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
       hist: ['Historia', [d.estadoF, d.duenos ? (d.duenos === '4+' ? (d.duenosN || '4+') : d.duenos) + (d.duenos === '1' ? ' dueño' : ' dueños') : null, label(MODS, d.mod)].filter(Boolean).join(' · ')],
       equipo: ['Equipamiento', equipoTxt().join(', ')],
       choque: ['Chocado', d.choc === 'si' ? ['Sí', (d.dano || []).join(', '), d.estado].filter(Boolean).join(' · ') : d.choc === 'no' ? 'No' : ''],
+      lote: ['Vehículos', (d.lote || []).map(loteTxt).join(' / ')],
       ciudad: ['Ciudad', d.ciudad], clase: ['Clasificación', label(CLASES, d.clase)],
       precio: ['Precio', '$' + fmt(num(d.precio))], finan: ['Financiamiento', d.finan ? 'Sí' : 'No'],
       base: ['Precio base', '$' + fmt(num(d.base)) + (num(d.reserva) ? ' · reserva $' + fmt(num(d.reserva)) : '')], dur: ['Duración', (d.dur || 5) + ' días'],
@@ -1693,8 +1764,20 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
   function byPH(ph) { var f = document.querySelector('.vender-form'); return f && f.querySelector('input[placeholder="' + ph + '"],textarea[placeholder="' + ph + '"]'); }
   function setPH(ph, v) { var el = byPH(ph); if (el) el.value = v == null ? '' : String(v); }
   function setChk(id, on, fn) { var el = document.getElementById(id); if (!el) return; el.checked = !!on; if (fn) { try { fn(el); } catch (e) {} } }
+  function extraSub() {
+    var m = modo(), t = '';
+    if (m === 'lote') t = '\n\nVehículos del lote (' + d.lote.length + '):\n' + d.lote.map(function (u, i) { return (i + 1) + '. ' + loteTxt(u); }).join('\n');
+    if (m === 'chocado') t = '\n\nDaño principal: ' + (d.danoP || '—') + '\nDaño secundario: ' + (d.danoS && d.danoS !== 'ninguno' ? d.danoS : 'ninguno') + '\nEstado: ' + (d.estado || '—') + '\nLlaves: ' + (d.llaves === 'si' ? 'sí' : 'no') + '\nPapeles: ' + label(PAPELES, d.papeles) + '\nSe vende tal como está.';
+    return t;
+  }
   function apply() {
     try { pendingVenderType = PVT; } catch (e) {}
+    var m = modo();
+    if (m === 'lote' && d.lote && d.lote[0]) { var u0 = d.lote[0]; d.marca = u0.marca; d.modelo = u0.modelo; d.version = ''; d.anio = u0.anio; d.km = u0.km; d.kmU = ''; d.choc = 'no'; }
+    window._rdSubasta = m ? { modalidad: m, lote_cantidad: m === 'lote' ? d.lote.length : null, lote_items: m === 'lote' ? d.lote : null,
+      dano_principal: m === 'chocado' ? d.danoP : null, dano_secundario: m === 'chocado' && d.danoS !== 'ninguno' ? d.danoS || null : null,
+      chocado_llaves: m === 'chocado' ? d.llaves === 'si' : null, chocado_papeles: m === 'chocado' ? d.papeles || null : null } : null;
+    window._rdSubTitulo = m === 'lote' ? 'Lote de ' + d.lote.length + ' vehículos' : null;
     // fotos, videos, documentos
     photoItems = F.fotos.map(function (p) { return { src: p.t || '', name: p.file.name || 'foto.jpg', file: p.file }; });
     try { _rdSyncVenderPhotos(); } catch (e) { window._venderPhotos = F.fotos.map(function (p) { return p.file; }); }
@@ -1728,7 +1811,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
       try { setListingCond(nuevo ? 'nuevo' : 'usado'); } catch (e) {}
       setVal('estado-fisico-select', K === 'venta' ? (nuevo ? 'impecable' : d.estadoF) : '');
       setPH('+58 412 000 0000', K === 'venta' && d.wa ? '+58 ' + waFmt(d.wa) : '');
-      setPH('sé sumamente detallado: estado, equipamiento, historial. no aceptamos descripciones mediocres, el sistema rechaza la publicación.', (d.desc || '').trim() + (K !== 'alquiler' && equipoTxt().length ? '\n\nEquipamiento: ' + equipoTxt().join(', ') + '.' : ''));
+      setPH('sé sumamente detallado: estado, equipamiento, historial. no aceptamos descripciones mediocres, el sistema rechaza la publicación.', (d.desc || '').trim() + (K !== 'alquiler' && modo() !== 'lote' && equipoTxt().length ? '\n\nEquipamiento: ' + equipoTxt().join(', ') + '.' : '') + extraSub());
       window._rdEquipo = K !== 'alquiler' ? equipoTxt() : null;
       var choc = d.choc === 'si';
       setChk('chocado-toggle', choc);
@@ -1807,6 +1890,7 @@ h1{font-size:30px;line-height:1.08;letter-spacing:-.03em;font-weight:400}
   window.RDPW = {
     open: open, resume: resume, close: close,
     isOpen: function () { return isOpen; },
+    paso: function (id) { if (isOpen && S[id] && flow().indexOf(id) > -1) show(id, 1); return cur; },
     drafts: drafts, dropDraft: dropDraft,
     // vuelve al formulario después de una pantalla de la app (fotógrafos)
     back: function () { var id = window._pwResumeId; window._pwResumeId = null; if (id) return resume(id); }
