@@ -39,24 +39,31 @@
   // ── niveles (sección 3 del documento) ──
   var FOTOS = { gratis: 10, full: 25, plus: 60, pro: 120 };
   var PRECIO = { full: 5, plus: 15, pro: 50 };
+  // Colombia y Canadá: precios fijos del documento, en moneda local ("17.500 COP", "7 CAD")
+  var ECO = !!window.RD_PAIS; // app de Colombia/Canadá (formulario clásico)
+  var PAIS = (window.RD_PAIS && window.RD_PAIS.codigo) || window.RD_PAIS_CODIGO || 'VE';
+  var LOCAL = { CO: { full: 17500, plus: 52400, pro: 174500, fee: 209400, m: 'COP' }, CA: { full: 7, plus: 21, pro: 71, fee: 85, m: 'CAD' } }[PAIS] || null;
+  function miles(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function precioTxt(id) { var v = id === 'gratis' ? 0 : (LOCAL ? LOCAL[id] : PRECIO[id]); return LOCAL ? miles(v) + ' ' + LOCAL.m : '$' + v; }
+  var FEE = LOCAL ? miles(LOCAL.fee) + ' ' + LOCAL.m : '$60';
   var NIVELES = [
-    { id: 'gratis', name: 'Gratis', price: '$0', desc: 'Publicada 40 días con 10 fotos en HD.',
+    { id: 'gratis', name: 'Gratis', price: precioTxt('gratis'), desc: 'Publicada 40 días con 10 fotos en HD.',
       why: 'Publicas sin pagar. Tu vehículo queda en el market 40 días con hasta 10 fotos en HD, precio visible y chat directo con quien quiera comprarlo. Si a Ruedda le gustan tus fotos, te regalamos 10 días más.',
       perks: [['cal', 'Publicada 40 días'], ['cam', '10 fotos en HD'], ['boost', '10 días extra si a Ruedda le gustan tus fotos']] },
-    { id: 'full', name: 'RueddaFull', price: '$5', desc: '25 fotos y videos, destacada 1 semana, 2 meses publicada.',
+    { id: 'full', name: 'RueddaFull', price: precioTxt('full'), desc: '25 fotos y videos, destacada 1 semana, 2 meses publicada.',
       why: 'Para vender más rápido gastando poco. Subes hasta 25 fotos y videos en HD, tu publicación dura 2 meses, sale destacada 1 semana y tu vehículo aparece en las historias de Ruedda.',
       perks: [['cam', 'Hasta 25 fotos y videos en HD'], ['star', 'Destacada 1 semana'], ['cal', 'Publicada 2 meses'], ['story', 'Tu vehículo en las historias de Ruedda']] },
-    { id: 'plus', name: 'Ruedda+', price: '$15', desc: '60 fotos y videos, destacada 2 meses, sin fecha de vencimiento.',
+    { id: 'plus', name: 'Ruedda+', price: precioTxt('plus'), desc: '60 fotos y videos, destacada 2 meses, sin fecha de vencimiento.',
       why: 'Para publicar sin estar pendiente de fechas. Tu publicación no vence, subes hasta 60 fotos y videos en HD, sale destacada 2 meses y tu vehículo se publica en el Instagram de Ruedda.',
       perks: [['cam', 'Hasta 60 fotos y videos en HD'], ['star', 'Destacada 2 meses'], ['ig', 'Tu vehículo en el Instagram de Ruedda'], ['inf', 'Tiempo de publicación ilimitado']] },
-    { id: 'pro', name: 'RueddaPro', price: '$50', desc: '120 fotos y videos, destacada hasta que se venda, asesoría.', top: true,
+    { id: 'pro', name: 'RueddaPro', price: precioTxt('pro'), desc: '120 fotos y videos, destacada hasta que se venda, asesoría.', top: true,
       why: 'El nivel más completo. Subes hasta 120 fotos y videos en HD, tu publicación queda destacada y activa hasta que se venda, sale en el Instagram y en las historias de Ruedda, y te asesoramos para armarla. El targeting dentro de la app llega pronto.',
       perks: [['cam', 'Hasta 120 fotos y videos en HD'], ['ig', 'En el Instagram y en las historias de Ruedda'], ['tag', 'Destacada y publicada hasta que se venda'], ['help', 'Asesoría para la publicación'], ['target', 'Targeting dentro de la app', 'pronto']] }
   ];
   var SUBASTA = [
-    { id: 'gratis', name: 'Subasta gratis', price: '$0', desc: 'Subastar tu vehículo no te cuesta nada.', free: true,
-      why: 'Subastar en Ruedda es gratis para quien vende. Si la subasta se cierra, quien gana paga a Ruedda un cargo fijo de $60 más el 2% del precio de venta. Tú no pagas nada.',
-      perks: [['gavel', 'Publicar la subasta es gratis'], ['coin', 'Quien gana paga $60 + 2% del precio de venta']] }
+    { id: 'gratis', name: 'Subasta gratis', price: precioTxt('gratis'), desc: 'Subastar tu vehículo no te cuesta nada.', free: true,
+      why: 'Subastar en Ruedda es gratis para quien vende. Si la subasta se cierra, quien gana paga a Ruedda un cargo fijo de ' + FEE + ' más el 2% del precio de venta. Tú no pagas nada.',
+      perks: [['gavel', 'Publicar la subasta es gratis'], ['coin', 'Quien gana paga ' + FEE + ' + 2% del precio de venta']] }
   ];
   var COMUN = 'Todos los niveles incluyen fotos reales, precio visible y chat directo.';
 
@@ -143,7 +150,7 @@
   function tipo() { try { return pendingVenderType === 'subasta' ? 'subasta' : 'particular'; } catch (e) { return 'particular'; } }
   function lista(t) { return t === 'subasta' ? SUBASTA : NIVELES; }
   function card(n, t, demo) {
-    var precio = n.price === '$0' ? '<span class="rdpl-p">$0</span>' : '<span class="rdpl-p">' + n.price + '<small>' + (t === 'subasta' ? '' : ' una vez') + '</small></span>';
+    var precio = n.id === 'gratis' ? '<span class="rdpl-p">' + n.price + '</span>' : '<span class="rdpl-p">' + n.price + '<small> una vez</small></span>';
     return '<div class="plan-card rdpl' + (n.top ? ' top' : '') + '" id="plan-card-' + n.id + '" data-id="' + n.id + '">' +
       '<div class="rdpl-h"><span class="rdpl-n">' + esc(n.name) + '</span>' +
       '<button type="button" class="rdpl-i" data-why aria-label="¿Qué incluye ' + esc(n.name) + '?">' + ic('i') + '</button>' + precio + '</div>' +
@@ -257,7 +264,7 @@
     var pinta = function () {
       var quedan = n - Object.keys(off).length, falta = quedan - max, k = D.getElementById('rdg-k'), ok = D.getElementById('rdg-ok');
       k.className = 'rdg-k' + (falta <= 0 ? ' ok' : '');
-      k.innerHTML = quedan + ' de ' + max + ' <span>' + (falta > 0 ? 'quita ' + falta + ' más' : 'listo') + '</span>';
+      k.innerHTML = quedan + ' / ' + max + ' <span>' + (falta > 0 ? 'quita ' + falta + ' más' : 'listo') + '</span>';
       ok.disabled = falta > 0;
       ok.textContent = falta > 0 ? 'Quita ' + falta + ' foto' + (falta === 1 ? '' : 's') : 'Seguir con ' + quedan + ' fotos';
       g.querySelectorAll('.rdg-t').forEach(function (b) { b.classList.toggle('off', !!off[b.getAttribute('data-i')]); });
@@ -312,7 +319,7 @@
         '<div class="rdg-bar"><i style="width:' + Math.min(100, Math.round(s.usados / s.tam * 100)) + '%"></i></div>' +
         (libre ? '<button type="button" class="rdg-b" data-a="go">Publicar vehículo' + ic('arrow') + '</button>' :
           s.autos.map(function (a) {
-            return '<div class="rdg-row"><img alt="" src="' + esc(foto(a)) + '"><div><b>' + esc(a.titulo || [a.year, a.marca, a.modelo].filter(Boolean).join(' ')) + '</b><small>' + (a.precio_usd ? '$' + Number(a.precio_usd).toLocaleString('es-VE') : '') + (a.estado !== 'activa' ? ' · en revisión' : '') + '</small></div>' +
+            return '<div class="rdg-row"><img alt="" src="' + esc(foto(a)) + '"><div><b>' + esc(a.titulo || [a.year, a.marca, a.modelo].filter(Boolean).join(' ')) + '</b><small>' + (a.precio_usd && !LOCAL ? '$' + Number(a.precio_usd).toLocaleString('es-VE') : '') + (a.estado !== 'activa' ? ' · en revisión' : '') + '</small></div>' +
               '<button type="button" class="dk" data-a="sold" data-id="' + a.id + '">Vendido</button><button type="button" data-a="free" data-id="' + a.id + '">Liberar</button></div>';
           }).join('')) +
         '<button type="button" class="rdg-b2" data-a="x">' + (libre ? 'Ahora no' : 'Cerrar') + '</button></div>';
@@ -391,12 +398,22 @@
   // el pago de una renovación no crea otra publicación: reactiva la vencida
   function pubWrap(fn) {
     return async function (opts) {
-      if (!window._rdRenovar) return fn.apply(this, arguments);
+      if (ECO && !window._rdRenovar) {
+        var eq = eqLista(), ta = D.getElementById('desc-textarea');
+        if (eq.length) window._rdEquipo = eq;
+        if (ta && eq.length && ta.value.indexOf('Equipamiento:') < 0) ta.value = ta.value.trim() + '\n\nEquipamiento: ' + eq.join(', ') + '.';
+      }
+      if (!window._rdRenovar) {
+        var t0 = Date.now(), res = await fn.apply(this, arguments);
+        if (!insHooked) guardarDespues(t0);
+        return res;
+      }
       var ok = await renovarYa();
       if (ok && opts && typeof opts.despues === 'function') { try { opts.despues(); } catch (e) {} }
     };
   }
   // nivel y equipamiento quedan guardados en la publicación (si la base aún no tiene esas columnas, no pasa nada)
+  var insHooked = false;
   function insWrap(fn) {
     return async function (tabla, payload) {
       var err = await fn.apply(this, arguments);
@@ -421,6 +438,52 @@
     };
   }
 
+  // ── formulario clásico (Colombia y Canadá): sección de equipamiento ──
+  var EQ = { aire: '', gas: '', extra: [] };
+  var EQ_AIRE = [['si', 'Sí, funciona'], ['falla', 'Sí, no enfría'], ['no', 'No tiene']];
+  var EQ_GAS = [['no', 'No'], ['gnv', 'Sí, GNV']];
+  var EQ_EXTRA = ['Vidrios eléctricos', 'Cierre centralizado', 'Alarma', 'Bluetooth', 'Pantalla / CarPlay', 'Cámara de retroceso', 'Sensores de estacionamiento', 'Asientos de cuero', 'Techo solar', 'Rines de aleación', 'Bolsas de aire', 'Frenos ABS', 'Control de crucero', 'Encendido por botón', 'Llave de repuesto'];
+  function eqLista() {
+    var a = [];
+    if (EQ.aire === 'si') a.push('Aire acondicionado'); else if (EQ.aire === 'falla') a.push('Aire acondicionado (no enfría)'); else if (EQ.aire === 'no') a.push('Sin aire acondicionado');
+    if (EQ.gas === 'gnv') a.push('Gas GNV');
+    return a.concat(EQ.extra);
+  }
+  function equipoClasico() {
+    var ta = D.getElementById('desc-textarea');
+    if (!ECO || !ta || D.getElementById('rdeq')) return;
+    var grp = ta.closest('.form-group'); if (!grp) return;
+    var st = D.createElement('style');
+    st.textContent = '#rdeq .rdeq-c{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#rdeq button{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--border,rgba(255,255,255,.1));background:var(--card,#111);color:var(--w70,rgba(255,255,255,.7));font:500 13px var(--font);cursor:pointer}#rdeq button.on{background:var(--white,#fff);color:var(--bg,#000);border-color:var(--white,#fff)}#rdeq small{display:block;font-size:11px;color:var(--muted,rgba(255,255,255,.45));margin:4px 0 6px}';
+    D.head.appendChild(st);
+    var g = D.createElement('div'); g.className = 'form-group'; g.id = 'rdeq';
+    var fila = function (k, ops, multi) { return '<div class="rdeq-c" data-k="' + k + '"' + (multi ? ' data-m="1"' : '') + '>' + ops.map(function (o) { var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return '<button type="button" data-v="' + esc(v) + '">' + esc(t) + '</button>'; }).join('') + '</div>'; };
+    g.innerHTML = '<label class="form-label">Equipamiento.</label><small>Aire acondicionado</small>' + fila('aire', EQ_AIRE) + '<small>¿Tiene gas?</small>' + fila('gas', EQ_GAS) + '<small>Equipamiento · puedes marcar varios</small>' + fila('extra', EQ_EXTRA, 1);
+    grp.parentNode.insertBefore(g, grp);
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var row = b.parentNode, k = row.getAttribute('data-k'), v = b.getAttribute('data-v');
+      if (row.getAttribute('data-m')) { var i = EQ.extra.indexOf(v); if (i > -1) EQ.extra.splice(i, 1); else EQ.extra.push(v); b.classList.toggle('on', i < 0); }
+      else { EQ[k] = EQ[k] === v ? '' : v; row.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-v') === EQ[k]); }); }
+      try { window._rdHapticNow && window._rdHapticNow('LIGHT'); } catch (_) {}
+    });
+  }
+  // sin _rdInsertarSeguro (Colombia y Canadá): nivel y equipamiento se guardan después de publicar
+  async function guardarDespues(t0) {
+    var up = {};
+    if (window._rdPlanElegido) up.plan = window._rdPlanElegido;
+    if (window._rdEquipo && window._rdEquipo.length) up.equipamiento = window._rdEquipo;
+    var sb = typeof _supa !== 'undefined' ? _supa : null, uid = (typeof USER_STATE !== 'undefined' && USER_STATE.id) || null;
+    if (!Object.keys(up).length || !sb || !uid) return;
+    var tabla = (typeof pendingVenderType !== 'undefined' && (pendingVenderType === 'subasta' || pendingVenderType === 'chocado')) ? 'auctions' : 'listings';
+    if (tabla === 'auctions') delete up.plan;
+    if (!Object.keys(up).length) return;
+    try {
+      var r = await sb.from(tabla).select('id').eq('user_id', uid).gte('created_at', new Date(t0 - 5000).toISOString()).order('created_at', { ascending: false }).limit(1);
+      if (r.data && r.data[0]) await sb.from(tabla).update(up).eq('id', r.data[0].id);
+    } catch (e) {}
+  }
+
   function init() {
     sync();
     if (typeof window.openPricingSheet === 'function') window.openPricingSheet = abrirPlanes;
@@ -428,9 +491,10 @@
     if (typeof window.openVenderForm === 'function') { var ovf = conEspacio(window.openVenderForm); window.openVenderForm = function () { window._rdRenovar = null; window._rdPagando = false; return ovf.apply(this, arguments); }; }
     if (typeof window.handlePublicar === 'function') window.handlePublicar = conEspacio(window.handlePublicar);
     if (typeof window.publishListing === 'function') window.publishListing = pubWrap(window.publishListing);
-    if (typeof window._rdInsertarSeguro === 'function') window._rdInsertarSeguro = insWrap(window._rdInsertarSeguro);
+    if (typeof window._rdInsertarSeguro === 'function') { window._rdInsertarSeguro = insWrap(window._rdInsertarSeguro); insHooked = true; }
+    equipoClasico();
     if (typeof window._rdPubErrorAmigable === 'function') window._rdPubErrorAmigable = errWrap(window._rdPubErrorAmigable);
   }
-  window.RDPL = { renovar: renovar, niveles: NIVELES, subasta: SUBASTA, fotos: FOTOS, precio: PRECIO, vitrinas: VITRINAS, espacios: espacios };
+  window.RDPL = { pais: PAIS, local: LOCAL, precioTxt: precioTxt, renovar: renovar, niveles: NIVELES, subasta: SUBASTA, fotos: FOTOS, precio: PRECIO, vitrinas: VITRINAS, espacios: espacios };
   init();
 })();
