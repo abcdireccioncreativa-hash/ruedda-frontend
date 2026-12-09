@@ -62,17 +62,17 @@
     'html[data-theme="light"] .rds{--rds-tile:#f4f4ef}html[data-theme="light"] .rds-t{color:#0b0b0b}html[data-theme="light"] .rds-x em{background:rgba(0,0,0,.06);color:rgba(0,0,0,.75)}',
     'html[data-theme="light"] .rds-a{background:#0b0b0b;color:#fff}',
     // pestaña "subastar es gratis"
-    '.rdg2{position:fixed;left:0;right:0;bottom:0;z-index:9500;overflow:hidden;border-radius:30px 30px 0 0;padding:44px 28px calc(22px + env(safe-area-inset-bottom));text-align:center;color:#fff;transform:translate3d(0,110%,0);transition:transform .62s ' + EZ + ';box-shadow:none;touch-action:none;font-family:var(--font,inherit)}',
+    '.rdg2{position:fixed;left:0;right:0;bottom:0;z-index:9500;overflow:hidden;border-radius:30px 30px 0 0;padding:40px 24px calc(22px + env(safe-area-inset-bottom));text-align:left;color:#fff;transform:translate3d(0,110%,0);transition:transform .62s ' + EZ + ';box-shadow:none;touch-action:none;font-family:var(--font,inherit)}',
     '.rdg2.on{transform:none}.rdg2.out{transition:transform .42s ' + EZC + '}',
     '.rdg2 i.b{position:absolute;inset:0;background:radial-gradient(120% 140% at 0% 0%,#ff6a2b 0%,' + O + ' 55%,#e63500 100%)}',
     '.rdg2 i.y{position:absolute;inset:0;background:' + Y + ';transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}',
     '.rdg2.c i.y{opacity:0}',
-    '.rdg2 .tx{position:relative;opacity:0;transform:translate3d(0,8px,0);transition:opacity .5s ease,transform .6s ' + EZ + '}',
+    '.rdg2 .tx{position:relative;z-index:2;opacity:0;transform:translate3d(0,8px,0);transition:opacity .5s ease,transform .6s ' + EZ + '}',
     '.rdg2.c .tx{opacity:1;transform:none;transition-delay:.25s}',
     '.rdg2 h4{margin:0;white-space:nowrap;font-size:19px;line-height:1.15;font-weight:700;letter-spacing:-.4px}',
-    '.rdg2 p{margin:4px 0 0;font-size:14px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.86)}',
+    '.rdg2 p{margin:3px 0 0;font-size:14px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.86)}',
     '.rdg2 button{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .4s ease .5s,transform .2s;-webkit-tap-highlight-color:transparent}',
-    '.rdg2.c button{opacity:1}.rdg2 button:active{transform:scale(.88)}.rdg2 button svg{width:16px;height:16px}','.rdg2 .fl{display:block;width:19px;height:auto;margin:16px auto 0;opacity:.95}','.rdg2 small{display:block;max-width:300px;margin:8px auto 0;font-size:10px;line-height:1.45;font-weight:500;letter-spacing:.1px;color:rgba(255,255,255,.62)}',
+    '.rdg2.c button{opacity:1}.rdg2 button:active{transform:scale(.88)}.rdg2 button svg{width:16px;height:16px}','.rdg2 .fl{display:block;width:17px;height:auto;margin:14px 0 0;opacity:.95}','.rdg2 small{display:block;width:51%;margin:8px 0 0;font-size:9.5px;line-height:1.28;font-weight:500;letter-spacing:.05px;color:rgba(255,255,255,.7)}','.rdg2 .car{position:absolute;z-index:1;right:-14px;bottom:calc(6px + env(safe-area-inset-bottom));width:min(50%,260px);height:auto;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(90,20,0,.35));opacity:0;transform:translate3d(28px,0,0);transition:opacity .6s ease,transform .9s ' + EZ + '}','.rdg2.c .car{opacity:1;transform:none;transition-delay:.35s}',
     '@media (min-width:900px){.rdg2{padding-bottom:30px}.rds{bottom:20px;border-radius:32px;left:20px;right:20px}}',
     '@media (prefers-reduced-motion:reduce){.rds,.rdg2,.rdg2 i.y,.rdg2 .tx{transition-duration:.01s!important}}',
     // lote en las tarjetas
@@ -140,9 +140,8 @@
   }
   function mostrarTab() {
     if (tab) return;
-    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
     var t = D.createElement('div'); t.className = 'rdg2'; t.setAttribute('role', 'status');
-    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar vehículos es gratis</h4><p>de por vida</p><img class="fl" src="/assets/ruedda-iso-blanco.png" alt="" width="15" height="16"><small>Publicar una subasta no tiene costo para quien vende. Quien gana paga $60 + 2% del precio final. Sujeto a los términos de Ruedda.</small></div><button type="button" aria-label="Cerrar">' + XI + '</button>';
+    t.innerHTML = '<i class="b"></i><i class="y"></i><div class="tx"><h4>subastar vehículos es gratis</h4><p>de por vida</p><img class="fl" src="/assets/ruedda-iso-blanco.png" alt="" width="17" height="18"><small>Publicar una subasta en Ruedda no tiene costo para quien vende, hoy ni nunca: sin cuotas mensuales ni cargos por publicar. Solo se aplica una comisión del 2% sobre el precio final de cada subasta adjudicada. Sujeto a los términos y condiciones de Ruedda.</small></div><img class="car" src="/assets/rd-sub-4runner.webp" alt="" width="600" height="349"><button type="button" aria-label="Cerrar">' + XI + '</button>';
     D.body.appendChild(t); tab = t;
     requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('on'); }); });
     setTimeout(function () { t.classList.add('c'); }, 520);
@@ -184,7 +183,7 @@
       window.selectSection = function (s) {
         var antes = typeof currentSection !== 'undefined' ? currentSection : '';
         var r = ss.apply(this, arguments);
-        if (s === 'subastas' && antes === 'market') setTimeout(mostrarTab, 380);
+        if (s === 'subastas' && antes !== 'subastas') setTimeout(mostrarTab, 380);
         else if (s !== 'subastas') cerrarTab();
         return r;
       };
