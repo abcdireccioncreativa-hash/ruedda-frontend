@@ -12032,6 +12032,7 @@ function openDetail(id,origin){
         if(data[0]?.amount>currentAuction.currentBid){currentAuction.currentBid=data[0].amount;}
         renderBidHistory();
         renderDetailBid();
+        _renderDetailStatsCard(currentAuction);
       }
     });
   }
@@ -12125,13 +12126,13 @@ function _renderDetailStatsCard(a){
   const _ic=(p)=>`<svg fill="none" viewBox="0 0 24 24" stroke="var(--w55)" stroke-width="1.7" style="width:15px;height:15px;flex-shrink:0">${p}</svg>`;
   const icoClock=_ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
   const icoCal=_ic('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/>');
-  const icoHammer='<img src="'+RD_IMG.gavel+'" style="width:15px;height:15px;object-fit:contain;opacity:.55;flex-shrink:0" alt="">';
+  const icoHammer='<img class="icon-invert-light" src="'+RD_IMG.gavel+'" style="width:15px;height:15px;object-fit:contain;opacity:.55;flex-shrink:0" alt="">';
   const icoEye=_ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>');
   const dEnd=new Date(a.endTime);
   const fecha=dEnd.toLocaleDateString('es-VE',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
   const hora=dEnd.toLocaleTimeString('es-VE',{hour:'numeric',minute:'2-digit'});
   const vistas=(((a.viewCount||0))*VIEW_DISPLAY_FACTOR).toLocaleString();
-  const lbl='font-size:13px;font-weight:700;color:#fff;letter-spacing:-.1px';
+  const lbl='font-size:13px;font-weight:700;color:var(--white);letter-spacing:-.1px';
   const val='display:flex;align-items:center;gap:8px;font-size:13px;color:var(--w85);font-weight:400';
   const row='display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--w6)';
   box.innerHTML=`
