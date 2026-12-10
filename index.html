@@ -7376,6 +7376,15 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
 .rdj-l svg{width:26px;height:26px;stroke:var(--white);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .rdj-l b{display:block;font-size:15px;font-weight:600;letter-spacing:-.1px;line-height:1.3}
 .rdj-l span{display:block;font-size:12.5px;color:var(--w55);line-height:1.45;margin-top:2px}
+/* botón de info junto a "Si gano, compro" */
+.rdj-l b.rdj-bi{display:flex;align-items:center;gap:6px}
+.rdj-i{width:28px;height:28px;margin:-6px 0;padding:0;border:none;background:none;color:var(--w55);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;transition:color .15s}
+.rdj-i[aria-expanded="true"]{color:var(--white)}
+.rdj-l .rdj-i svg{width:17px;height:17px;margin:0;stroke:currentColor;stroke-width:1.8}
+.rdj-info{margin-top:10px;padding:12px 14px;border:1px solid var(--w12);border-radius:12px;font-size:12.5px;line-height:1.5;color:var(--w75)}
+.rdj-info[hidden]{display:none}
+.rdj-info a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--white);text-decoration:none}
+.rdj-info a svg{width:14px;height:14px;margin:0;fill:currentColor;stroke:none}
 .rdj-n{font-size:12.5px;color:var(--w40);line-height:1.5;margin:22px 0 0}
 .rdj-ck{display:flex;align-items:flex-start;gap:12px;cursor:pointer;margin-bottom:18px}
 .rdj-ck span{font-size:14px;color:var(--w75);line-height:1.5}
@@ -7431,7 +7440,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
         </dl>
         <ul class="rdj-l">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/></svg><div><b>Tengo los fondos</b><span>Dispongo del dinero para pagar mi oferta y conozco el estado del vehículo.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10l7.4 7.4a2.1 2.1 0 0 1-3 3L10 13"/><path d="M6 9l4 4"/><path d="M13 10L9 6"/><path d="M3 21h7"/><path d="M6.8 15.8l-3.6-3.6a1 1 0 0 1 0-1.4L9.8 4.2a1 1 0 0 1 1.4 0l3.6 3.6a1 1 0 0 1 0 1.4l-6.6 6.6a1 1 0 0 1-1.4 0z"/></svg><div><b>Si gano, compro</b><span>Completo la compra en los plazos de la subasta. La oferta no se puede retirar.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10l7.4 7.4a2.1 2.1 0 0 1-3 3L10 13"/><path d="M6 9l4 4"/><path d="M13 10L9 6"/><path d="M3 21h7"/><path d="M6.8 15.8l-3.6-3.6a1 1 0 0 1 0-1.4L9.8 4.2a1 1 0 0 1 1.4 0l3.6 3.6a1 1 0 0 1 0 1.4l-6.6 6.6a1 1 0 0 1-1.4 0z"/></svg><div><b class="rdj-bi">Si gano, compro<button type="button" class="rdj-i" aria-label="Más información" aria-expanded="false" aria-controls="rdj-info-compra" onclick="const p=document.getElementById('rdj-info-compra'),o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o))"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg></button></b><span>Completo la compra en los plazos de la subasta. La oferta no se puede retirar.</span><div class="rdj-info" id="rdj-info-compra" hidden>La única razón válida para no adquirir el vehículo es que la publicación contenga información falsa. En ese caso, solicita la devolución de tu hold por nuestro canal de WhatsApp.<br><a href="https://wa.me/584241399589?text=Hola,%20quiero%20solicitar%20la%20devoluci%C3%B3n%20de%20mi%20hold%20por%20informaci%C3%B3n%20falsa%20en%20una%20publicaci%C3%B3n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9A11.82 11.82 0 0 0 12.05 0Zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34Z"/></svg>Solicitar devolución por WhatsApp</a></div></div></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 20.8A12 12 0 0 1 3.5 6 12 12 0 0 0 12 3a12 12 0 0 0 8.5 3 12 12 0 0 1-.1 7"/><path d="M15 19l2 2 4-4"/></svg><div><b>Si me superan, quedo en reserva</b><span>Mi oferta se guarda como respaldo y protege la integridad del mercado.</span></div></li>
         </ul>
         <div class="rdj-sg">
@@ -13296,7 +13305,7 @@ function _openBidModalReal(){
   const min=Math.max(150,currentAuction.currentBid);
   document.getElementById('modal-subtitle').textContent=currentAuction.title;
   document.getElementById('bid-min-display').textContent=fmtBid(min);
-  {const v=document.getElementById('rdj-veh'),m=document.getElementById('rdj-min'),n=document.getElementById('rdj-name');if(v)v.textContent=currentAuction.title||'Antes de ofertar';if(m)m.textContent=fmtBid(min);if(n)n.value='';}
+  {const v=document.getElementById('rdj-veh'),m=document.getElementById('rdj-min'),n=document.getElementById('rdj-name');if(v)v.textContent=currentAuction.title||'Antes de ofertar';if(m)m.textContent=fmtBid(min);if(n)n.value='';const ip=document.getElementById('rdj-info-compra');if(ip){ip.hidden=true;document.querySelector('.rdj-i')?.setAttribute('aria-expanded','false');}}
   document.getElementById('bid-input-field').value='';
   document.getElementById('bid-input-field').placeholder=fmtNum(min);
   {const an=document.getElementById('bid-anon');if(an)an.checked=false;}
