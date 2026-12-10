@@ -7402,6 +7402,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
 .rdj-sg input:focus{border-bottom-color:var(--white)}
 .rdj-sg input::placeholder{color:var(--w30)}
 .rdj-sg small{display:block;font-size:12px;color:var(--w40);margin-top:7px}
+.rdj-sg small.rdj-warn{color:var(--white);font-weight:500}
 .rdj-w{font-size:12.5px;color:var(--w45);text-align:center;margin:12px 0 0}
 </style>
 <!-- BID MODAL -->
@@ -7425,8 +7426,8 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
         </ul>
         <div class="rdj-sg">
           <label for="rdj-name">Firma</label>
-          <input id="rdj-name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Escribe tu nombre completo" oninput="updateBidTerms(document.getElementById('bid-terms-check'))">
-          <small>Al escribir tu nombre firmas este compromiso conforme a los Términos de Subasta de Ruedda.</small>
+          <input id="rdj-name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Nombre y apellido" oninput="updateBidTerms(document.getElementById('bid-terms-check'))">
+          <small id="rdj-hint">Escribe tu nombre y apellido. Al hacerlo firmas este compromiso conforme a los Términos de Subasta de Ruedda.</small>
         </div>
       </div>
 
@@ -13296,7 +13297,9 @@ function _openBidModalReal(){
 
 function updateBidTerms(input){
   const _nm=document.getElementById('rdj-name');
-  const _sig=!_nm||(_nm.value.trim().split(/\s+/).filter(w=>w.length>1).length>=2);
+  const _nw=_nm?_nm.value.trim().split(/\s+/).filter(w=>w.length>1).length:2, _sig=_nw>=2;
+  const _h=document.getElementById('rdj-hint');
+  if(_h){ if(_nm&&_nw===1){_h.textContent='Falta tu apellido: escribe nombre y apellido para firmar.';_h.classList.add('rdj-warn');} else if(_nm&&!_nw&&input&&input.checked){_h.textContent='Escribe tu nombre y apellido para firmar.';_h.classList.add('rdj-warn');} else {_h.textContent='Escribe tu nombre y apellido. Al hacerlo firmas este compromiso conforme a los Términos de Subasta de Ruedda.';_h.classList.remove('rdj-warn');} }
   const ui=document.getElementById('bid-terms-ui');
   const icon=document.getElementById('bid-terms-icon');
   const cta=document.getElementById('bid-terms-cta');
