@@ -7385,11 +7385,11 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
 #bid-terms-cta:not(:disabled):active{transform:scale(.985)}
 .rdj-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
 .rdj-k{display:inline-flex;align-items:center;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--w50)}
-.rdj-cb{display:inline-grid;grid-template-columns:repeat(3,3px);grid-template-rows:repeat(4,3px);gap:1px;margin-left:9px}
-.rdj-cb i{background:var(--white);border-radius:.6px;opacity:.22;animation:rdjCb 1.5s ease-in-out infinite}
-.rdj-cb i:nth-child(1){grid-area:1/2}.rdj-cb i:nth-child(2){grid-area:2/1;animation-delay:.15s}.rdj-cb i:nth-child(3){grid-area:2/3;animation-delay:.3s}.rdj-cb i:nth-child(4){grid-area:3/2;animation-delay:.45s}.rdj-cb i:nth-child(5){grid-area:4/3;animation-delay:.6s}
-@keyframes rdjCb{0%,100%{opacity:.22}30%{opacity:1}60%{opacity:.22}}
-@media (prefers-reduced-motion:reduce){.rdj-cb i{animation:none;opacity:.7}}
+.rdj-cb{width:13px;height:13px;margin-left:8px;color:var(--white);flex:none}
+.rdj-cb rect{animation:rdjCb 1.2s cubic-bezier(.45,0,.55,1) infinite backwards}
+.rdj-cb rect:nth-child(2){animation-delay:.3s}.rdj-cb rect:nth-child(3){animation-delay:.6s}.rdj-cb rect:nth-child(4){animation-delay:.9s}
+@keyframes rdjCb{0%{opacity:.2}25%{opacity:1}50%,100%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.rdj-cb rect{animation:none}.rdj-cb rect:nth-child(2n){opacity:.28}}
 .rdj-pill{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:100px;border:1px solid var(--w25);color:var(--white)}
 .rdj-tk{margin:20px 0 0;border:1px solid var(--w12);border-radius:16px;padding:4px 16px}
 .rdj-tk div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;font-size:14px}
@@ -7412,7 +7412,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
     <!-- STEP 1: DECLARATION -->
     <div id="bid-step-terms">
       <div class="rdj">
-        <div class="rdj-top"><span class="rdj-k">Contrato digital de oferta<span class="rdj-cb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span class="rdj-pill">Vinculante</span></div>
+        <div class="rdj-top"><span class="rdj-k">Contrato digital de oferta<svg class="rdj-cb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.2" y="3.2" width="8" height="8" rx="1.6"/><rect x="12.8" y="3.2" width="8" height="8" rx="1.6"/><rect x="12.8" y="12.8" width="8" height="8" rx="1.6"/><rect x="3.2" y="12.8" width="8" height="8" rx="1.6"/></svg></span><span class="rdj-pill">Vinculante</span></div>
         <h3 class="rdj-t" id="rdj-veh">Antes de ofertar</h3>
         <dl class="rdj-tk">
           <div><dt>Oferta mínima</dt><dd id="rdj-min">—</dd></div>
