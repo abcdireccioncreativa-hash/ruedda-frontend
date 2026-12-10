@@ -5754,6 +5754,16 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
 .rdj-sg small{display:block;font-size:12px;color:var(--w40);margin-top:7px}
 .rdj-sg small.rdj-warn{color:var(--white);font-weight:500}
 .rdj-w{font-size:12.5px;color:var(--w45);text-align:center;margin:12px 0 0}
+/* oferta anónima: casilla en el paso del monto */
+.rdj-anon{display:flex;align-items:flex-start;gap:12px;cursor:pointer;margin:0 0 18px;padding:14px 16px;border:1px solid var(--w12);border-radius:14px;transition:border-color .15s}
+.rdj-anon input{position:absolute;opacity:0;width:0;height:0}
+.rdj-anon i{width:20px;height:20px;flex:none;margin-top:1px;border-radius:6px;border:1.5px solid var(--w18);display:flex;align-items:center;justify-content:center;transition:all .15s}
+.rdj-anon i svg{width:10px;height:10px;fill:none;stroke:var(--bg);stroke-width:2.5;opacity:0}
+.rdj-anon input:checked+i{background:var(--white);border-color:var(--white)}
+.rdj-anon input:checked+i svg{opacity:1}
+.rdj-anon:has(input:checked){border-color:var(--w30)}
+.rdj-anon b{display:block;font-size:14px;font-weight:600;color:var(--white)}
+.rdj-anon small{display:block;font-size:12.5px;color:var(--w45);margin-top:2px;line-height:1.4}
 </style>
 <!-- BID MODAL -->
 <div class="modal-overlay" id="bid-modal" onclick="closeBidModalOutside(event)">
@@ -5810,6 +5820,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
       </div>
 
       <div class="bid-min-note" style="margin-bottom:20px">oferta mínima: <span id="bid-min-display">$0</span></div>
+      <label class="rdj-anon"><input type="checkbox" id="bid-anon"><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="m2 7 3.5 3.5 6.5-7"/></svg></i><span><b>Oferta anónima</b><small>En el historial de la subasta aparecerá “Oferta anónima” en lugar de tu nombre.</small></span></label>
       <button class="btn-confirm-bid" onclick="confirmBidCheck()">confirmar oferta</button>
     </div>
   </div>
@@ -10139,10 +10150,11 @@ function openDetail(id,origin){
   renderBidHistory();
   // Cargar historial real desde Supabase
   if(_supa){
-    _supa.from('bids').select('amount,user_id,created_at,users(nombre,username)').eq('auction_id',id).order('amount',{ascending:false}).then(({data})=>{
+    // bids_publicas oculta el nombre de las ofertas anónimas en el servidor; si aún no existe, consulta de siempre
+    _supa.rpc('bids_publicas',{p_auction_id:id}).then(r=>r.error?_supa.from('bids').select('amount,user_id,created_at,users(nombre,username)').eq('auction_id',id).order('amount',{ascending:false}):r).then(({data})=>{
       if(data&&data.length){
         currentAuction.bids=data.map((b,i)=>({
-          user:b.users?.nombre||b.users?.username||'usuario',
+          user:b.anonimo?(b.mia?'Oferta anónima · tú':'Oferta anónima'):(b.nombre||b.users?.nombre||b.users?.username||'usuario'),
           time:new Date(b.created_at).toLocaleDateString('es-VE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),
           amount:b.amount,
           top:i===0
@@ -11070,6 +11082,7 @@ function _openBidModalReal(){
   {const v=document.getElementById('rdj-veh'),m=document.getElementById('rdj-min'),n=document.getElementById('rdj-name');if(v)v.textContent=currentAuction.title||'Antes de ofertar';if(m)m.textContent=fmtBid(min);if(n)n.value='';}
   document.getElementById('bid-input-field').value='';
   document.getElementById('bid-input-field').placeholder=fmtNum(min);
+  {const an=document.getElementById('bid-anon');if(an)an.checked=false;}
   // reset to step 1
   document.getElementById('bid-step-terms').style.display='block';
   document.getElementById('bid-step-input').style.display='none';
@@ -11133,7 +11146,7 @@ function confirmBidCheck(){
       <div style="width:36px;height:4px;background:var(--w15);border-radius:2px;margin:0 auto 24px"></div>
       <div style="font-size:13px;font-weight:600;color:var(--w35);text-align:center;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">confirmar oferta</div>
       <div style="font-size:32px;font-weight:800;letter-spacing:-1px;text-align:center;color:var(--white);margin-bottom:4px">${fmtBid(val)}</div>
-      <div style="font-size:14px;color:var(--w40);text-align:center;margin-bottom:28px">${currentAuction.title}</div>
+      <div style="font-size:14px;color:var(--w40);text-align:center;margin-bottom:28px">${currentAuction.title}${document.getElementById('bid-anon')?.checked?' · oferta anónima':''}</div>
       <div style="display:flex;gap:10px">
         <button onclick="this.closest('div[style*=inset]').remove()" style="flex:1;background:var(--w7);border:1px solid var(--w10);border-radius:14px;padding:15px;font-family:var(--font);font-size:15px;font-weight:600;color:var(--w60);cursor:pointer">cancelar</button>
         <button onclick="this.closest('div[style*=inset]').remove();confirmBid()" style="flex:1.6;background:var(--lime);border:none;border-radius:14px;padding:15px;font-family:var(--font);font-size:15px;font-weight:800;color:var(--lime-ink);cursor:pointer">sí, ofertar</button>
@@ -11155,7 +11168,8 @@ async function confirmBid(){
   const prevCount = currentAuction.bidCount;
   // optimistic UI
   currentAuction.currentBid=val;currentAuction.bidCount++;
-  currentAuction.bids.unshift({user:'tú ★',time:'ahora mismo',amount:val,top:true});
+  const _anon=!!document.getElementById('bid-anon')?.checked;
+  currentAuction.bids.unshift({user:_anon?'Oferta anónima · tú':'tú ★',time:'ahora mismo',amount:val,top:true});
   currentAuction.bids.forEach((b,i)=>b.top=i===0);
   renderDetailBid();renderBidHistory();
   closeBidModal();
@@ -11176,6 +11190,8 @@ async function confirmBid(){
       return;
     }
     if(data){ currentAuction.currentBid=data.current_bid; currentAuction.bidCount=data.bid_count; renderDetailBid(); }
+    // oferta anónima: se marca la puja recién creada (solo la propia, lo valida el servidor)
+    if(_anon){ _supa.rpc('marcar_oferta_anonima',{p_auction_id:currentAuction.id,p_amount:val}).then(({error:e})=>{ if(e) console.warn('[ruedda oferta anónima]',e.message); }); }
   }
   // API como secundario — fire and forget
   _apiPost('/api/place-bid',{auction_id:currentAuction.id,monto:val}).catch(e=>console.warn('[ruedda confirmBid API]',e.message));
