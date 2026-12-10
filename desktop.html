@@ -5733,6 +5733,21 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
 #bid-terms-icon{stroke:var(--bg)}
 #bid-terms-cta:not(:disabled){background:var(--white)!important;color:var(--bg)!important}
 #bid-terms-cta:not(:disabled):active{transform:scale(.985)}
+.rdj-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+.rdj-k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--w50)}
+.rdj-pill{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:100px;border:1px solid var(--w25);color:var(--white)}
+.rdj-tk{margin:20px 0 0;border:1px solid var(--w12);border-radius:16px;padding:4px 16px}
+.rdj-tk div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;font-size:14px}
+.rdj-tk div+div{border-top:1px solid var(--w8)}
+.rdj-tk dt{color:var(--w50)}
+.rdj-tk dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.rdj-sg{margin:22px 0 0}
+.rdj-sg label{display:block;font-size:13px;font-weight:600;color:var(--w75);margin:0 0 8px}
+.rdj-sg input{width:100%;box-sizing:border-box;background:transparent;border:none;border-bottom:1.5px solid var(--w25);border-radius:0;padding:8px 0 10px;font-family:var(--font);font-size:20px;font-weight:500;letter-spacing:-.2px;color:var(--white);outline:none;transition:border-color .15s}
+.rdj-sg input:focus{border-bottom-color:var(--white)}
+.rdj-sg input::placeholder{color:var(--w30)}
+.rdj-sg small{display:block;font-size:12px;color:var(--w40);margin-top:7px}
+.rdj-w{font-size:12.5px;color:var(--w45);text-align:center;margin:12px 0 0}
 </style>
 <!-- BID MODAL -->
 <div class="modal-overlay" id="bid-modal" onclick="closeBidModalOutside(event)">
@@ -5742,14 +5757,22 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
     <!-- STEP 1: DECLARATION -->
     <div id="bid-step-terms">
       <div class="rdj">
-        <h3 class="rdj-t">Antes de ofertar</h3>
-        <p class="rdj-st">Confirma estos tres puntos para participar.</p>
+        <div class="rdj-top"><span class="rdj-k">Contrato de oferta</span><span class="rdj-pill">Vinculante</span></div>
+        <h3 class="rdj-t" id="rdj-veh">Antes de ofertar</h3>
+        <dl class="rdj-tk">
+          <div><dt>Oferta mínima</dt><dd id="rdj-min">—</dd></div>
+          <div><dt>Tipo de compromiso</dt><dd>Firme e irrevocable</dd></div>
+        </dl>
         <ul class="rdj-l">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/></svg><div><b>Tengo los fondos</b><span>Dispongo del dinero para pagar mi oferta y conozco el estado del vehículo.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10l7.4 7.4a2.1 2.1 0 0 1-3 3L10 13"/><path d="M6 9l4 4"/><path d="M13 10L9 6"/><path d="M3 21h7"/><path d="M6.8 15.8l-3.6-3.6a1 1 0 0 1 0-1.4L9.8 4.2a1 1 0 0 1 1.4 0l3.6 3.6a1 1 0 0 1 0 1.4l-6.6 6.6a1 1 0 0 1-1.4 0z"/></svg><div><b>Mi oferta es vinculante</b><span>Si gano, completo la compra en los plazos de la subasta.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10l7.4 7.4a2.1 2.1 0 0 1-3 3L10 13"/><path d="M6 9l4 4"/><path d="M13 10L9 6"/><path d="M3 21h7"/><path d="M6.8 15.8l-3.6-3.6a1 1 0 0 1 0-1.4L9.8 4.2a1 1 0 0 1 1.4 0l3.6 3.6a1 1 0 0 1 0 1.4l-6.6 6.6a1 1 0 0 1-1.4 0z"/></svg><div><b>Si gano, compro</b><span>Completo la compra en los plazos de la subasta. La oferta no se puede retirar.</span></div></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 20.8A12 12 0 0 1 3.5 6 12 12 0 0 0 12 3a12 12 0 0 0 8.5 3 12 12 0 0 1-.1 7"/><path d="M15 19l2 2 4-4"/></svg><div><b>Si me superan, quedo en reserva</b><span>Mi oferta se guarda como respaldo y protege la integridad del mercado.</span></div></li>
         </ul>
-        <p class="rdj-n">Tu aceptación queda registrada con fecha y hora, conforme a los Términos de Subasta de Ruedda.</p>
+        <div class="rdj-sg">
+          <label for="rdj-name">Firma</label>
+          <input id="rdj-name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Escribe tu nombre completo" oninput="updateBidTerms(document.getElementById('bid-terms-check'))">
+          <small>Al escribir tu nombre firmas este compromiso conforme a los Términos de Subasta de Ruedda.</small>
+        </div>
       </div>
 
       <label class="rdj-ck">
@@ -5759,9 +5782,10 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
             <svg id="bid-terms-icon" fill="none" viewBox="0 0 14 14" stroke-width="2.5" style="width:10px;height:10px;display:none"><path d="m2 7 3.5 3.5 6.5-7"/></svg>
           </div>
         </div>
-        <span>Acepto estas condiciones y los Términos de Subasta de Ruedda.</span>
+        <span>Entiendo que esta oferta es un compromiso legal y no se puede retirar.</span>
       </label>
-      <button id="bid-terms-cta" onclick="acceptBidTerms()" disabled style="width:100%;background:var(--w6);color:var(--w30);border:none;border-radius:14px;padding:16px;font-family:var(--font);font-size:15px;font-weight:700;cursor:not-allowed;transition:all .2s;letter-spacing:-.1px">aceptar y continuar</button>
+      <button id="bid-terms-cta" onclick="acceptBidTerms()" disabled style="width:100%;background:var(--w6);color:var(--w30);border:none;border-radius:14px;padding:16px;font-family:var(--font);font-size:15px;font-weight:700;cursor:not-allowed;transition:all .2s;letter-spacing:-.1px">firmar contrato</button>
+      <p class="rdj-w">Firmar no envía la oferta: eliges el monto en el siguiente paso.</p>
     </div>
 
     <!-- STEP 2: BID INPUT -->
@@ -11037,6 +11061,7 @@ function _openBidModalReal(){
   const min=Math.max(150,currentAuction.currentBid);
   document.getElementById('modal-subtitle').textContent=currentAuction.title;
   document.getElementById('bid-min-display').textContent=fmtBid(min);
+  {const v=document.getElementById('rdj-veh'),m=document.getElementById('rdj-min'),n=document.getElementById('rdj-name');if(v)v.textContent=currentAuction.title||'Antes de ofertar';if(m)m.textContent=fmtBid(min);if(n)n.value='';}
   document.getElementById('bid-input-field').value='';
   document.getElementById('bid-input-field').placeholder=fmtNum(min);
   // reset to step 1
@@ -11048,12 +11073,15 @@ function _openBidModalReal(){
 }
 
 function updateBidTerms(input){
+  const _nm=document.getElementById('rdj-name');
+  const _sig=!_nm||(_nm.value.trim().split(/\s+/).filter(w=>w.length>1).length>=2);
   const ui=document.getElementById('bid-terms-ui');
   const icon=document.getElementById('bid-terms-icon');
   const cta=document.getElementById('bid-terms-cta');
   if(!ui||!icon||!cta) return;
   if(input.checked){
     ui.style.background='var(--lime)';ui.style.borderColor='#08441A';icon.style.display='block';
+    if(!_sig){cta.disabled=true;cta.style.background='var(--w6)';cta.style.color='var(--w30)';cta.style.cursor='not-allowed';return;}
     cta.disabled=false;cta.style.background='var(--lime)';cta.style.color='#fff';cta.style.cursor='pointer';
   } else {
     ui.style.background='transparent';ui.style.borderColor='var(--w18)';icon.style.display='none';
@@ -11062,6 +11090,7 @@ function updateBidTerms(input){
 }
 
 function acceptBidTerms(){
+  try{const n=document.getElementById('rdj-name');if(n&&currentAuction)localStorage.setItem('rd_bid_firma_'+currentAuction.id,JSON.stringify({nombre:n.value.trim(),at:new Date().toISOString()}));}catch(e){}
   document.getElementById('bid-step-terms').style.display='none';
   document.getElementById('bid-step-input').style.display='block';
   setTimeout(()=>document.getElementById('bid-input-field').focus(),150);
