@@ -13402,7 +13402,16 @@ function openBidModal(){
   if(currentAuction.endTime-Date.now()<=0){showToast('esta subasta ya finalizó');return;}
   // [V101] gate de acceso por código: si no está habilitado para esta subasta, abrir sheet de acceso
   const _accessOk=(_kycAdmin)||(window._auctionAccessGranted&&window._auctionAccessGranted[currentAuction.id]);
-  if(!_accessOk){closePaymentSheet();_showAuctionAccessSheet();return;}
+  if(!_accessOk){
+    // [acceso recordado] la cuenta ya entró antes a esta subasta (código guardado aún vigente, o ya tiene ofertas en ella)
+    const _aid=currentAuction.id;
+    _rdAccessRemembered(_aid).then(ok=>{
+      if(!currentAuction||currentAuction.id!==_aid) return;
+      if(ok){ _rdAccessGrant(_aid); _openBidModalReal(); }
+      else { closePaymentSheet(); _showAuctionAccessSheet(); }
+    });
+    return;
+  }
   _openBidModalReal();
 }
 function _openBidModalReal(){
@@ -13453,6 +13462,7 @@ function closeBidModal(){document.getElementById('bid-modal').classList.remove('
 // [hoja de oferta] pantalla "Oferta enviada." dentro de la misma hoja + confeti con tapitas de Ruedda
 function _rdBidSent(val,anon){
   const t=currentAuction?.title||'';
+  if(currentAuction) try{_rdAccessGrant(currentAuction.id)}catch(e){}
   const s=id=>document.getElementById(id);
   if(s('rdb-ok-veh')) s('rdb-ok-veh').textContent=t||'—';
   if(s('rdb-ok-amt')) s('rdb-ok-amt').textContent=fmtBid(val);
@@ -25075,11 +25085,33 @@ async function _aasValidateCode(){
   }
 }
 
+// [acceso recordado] el acceso a cada subasta queda guardado por cuenta en este dispositivo
+// (rd_aa_<usuario>: {subasta: código}); al volver se revalida contra el código vigente de la subasta,
+// y si la cuenta ya ofertó en esa subasta entra directo desde cualquier dispositivo.
+function _rdAccessKey(){ return USER_STATE&&USER_STATE.id?'rd_aa_'+USER_STATE.id:null; }
+function _rdAccessGrant(aid,code){
+  if(!window._auctionAccessGranted)window._auctionAccessGranted={};
+  window._auctionAccessGranted[aid]=true;
+  const k=_rdAccessKey(); if(!k) return;
+  try{ const m=JSON.parse(localStorage.getItem(k)||'{}'); if(code||!m[aid]) m[aid]=code||m[aid]||'1'; localStorage.setItem(k,JSON.stringify(m)); }catch(e){}
+}
+async function _rdAccessRemembered(aid){
+  if(!_supa||!USER_STATE||!USER_STATE.id) return false;
+  let saved=null; try{ saved=(JSON.parse(localStorage.getItem(_rdAccessKey())||'{}'))[aid]||null; }catch(e){}
+  try{
+    const [a,b]=await Promise.all([
+      saved&&saved!=='1'?_supa.from('auctions').select('access_code').eq('id',aid).maybeSingle():Promise.resolve(null),
+      _supa.from('bids').select('id',{count:'exact',head:true}).eq('auction_id',aid).eq('user_id',USER_STATE.id)
+    ]);
+    if(b&&!b.error&&b.count>0) return true;
+    if(a&&!a.error&&a.data&&a.data.access_code&&String(a.data.access_code).toUpperCase()===saved) return true;
+  }catch(e){}
+  return false;
+}
 function _aasConfirmAccess(){
   if(!window._aasCodeValid){showToast('valida tu código primero');return;}
   // marcar habilitado para esta subasta en sesión
-  if(!window._auctionAccessGranted)window._auctionAccessGranted={};
-  if(currentAuction)window._auctionAccessGranted[currentAuction.id]=true;
+  if(currentAuction) _rdAccessGrant(currentAuction.id,(document.getElementById('aas-code')?.value||'').trim().toUpperCase());
   _closeAuctionAccessSheet();
   setTimeout(()=>{ _openBidModalReal(); },420);
 }
