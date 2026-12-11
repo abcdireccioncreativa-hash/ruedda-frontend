@@ -202,7 +202,9 @@
   function authOpen(){ var a=document.querySelector('.auth-sheet.open,#auth-sheet.open,#auth-modal.open'); return !!a; }
   function vis(id){ var e=document.getElementById(id); return !!(e&&e.getClientRects().length&&getComputedStyle(e).display!=='none'); }
   // window._rdNoSignup: la app lo pone al abrir la hoja nativa de vender (ahí no debe salir este popup)
-  function busy(){ return !!window._rdNoSignup||authOpen()||vis('rd-intro')||vis('boot-splash')||vis('login-splash')||!!document.querySelector('.modal-overlay.open,#rd-city-sheet,#photo-viewer-overlay.open'); }
+  // abiertos el chat (web o nativo) o cualquier hoja del flujo de subasta (acceso, contrato, confirmación): no interrumpir
+  function chatOpen(){ try{ if(window.RDNC&&typeof RDNC.isOpen==='function'&&RDNC.isOpen()) return true; }catch(e){} return vis('pm-panel'); }
+  function busy(){ return !!window._rdNoSignup||authOpen()||vis('rd-intro')||vis('boot-splash')||vis('login-splash')||chatOpen()||!!document.querySelector('.modal-overlay.open,#rd-city-sheet,#photo-viewer-overlay.open,#auction-access-sheet,#comprobante-splash,.rdb-cf'); }
   var waits=0;
   function showSignup(){
     // sale en cada carga mientras no haya sesión iniciada

@@ -36,6 +36,7 @@
     return {id:String(u.id),n:u.nombre||u.username||'usuario Ruedda',av:u.avatar_url?img(u.avatar_url,120,75):'',lv:lv}; }
 
   var RDNC=window.RDNC={}, cur=null;
+  RDNC.isOpen=function(){ return !!cur; }; // lo consultan los popups (peritaje) para no salir encima del chat
 
   // ── abrir: los mismos puntos de entrada de siempre ─────────────
   var webOpenThread=window.openThread, webOpenGlobal=window.openGlobalChat;
