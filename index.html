@@ -13656,26 +13656,29 @@ function confirmBidCheck(){
   const _an=!!document.getElementById('bid-anon')?.checked;
   // aviso inteligente: salto muy por encima de la oferta actual (p. ej. un Aveo en $2.500 y alguien pone $5.500)
   const _cur=Math.max(currentAuction.currentBid||0,150), _jump=val-_cur, _pct=Math.round(_jump/_cur*100);
-  const _sus=_jump>=1000&&val>=_cur*1.6;
+  // techo: cada oferta sube como máximo $2.500 sobre la actual; si se pasa, sale el aviso igual y se ofrece el máximo
+  const _cap=_cur+2500, _over=val>_cap;
+  const _sus=_over||(_jump>=1000&&val>=_cur*1.6);
+  const _amt=_over?_cap:val;
   const overlay = document.createElement('div');
   overlay.className='rdb-cf';
   overlay.innerHTML=(_sus?`
     <div class="rdb-warn" role="alert">
       <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></i>
-      <div><b>¿Estás seguro de este monto?</b><p>Tu oferta está <strong>${_pct}% por encima</strong> de la oferta actual: de <strong>${fmtBid(_cur)}</strong> a <strong>${fmtBid(val)}</strong>.</p><small>Las ofertas son vinculantes. Ruedda puede invalidar ofertas que considere sospechosas o fuera de mercado.</small></div>
+      <div><b>¿Estás seguro de este monto?</b>${_over?`<p>Pusiste <strong>${fmtBid(val)}</strong>, un salto de <strong>${fmtBid(_jump)}</strong> sobre la oferta actual (${fmtBid(_cur)}). Por seguridad, cada oferta puede subir <strong>máximo $2.500</strong>. Lo más que puedes ofertar ahora es <strong>${fmtBid(_cap)}</strong>.</p>`:`<p>Tu oferta está <strong>${_pct}% por encima</strong> de la oferta actual: de <strong>${fmtBid(_cur)}</strong> a <strong>${fmtBid(val)}</strong>.</p>`}<small>Las ofertas son vinculantes. Ruedda puede invalidar ofertas que considere sospechosas o fuera de mercado.</small></div>
     </div>`:'')+`
     <div class="rdb-cf-card" role="dialog" aria-label="Confirmar oferta">
       <div class="rdb-grab"></div>
-      <div class="rdb-cf-k">Confirma tu oferta</div>
-      <div class="rdb-cf-a">${fmtBid(val)}</div>
+      <div class="rdb-cf-k">${_over?'Oferta máxima permitida':'Confirma tu oferta'}</div>
+      <div class="rdb-cf-a">${fmtBid(_amt)}</div>
       <div class="rdb-cf-v">${_esc(currentAuction.title||'')}${_an?' · oferta anónima':''}</div>
       <div class="rdb-cf-b">
         <button type="button" class="rdb-cf-no" data-x>Cancelar</button>
-        <button type="button" class="rdb-send" data-ok><span>Sí, ofertar</span></button>
+        <button type="button" class="rdb-send" data-ok><span>${_over?'Ofertar '+fmtBid(_cap):'Sí, ofertar'}</span></button>
       </div>
     </div>`;
   const _close=()=>{overlay.classList.remove('open');setTimeout(()=>overlay.remove(),340);};
-  overlay.addEventListener('click',e=>{ if(e.target===overlay||e.target.closest('[data-x]')) _close(); else if(e.target.closest('[data-ok]')){ overlay.remove(); confirmBid(); } });
+  overlay.addEventListener('click',e=>{ if(e.target===overlay||e.target.closest('[data-x]')) _close(); else if(e.target.closest('[data-ok]')){ if(_over){ const _f=document.getElementById('bid-input-field'); if(_f) _f.value=_cap; } overlay.remove(); confirmBid(); } });
   document.body.appendChild(overlay);
   try{window._rdHapticNow&&window._rdHapticNow(_sus?'HEAVY':'LIGHT')}catch(e){}
   requestAnimationFrame(()=>requestAnimationFrame(()=>overlay.classList.add('open')));
@@ -13689,6 +13692,7 @@ async function confirmBid(){
   if(!Number.isFinite(val) || !Number.isInteger(val)){ showToast('monto inválido'); return; }
   if(val > 5000000){ showToast('monto fuera de rango'); return; }
   if(!val||val<min){showToast('mínimo: '+fmtBid(min));return;}
+  if(val>Math.max(currentAuction.currentBid||0,150)+2500){showToast('máximo por oferta: '+fmtBid(Math.max(currentAuction.currentBid||0,150)+2500));return;}
   const _anon=!!document.getElementById('bid-anon')?.checked;
   // [RDA-001] guardar estado previo para revertir si el RPC falla
   const prevBid = currentAuction.currentBid;
