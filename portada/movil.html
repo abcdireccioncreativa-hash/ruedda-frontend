@@ -1,4 +1,6 @@
 <!DOCTYPE html><html lang="es"> <head><script src="/pausa.js"></script><script>
+// links de Supabase (restablecer contraseña, confirmar correo, Google): la portada no los procesa → a la app con todo
+if(/[#&](access_token|error_code|type=recovery)=?|[?&]code=/.test(location.hash+location.search)){ location.replace('/index.html'+location.search+location.hash); }
 // red de seguridad: dentro de la app (Capacitor) o abierta como PWA desde la pantalla de inicio → la app de siempre
 (function(){
   var app=window.Capacitor||(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.bridge)||navigator.standalone===true;

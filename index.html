@@ -22166,6 +22166,11 @@ window._rueddaBootPromise = (async function _rueddaInit(){
       }
     });
     if(window.location.hash&&window.location.hash.indexOf('type=recovery')>-1) setTimeout(()=>_showResetPasswordSheet(),400);
+    // link vencido o ya usado (#error_code=otp_expired): avisar y abrir 'recuperar contraseña' para pedir otro
+    if(/[#&]error_code=/.test(window.location.hash||'')){
+      const _h=window.location.hash; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+      setTimeout(()=>{ try{ if(typeof showToast==='function') showToast(/otp_expired/.test(_h)?'Ese enlace ya se usó o venció. Pide uno nuevo.':'No pudimos validar el enlace. Pide uno nuevo.'); }catch(e){} try{ _showForgotPassword(); }catch(e){} },700);
+    }
   }catch(e){}
   // [fix boot serial] la cadena de sesión/perfil/dealer no la lee ninguna de las
   // 9 funciones de contenido (verificado: cero referencias a USER_STATE en
