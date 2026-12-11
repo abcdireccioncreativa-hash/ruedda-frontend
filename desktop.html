@@ -3763,7 +3763,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
               <div class="timer-big-label">tiempo restante</div>
               <div class="timer-big-value" id="detail-timer"></div>
               <!-- [pedido explícito] "X personas viendo esto ahora" — presencia en vivo, ver _startViewerPresence -->
-              <span id="detail-live-viewers" class="rd-live-viewers" style="display:none"><span class="rd-lv-dot"></span><span class="rd-lv-count">2</span> viendo esto ahora</span>
+              <span id="detail-live-viewers" class="rd-live-viewers" style="display:none!important" hidden><span class="rd-lv-dot"></span><span class="rd-lv-count">2</span> viendo esto ahora</span>
             </div>
           </div>
           <button class="btn-bid" onclick="openBidModal()">hacer oferta</button>
@@ -3922,7 +3922,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
               <div class="bid-amount-label">precio</div>
               <div class="bid-amount" id="mkt-price"></div>
               <!-- [pedido explícito] "X personas viendo esto ahora" — presencia en vivo, ver _startViewerPresence -->
-              <span id="mkt-live-viewers" class="rd-live-viewers" style="display:none"><span class="rd-lv-dot"></span><span class="rd-lv-count">2</span> viendo esto ahora</span>
+              <span id="mkt-live-viewers" class="rd-live-viewers" style="display:none!important" hidden><span class="rd-lv-dot"></span><span class="rd-lv-count">2</span> viendo esto ahora</span>
               <!-- [Precio Justo] placeholder sin diseñar — el look final lo define Enrique -->
               <div id="mkt-pme-meter-placeholder"></div>
             </div>
@@ -21701,6 +21701,7 @@ function _stopViewerPresence(){
   });
 }
 function _startViewerPresence(kind,id,badgeId){
+  return; // [2026-12-11] aviso "X viendo esto ahora" quitado a pedido del usuario (ni canal de presencia ni badge)
   _stopViewerPresence();
   if(!_supa||!id) return;
   const myKey=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2));
