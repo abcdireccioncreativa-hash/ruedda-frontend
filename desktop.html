@@ -3229,7 +3229,7 @@ html[data-theme="light"] .marcas-hero{background:#fff;border-bottom:1px solid rg
   <!-- AUCTIONS SECTION -->
   <div id="auctions-section" style="display:none;animation:fadeIn .25s ease">
     <div class="tabs">
-      <div class="tab active" id="tab-pronto" onclick="switchTab('pronto')">terminando pronto</div>
+      <div class="tab active" id="tab-pronto" onclick="switchTab('pronto')">Todas las subastas</div>
       <div class="tab" id="tab-reciente" onclick="switchTab('reciente')">programadas</div>
       <div class="tab" id="tab-chocados" onclick="switchTab('chocados')">chocados</div>
       <div class="tab" id="tab-fin" onclick="switchTab('fin')">finalizadas</div>
@@ -7131,7 +7131,7 @@ function renderCards(filter){
   // [v76] dirty check — si los datos y filtro no cambiaron, no re-renderizar
   // [RC] 'reciente' (programadas) combina AUCTIONS + AUCTIONS_CHOCADOS, así que ambos
   // datasets entran al hash para que el dirty-check detecte cambios en cualquiera de los dos.
-  const _hashSrc=currentTab==='chocados'?AUCTIONS_CHOCADOS:currentTab==='reciente'?[...AUCTIONS,...AUCTIONS_CHOCADOS]:AUCTIONS;
+  const _hashSrc=currentTab==='chocados'?AUCTIONS_CHOCADOS:(currentTab==='reciente'||currentTab==='pronto')?[...AUCTIONS,...AUCTIONS_CHOCADOS]:AUCTIONS;
   const hash = currentTab+'|'+(filter||'')+
     '|'+_hashSrc.map(a=>a.id+'_'+a.currentBid+'_'+a.bidCount+'_'+(a.programada?'p':'a')).join(',')+'|d'+(window.AUCTIONS_DEMO||[]).map(a=>a.id).join(',')+'|f'+(window._RD_AUC_FIN||[]).map(a=>a.id).join(',')+'|e'+AUCTIONS.filter(a=>a.endTime<=Date.now()).length;
   if(hash===_lastCardsHash && document.getElementById('card-list').children.length>0) return;
@@ -7185,7 +7185,13 @@ function renderCards(filter){
     if(typeof _schedCalRender==='function') _schedCalRender(); // [RC] datos recién cargados: refrescar puntos del mes visible
   } else {
     data=AUCTIONS.filter(a=>a.programada||a.endTime>Date.now()); // las terminadas viven en "finalizadas"
-    if(currentTab==='pronto')data.sort((a,b)=>a.endTime-b.endTime);
+    // "Todas las subastas": también los chocados en vivo (los programados siguen en "programadas")
+    if(currentTab==='pronto'){
+      if(typeof _rdEnsureSubastasExtra==='function'&&!(typeof _rdDeferred!=='undefined'&&_rdDeferred.subReady)) _rdEnsureSubastasExtra();
+      const _ids=new Set(data.map(a=>String(a.id)));
+      data=data.concat(AUCTIONS_CHOCADOS.filter(a=>!a.programada&&a.endTime>Date.now()&&!_ids.has(String(a.id))));
+      data.sort((a,b)=>a.endTime-b.endTime);
+    }
     else data.sort((a,b)=>b.id-a.id);
     if(filter&&filter!=='todos'){
       if(filter==='sin reserva')data=data.filter(a=>a.sinReserva);
@@ -18549,7 +18555,7 @@ function _rdAucFinList(){
 // sin subastas en vivo y con finalizadas → arranca en "finalizadas" (solo si la persona no eligió pestaña)
 function _rdAucAutoTab(){
   if(window._rdTabElegida||!(window._feedLoaded&&window._feedLoaded.auc)) return;
-  const vivas=AUCTIONS.some(a=>!a.programada&&a.endTime>Date.now());
+  const vivas=[...AUCTIONS,...(typeof AUCTIONS_CHOCADOS!=='undefined'?AUCTIONS_CHOCADOS:[])].some(a=>!a.programada&&a.endTime>Date.now());
   let t=null;
   if(currentTab==='pronto'&&!vivas&&_rdAucFinList().length) t='fin';
   else if(currentTab==='fin'&&window._rdTabAuto&&vivas) t='pronto';
