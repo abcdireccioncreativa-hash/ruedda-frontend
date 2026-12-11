@@ -7414,6 +7414,85 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
 .rdj-sg small.rdj-warn{color:var(--white);font-weight:500}
 .rdj-w{font-size:12.5px;color:var(--w45);text-align:center;margin:12px 0 0}
 
+/* [acceso a subasta] hoja negra, mismo lenguaje que el contrato digital */
+.rdx{position:fixed;inset:0;z-index:9996;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0);transition:background .34s cubic-bezier(.32,.72,0,1);font-family:var(--font);color:#fff}
+.rdx.open{background:rgba(0,0,0,.55)}
+.rdx-card{width:calc(100% - 16px);max-width:560px;margin:0 8px 8px;max-height:calc(100dvh - 20px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b0b0b;border:.5px solid rgba(255,255,255,.1);border-radius:40px;padding:9px 18px 18px;box-sizing:border-box;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translate3d(0,calc(100% + 40px),0);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.rdx.open .rdx-card{transform:none}
+.rdx:not(.open) .rdx-card{transition-duration:.3s;transition-timing-function:cubic-bezier(.4,0,1,1)}
+.rdx-grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 20px}
+.rdx-v{display:none;padding:0 6px}
+.rdx-v.on{display:block;animation:rdxIn .38s cubic-bezier(.32,.72,0,1) both}
+@keyframes rdxIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.rdx-lock{display:flex;align-items:center;gap:11px;padding-top:2px}
+.rdx-lock img{width:22px;height:22px;object-fit:contain}
+.rdx-lock s{width:1px;height:16px;background:rgba(255,255,255,.16)}
+.rdx-lock span,.rdx-k{font-size:12.5px;font-weight:700;letter-spacing:-.1px;color:rgba(255,255,255,.62)}
+.rdx-top{display:flex;align-items:center;gap:8px;margin-left:-6px}
+.rdx-back{width:34px;height:34px;border:0;border-radius:17px;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.rdx-back:active{transform:scale(.92)}
+.rdx-back svg{width:18px;height:18px}
+.rdx-h{margin:16px 0 0;font-size:25px;line-height:28px;font-weight:700;letter-spacing:-.7px;color:#fff}
+.rdx-sub{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.5)}
+.rdx-p{margin:10px 0 0;font-size:13px;line-height:19px;color:rgba(255,255,255,.72)}
+.rdx-p.rdx-sm{margin-top:0;font-size:12.5px}
+.rdx-tk{margin:18px 0 4px;background:rgba(255,255,255,.06);border-radius:20px;padding:2px 16px}
+.rdx-tk div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;font-size:13.5px}
+.rdx-tk div+div{box-shadow:inset 0 .5px 0 rgba(255,255,255,.1)}
+.rdx-tk dt{color:rgba(255,255,255,.55)}
+.rdx-tk dd{margin:0;font-weight:600;text-align:right;color:#fff}
+.rdx-eb{margin:22px 0 10px;font-size:12.5px;font-weight:700;letter-spacing:-.1px;color:#fff}
+.rdx-steps{list-style:none;margin:0;padding:4px 16px;background:rgba(255,255,255,.06);border-radius:20px}
+.rdx-steps li{display:flex;gap:13px;padding:12px 0}
+.rdx-steps li+li{box-shadow:inset 0 .5px 0 rgba(255,255,255,.1)}
+.rdx-steps i{flex:none;width:24px;height:24px;border-radius:12px;background:#fff;color:#000;font:700 12px/24px var(--font);text-align:center;font-style:normal;margin-top:1px}
+.rdx-steps b{display:block;font-size:14px;font-weight:600;letter-spacing:-.2px;color:#fff}
+.rdx-steps span{display:block;margin-top:2px;font-size:12.5px;line-height:17px;color:rgba(255,255,255,.62)}
+.rdx-steps em{font-style:normal;color:#fff;font-weight:600}
+.rdx-copy{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 16px;border:0;border-radius:20px;background:rgba(255,255,255,.06);color:#fff;text-align:left;cursor:pointer;font-family:var(--font);transition:transform .12s}
+.rdx-copy:active{transform:scale(.985)}
+.rdx-copy small{display:block;font-size:11.5px;color:rgba(255,255,255,.5)}
+.rdx-copy b{display:block;margin-top:2px;font-size:20px;font-weight:600;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.rdx-copy svg{width:19px;height:19px;color:rgba(255,255,255,.6)}
+.rdx-note{margin:8px 2px 0;font-size:11.5px;line-height:15px;color:rgba(255,255,255,.45)}
+.rdx-list{margin:0;padding:6px 16px 6px 32px;background:rgba(255,255,255,.06);border-radius:20px}
+.rdx-list li{padding:7px 0;font-size:12.5px;line-height:17px;color:rgba(255,255,255,.72)}
+.rdx-list li::marker{color:rgba(255,255,255,.35)}
+.rdx-wa{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;margin-top:22px;border-radius:24px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.rdx-wa svg{width:16px;height:16px;fill:currentColor}
+.rdx-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:12px;border:0;border-radius:26px;background:#e6f03b;color:#000;font:700 16px var(--font);letter-spacing:-.2px;cursor:pointer;transition:transform .12s,opacity .2s,background .25s,color .25s}
+.rdx-btn:active{transform:scale(.98)}
+.rdx-btn svg{width:15px;height:15px;flex:none}
+.rdx-btn.rdx-sec{background:rgba(255,255,255,.08);color:#fff}
+.rdx-v[data-v="home"] .rdx-sec{margin-top:18px}
+#auction-access-sheet #aas-confirm:disabled{background:rgba(255,255,255,.06)!important;color:rgba(255,255,255,.3)!important;cursor:not-allowed}
+#auction-access-sheet #aas-confirm:not(:disabled){background:#e6f03b!important;color:#000!important}
+#auction-access-sheet #aas-upload-btn.rdx-ready{background:#e6f03b;color:#000}
+.rdx-foot{margin:12px 0 0;text-align:center;font-size:11.5px;line-height:15px;color:rgba(255,255,255,.45)}
+.rdx-foot b{color:rgba(255,255,255,.8);font-weight:600}
+.rdx-code{display:flex;align-items:center;gap:8px;margin-top:18px;padding:6px 6px 6px 18px;background:rgba(255,255,255,.06);border:1.5px solid transparent;border-radius:22px;transition:border-color .25s}
+.rdx-code:focus-within{border-color:rgba(255,255,255,.35)!important}
+.rdx-code input{flex:1;min-width:0;height:48px;border:0;background:none;outline:none;color:#fff;font:600 24px var(--font);letter-spacing:8px;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.rdx-code input::placeholder{color:rgba(255,255,255,.22);letter-spacing:8px}
+.rdx-code input:disabled{-webkit-text-fill-color:#1fbf5c;opacity:1}
+.rdx-code button{flex:none;width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:#000;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.rdx-code button:active{transform:scale(.94)}
+.rdx-code button svg[style*="aasSpin"] circle{stroke:rgba(0,0,0,.15)!important}.rdx-code button svg[style*="aasSpin"] path{stroke:#000!important}
+.rdx-or{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.rdx-or s{flex:1;height:1px;background:rgba(255,255,255,.1)}
+.rdx-or span{font-size:12px;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap}
+.rdx-panel{margin-top:12px;background:rgba(255,255,255,.06);border-radius:20px;overflow:hidden}
+.rdx-panel input{display:block;width:100%;height:50px;box-sizing:border-box;border:0;background:transparent;padding:0 16px;font:500 16px var(--font);color:#fff;caret-color:#fff;outline:none;-webkit-appearance:none;border-radius:0}
+.rdx-panel input::placeholder{color:rgba(255,255,255,.35);font-weight:400}
+.rdx-ced{display:flex;align-items:center;box-shadow:inset 0 .5px 0 rgba(255,255,255,.1)}
+.rdx-ced b{padding-left:16px;font-size:15px;font-weight:700;color:rgba(255,255,255,.5)}
+.rdx-ced input{padding-left:10px}
+/* splash de comprobante enviado */
+.rdx-ok{text-align:center;padding:18px 6px 2px}
+.rdx-okc{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:32px;background:#fff;animation:rdbPop .55s cubic-bezier(.34,1.5,.64,1) both}
+.rdx-okc svg{width:30px;height:30px}
+.rdx-ok .rdx-h{margin-top:18px}
+
 /* [hoja de oferta] mismo lenguaje que la hoja de agencia: tarjeta blanca flotante, paneles #f5f5f3,
    botón amarillo en píldora, pantalla de "enviada" con check negro + confeti con tapitas de Ruedda */
 #bid-modal{justify-content:center}
@@ -24832,120 +24911,108 @@ function _genAccessCode(){
 
 // abre el menú desplegable de acceso a subasta
 function _showAuctionAccessSheet(){
-  // ¿ya está habilitado para esta subasta?
+  // [acceso a subasta] hoja negra con el lenguaje del contrato: inicio → conocer más / ya envié mi hold → código
   const aid=currentAuction?.id;
   if(!aid){showToast('subasta no encontrada');return;}
   let sheet=document.getElementById('auction-access-sheet');
   if(sheet) sheet.remove();
   sheet=document.createElement('div');
   sheet.id='auction-access-sheet';
-  sheet.style.cssText='position:fixed;inset:0;z-index:9996;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .3s ease;display:flex;align-items:flex-end;justify-content:center';
+  sheet.className='rdx';
   sheet.onclick=e=>{if(e.target===sheet)_closeAuctionAccessSheet();};
   const holdId='358420048'; // holding id USDT
+  const veh=_esc(currentAuction.title||'');
+  const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const back='<button type="button" class="rdx-back" onclick="_aasGo(\'home\')" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>';
+  const lock=`<div class="rdx-lock"><img src="${RD_IMG.extra}" alt="Ruedda" onerror="this.style.display='none'"><s></s><span>Acceso a subastas</span></div>`;
   sheet.innerHTML=`
-  <div id="aas-panel" style="background:#000;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0;border-top:1px solid var(--w10);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .4s cubic-bezier(.22,1,.36,1);font-family:var(--font)">
-    <div style="position:sticky;top:0;background:rgba(0,0,0,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:14px 0 10px;display:flex;justify-content:center;z-index:2;color:#fff">
-      <div style="width:38px;height:4px;border-radius:100px;background:var(--w20)"></div>
-    </div>
-    <div style="padding:6px 24px 40px">
+  <div id="aas-panel" class="rdx-card" role="dialog" aria-label="Acceso a la subasta">
+    <div class="rdx-grab"></div>
 
-      <!-- LLENA EL FORMULARIO -->
-      <div style="text-align:center;margin-top:14px">
-        <div style="font-size:26px;font-weight:800;letter-spacing:-.6px">Llena el formulario</div>
-        <div style="display:flex;justify-content:center;margin:18px 0">
-          <img src="${RD_IMG.extra}" style="width:38px;height:38px;object-fit:contain" alt="" onerror="this.style.display='none'">
-        </div>
-        <div style="font-size:14px;font-weight:300;color:var(--w70);line-height:1.6;max-width:380px;margin:0 auto">Para participar activamente en subastas de Ruedda debes llenar los siguientes datos, bienvenido.</div>
+    <section class="rdx-v on" data-v="home">
+      ${lock}
+      <h2 class="rdx-h">Acceso a la subasta.</h2>
+      ${veh?`<p class="rdx-sub">${veh}</p>`:''}
+      <p class="rdx-p">Para ofertar necesitas un código de acceso. Se habilita con un hold reembolsable que confirma que cada postor es real.</p>
+      <dl class="rdx-tk">
+        <div><dt>Hold</dt><dd>$60 · reembolsable</dd></div>
+        <div><dt>Si no ganas</dt><dd>Se devuelve completo</dd></div>
+        <div><dt>Código</dt><dd>Por notificación y WhatsApp</dd></div>
+      </dl>
+      <button type="button" class="rdx-btn rdx-sec" onclick="_aasGo('info')"><span>Conocer más</span></button>
+      <button type="button" class="rdx-btn" onclick="_aasGo('code')"><span>Ya envié mi hold</span>${arrow}</button>
+      <p class="rdx-foot">¿Ya tienes tu código? Toca <b>Ya envié mi hold</b> para ingresarlo.</p>
+    </section>
+
+    <section class="rdx-v" data-v="info">
+      <div class="rdx-top">${back}<span class="rdx-k">Cómo funciona</span></div>
+      <h2 class="rdx-h">Cómo obtener tu acceso.</h2>
+      <p class="rdx-p">Las ofertas en Ruedda son vinculantes. El hold de $60 garantiza que cada participante es un comprador real y protege el tiempo del vendedor y del resto de postores.</p>
+
+      <div class="rdx-eb">Proceso</div>
+      <ol class="rdx-steps">
+        <li><i>1</i><div><b>Envía el hold de $60</b><span>En USDT por Binance al Holding ID de Ruedda, o en bolívares coordinando con nuestro equipo por WhatsApp.</span></div></li>
+        <li><i>2</i><div><b>Comparte el comprobante</b><span>Súbelo en esta misma hoja desde <em>Ya envié mi hold</em>, o envíalo por WhatsApp.</span></div></li>
+        <li><i>3</i><div><b>Recibe tu código</b><span>Verificamos el pago y te enviamos un código de 6 caracteres por notificación y WhatsApp.</span></div></li>
+        <li><i>4</i><div><b>Ingresa y oferta</b><span>Con el código validado entras a la subasta y firmas el contrato digital de oferta.</span></div></li>
+      </ol>
+
+      <div class="rdx-eb">Datos de pago · USDT</div>
+      <button type="button" class="rdx-copy" onclick="_aasCopyHold('${holdId}')"><span><small>Binance · Holding ID</small><b>${holdId}</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      <p class="rdx-note">Para pagar en bolívares, escríbenos por WhatsApp y te indicamos los datos.</p>
+
+      <div class="rdx-eb">Devolución del hold</div>
+      <ul class="rdx-list">
+        <li>Si no ganas la subasta, el hold se devuelve completo.</li>
+        <li>Si ganas y la publicación contenía información falsa o inconsistencias, puedes no adquirir el vehículo y se devuelve el hold.</li>
+        <li>La devolución se solicita a nuestro equipo por WhatsApp.</li>
+      </ul>
+
+      <a class="rdx-wa" href="https://wa.me/584241399589?text=${encodeURIComponent('Hola, quiero información sobre el hold para la subasta'+(currentAuction.title?' de '+currentAuction.title:''))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9A11.82 11.82 0 0 0 12.05 0Zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34Z"/></svg><span>Hablar con Ruedda por WhatsApp</span></a>
+      <p class="rdx-note">También en team@ruedda.app o Instagram @ruedda.app.</p>
+
+      <button type="button" class="rdx-btn" onclick="_aasGo('code')"><span>Ya envié mi hold</span>${arrow}</button>
+    </section>
+
+    <section class="rdx-v" data-v="code">
+      <div class="rdx-top">${back}<span class="rdx-k">Código de acceso</span></div>
+      <h2 class="rdx-h">Ingresa tu código.</h2>
+      <p class="rdx-p">Te lo enviamos por notificación y WhatsApp al verificar tu hold. Tiene 6 caracteres.</p>
+      <div class="rdx-code" id="aas-code-wrap">
+        <input id="aas-code" type="text" maxlength="6" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="······" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(this.value.length===6)_aasValidateCode()">
+        <button type="button" id="aas-code-btn" onclick="_aasValidateCode()" aria-label="Validar código"><svg id="aas-code-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
+      <button type="button" id="aas-confirm" class="rdx-btn" disabled onclick="_aasConfirmAccess()"><span>Entrar a la subasta</span></button>
 
-      <!-- INFO CONTACTO -->
-      <div style="margin-top:34px">
-        <div style="font-size:17px;font-weight:800;letter-spacing:-.3px">Información de contacto</div>
-        <div style="font-size:12px;font-weight:300;color:var(--w45);margin-top:6px;line-height:1.5">Número de teléfono, asegúrate de colocar el prefijo correcto y el +58. (en caso de ganar la subasta)</div>
-        <input id="aas-phone" type="tel" placeholder="+58" style="width:100%;margin-top:14px;background:var(--surface-hi);border:1px solid var(--w10);border-radius:14px;padding:16px;font-family:var(--font);font-size:15px;color:var(--white);outline:none">
+      <div class="rdx-or"><s></s><span>¿Aún no tienes el código?</span><s></s></div>
+      <p class="rdx-p rdx-sm">Sube el comprobante del hold. Lo verificamos y te enviamos el código.</p>
+      <div class="rdx-panel">
+        <input id="aas-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Teléfono · +58">
+        <div class="rdx-ced"><b>V</b><input id="aas-cedula" type="number" inputmode="numeric" placeholder="Cédula del comprador"></div>
       </div>
-
-      <!-- CEDULA -->
-      <div style="margin-top:24px">
-        <div style="font-size:17px;font-weight:800;letter-spacing:-.3px">Cédula de identidad</div>
-        <div style="font-size:12px;font-weight:300;color:var(--w45);margin-top:6px;line-height:1.5">Colocar la cédula del potencial comprador, si eres broker debes colocar la cédula de tu cliente.</div>
-        <div style="display:flex;margin-top:14px;border:1px solid var(--w10);border-radius:14px;overflow:hidden;background:var(--surface-hi)">
-          <div style="padding:16px 20px;border-right:1px solid var(--w10);font-size:15px;font-weight:700;color:var(--w60)">V</div>
-          <input id="aas-cedula" type="number" placeholder="" style="flex:1;background:none;border:none;padding:16px;font-family:var(--font);font-size:15px;color:var(--white);outline:none">
-        </div>
-      </div>
-
-      <!-- SUBIR COMPROBANTE + CODIGO (lado a lado, altura compacta) -->
-      <div style="display:flex;gap:10px;margin-top:24px;align-items:flex-start">
-        <div style="flex:1;min-width:0">
-          <button id="aas-upload-btn" onclick="_aasUploadAction()" style="width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface-hi);border:1px solid var(--w10);border-radius:13px;padding:0 10px;font-family:var(--font);font-size:12px;font-weight:300;color:var(--white);cursor:pointer;transition:all .3s">
-            <svg id="aas-upload-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px;flex-shrink:0"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-            <span id="aas-upload-label" style="line-height:1.2;font-weight:300">Subir comprobante</span>
-          </button>
-          <input type="file" id="aas-file" accept="image/*" style="display:none" onchange="_aasComprobantePicked(this)">
-          <div style="font-size:10px;font-weight:300;color:var(--w35);margin-top:6px;text-align:center;line-height:1.3">(si ya tienes código, no hace falta.)</div>
-        </div>
-        <div style="flex:1;min-width:0">
-          <div style="height:52px;display:flex;align-items:center;background:var(--surface-hi);border:1px solid var(--w10);border-radius:13px;overflow:hidden;transition:border-color .3s;box-sizing:border-box" id="aas-code-wrap">
-            <input id="aas-code" type="text" maxlength="6" placeholder="" style="flex:1;min-width:0;width:100%;background:none;border:none;padding:0 0 0 14px;font-family:var(--font);font-size:14px;color:var(--white);outline:none;text-transform:uppercase;letter-spacing:1px">
-            <button id="aas-code-btn" onclick="_aasValidateCode()" style="background:none;border:none;padding:0 12px;height:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-              <svg id="aas-code-icon" fill="none" viewBox="0 0 24 24" stroke="var(--w80)" stroke-width="1.8" style="width:17px;height:17px"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            </button>
-          </div>
-          <div style="font-size:11px;font-weight:700;color:var(--w55);margin-top:6px;text-align:center">Código de acceso</div>
-        </div>
-      </div>
-
-      <!-- COMO FUNCIONA -->
-      <div style="margin-top:42px">
-        <div style="font-size:26px;font-weight:800;letter-spacing:-.6px">Como funciona</div>
-        <div style="font-size:13px;font-weight:300;color:var(--w70);margin-top:14px;line-height:1.7">Para entrar a las subastas requerimos un depósito de hold de 60$ que se te devolverá si no ganas la subasta. Nos tomamos muy en serio el tiempo del vendedor y de los postores reales a nivel nacional.</div>
-      </div>
-
-      <div style="margin-top:34px">
-        <div style="font-size:24px;font-weight:800;letter-spacing:-.5px">Como conseguir acceso?</div>
-        <div style="font-size:16px;font-weight:700;margin-top:18px">Simple. 2 maneras.</div>
-        <ol style="margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:14px">
-          <li style="font-size:13px;font-weight:300;color:var(--w70);line-height:1.6">Escríbenos por whatsapp, direct message por Instagram, o email, deja tu hold en Bolívares o usdt para entregarte el código de acceso.</li>
-          <li style="font-size:13px;font-weight:300;color:var(--w70);line-height:1.6">Sube el comprobante de Binance en el botón de "subir comprobante", el sistema lo verifica y te llega el código de acceso a notificaciones.</li>
-        </ol>
-      </div>
-
-      <!-- DATOS DE PAGO -->
-      <div style="margin-top:30px">
-        <div style="font-size:15px;font-weight:700">Datos de pago (usdt) holding id</div>
-        <div onclick="_aasCopyHold('${holdId}')" style="display:inline-flex;align-items:center;gap:12px;margin-top:12px;cursor:pointer">
-          <span style="font-size:26px;font-weight:300;color:var(--w50);letter-spacing:.5px">${holdId}</span>
-          <svg fill="none" viewBox="0 0 24 24" stroke="var(--w40)" stroke-width="1.7" style="width:22px;height:22px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div style="text-align:center;margin-top:40px">
-        <div style="font-size:16px;font-weight:700">Las subastas te están esperando!</div>
-        <button id="aas-confirm" disabled onclick="_aasConfirmAccess()" style="width:100%;max-width:340px;margin:24px auto 0;display:block;background:var(--w6);border:none;border-radius:100px;padding:20px;font-family:var(--font);font-size:17px;font-weight:700;color:var(--w30);cursor:not-allowed;transition:background .4s,color .4s">confirmar acceso</button>
-      </div>
-
-      <div style="font-size:11px;font-weight:300;color:var(--w30);margin-top:24px;text-align:center;line-height:1.6;max-width:420px;margin-left:auto;margin-right:auto">Ruedda hace devolución de los holding a los usuarios que no ganaron la subasta y a compradores insatisfechos con el vehículo, en caso de encontrar información falsa y/o inconsistencias en la publicación.</div>
-
-    </div>
+      <p class="rdx-note">Si eres broker, coloca la cédula de tu cliente. El teléfono se usa si ganas la subasta.</p>
+      <button type="button" id="aas-upload-btn" class="rdx-btn rdx-sec" onclick="_aasUploadAction()"><svg id="aas-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span id="aas-upload-label">Subir comprobante</span></button>
+      <input type="file" id="aas-file" accept="image/*" style="display:none" onchange="_aasComprobantePicked(this)">
+    </section>
   </div>`;
   document.body.appendChild(sheet);
   window._aasCodeValid=false;
   window._aasComprobante=null;
-  requestAnimationFrame(()=>{
-    sheet.style.opacity='1';
-    const p=document.getElementById('aas-panel');
-    if(p)p.style.transform='translateY(0)';
-  });
+  try{window._rdHapticNow&&window._rdHapticNow('LIGHT')}catch(e){}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('open')));
+}
+function _aasGo(v){
+  const s=document.getElementById('auction-access-sheet'); if(!s) return;
+  s.querySelectorAll('.rdx-v').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  const c=document.getElementById('aas-panel'); if(c) c.scrollTop=0;
+  try{window._rdHapticNow&&window._rdHapticNow('LIGHT')}catch(e){}
 }
 
 function _closeAuctionAccessSheet(){
   const sheet=document.getElementById('auction-access-sheet');
   if(!sheet) return;
-  const p=document.getElementById('aas-panel');
-  if(p)p.style.transform='translateY(100%)';
-  sheet.style.opacity='0';
+  document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
+  sheet.classList.remove('open');
   setTimeout(()=>sheet.remove(),400);
 }
 
@@ -24971,9 +25038,9 @@ async function _aasComprobantePicked(input){
     const dataUrl=await _kycCompress(input.files[0],1100);
     window._aasComprobante=dataUrl;
     // el botón cambia a "enviar"
-    if(lbl)lbl.textContent='enviar';
-    if(icon)icon.outerHTML='<svg id="aas-upload-icon" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" style="width:18px;height:18px"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
-    if(btn){btn.style.background='var(--lime)';btn.style.color='#fff';btn.style.borderColor='var(--rd-green)';}
+    if(lbl)lbl.textContent='Enviar comprobante';
+    if(icon)icon.outerHTML='<svg id="aas-upload-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    if(btn)btn.classList.add('rdx-ready');
     input.value='';
   }catch(e){
     if(lbl)lbl.textContent='Subir comprobante';
@@ -24987,7 +25054,7 @@ async function _aasSendComprobante(){
   const btn=document.getElementById('aas-upload-btn');
   window._aasSending=true;
   if(lbl)lbl.textContent='enviando…';
-  if(icon)icon.outerHTML='<svg id="aas-upload-icon" viewBox="0 0 24 24" style="width:18px;height:18px;animation:aasSpin .7s linear infinite"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>';
+  if(icon)icon.outerHTML='<svg id="aas-upload-icon" viewBox="0 0 24 24" style="width:18px;height:18px;animation:aasSpin .7s linear infinite"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></svg>';
   if(!document.getElementById('aas-spin-style')){const st=document.createElement('style');st.id='aas-spin-style';st.textContent='@keyframes aasSpin{to{transform:rotate(360deg)}}@keyframes aasPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}';document.head.appendChild(st);}
   const ok=await _aasSubmitComprobante(window._aasComprobante);
   window._aasSending=false;
@@ -24999,8 +25066,8 @@ async function _aasSendComprobante(){
     if(sheet){ sheet.style.transition='opacity .45s ease'; sheet.style.opacity='0'; setTimeout(()=>sheet.remove(),460); }
   } else {
     // restaurar botón si falló
-    if(lbl)lbl.textContent='enviar';
-    if(icon)icon.outerHTML='<svg id="aas-upload-icon" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" style="width:18px;height:18px"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+    if(lbl)lbl.textContent='Enviar comprobante';
+    if(icon)icon.outerHTML='<svg id="aas-upload-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   }
 }
 
@@ -25030,24 +25097,22 @@ function _showComprobanteSplash(){
   let m=document.getElementById('comprobante-splash'); if(m)m.remove();
   m=document.createElement('div');
   m.id='comprobante-splash';
-  m.style.cssText='position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:34px;opacity:0;transition:opacity .35s ease';
+  m.className='rdx';
   m.onclick=e=>{if(e.target===m)_closeComprobanteSplash();};
-  if(!document.getElementById('aas-spin-style')){const st=document.createElement('style');st.id='aas-spin-style';st.textContent='@keyframes aasSpin{to{transform:rotate(360deg)}}@keyframes aasPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}';document.head.appendChild(st);}
-  m.innerHTML=`
-  <div id="cs-inner" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;max-width:340px;transform:translateY(12px);transition:transform .4s cubic-bezier(.22,1,.36,1)">
-    <div style="width:72px;height:72px;border-radius:50%;background:rgba(31,191,92,.12);border:1px solid rgba(31,191,92,.3);display:flex;align-items:center;justify-content:center;animation:aasPop .45s cubic-bezier(.22,1,.36,1)">
-      <svg viewBox="0 0 24 24" style="width:34px;height:34px"><circle cx="12" cy="12" r="11" fill="none" stroke="#1fbf5c" stroke-width="1.5"/><path d="M7 12.3l3.2 3.2L17 8.5" fill="none" stroke="#1fbf5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-    <div style="font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--white);line-height:1.35">comprobante enviado</div>
-    <div style="font-size:13px;font-weight:300;color:var(--w60);line-height:1.65">Al verificar tu pago te llegará el código por notificaciones, también puedes solicitarlo por WhatsApp.</div>
-    <button onclick="_closeComprobanteSplash()" style="margin-top:8px;background:var(--w10);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--w18);border-radius:100px;padding:13px 34px;font-family:var(--font);font-size:14px;font-weight:700;color:var(--white);cursor:pointer;transition:background .2s" onmousedown="this.style.background='var(--w16)'" onmouseup="this.style.background='var(--w10)'">volver</button>
-  </div>`;
+  m.innerHTML=`<div class="rdx-card" role="dialog" aria-label="Comprobante enviado"><div class="rdx-grab"></div>
+    <div class="rdx-ok">
+      <i class="rdx-okc"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg></i>
+      <h2 class="rdx-h">Comprobante enviado.</h2>
+      <p class="rdx-p">Al verificar tu pago te enviamos el código de acceso por notificación y WhatsApp. Luego vuelve a la subasta y toca <b style="color:#fff">Ya envié mi hold</b> para ingresarlo.</p>
+      <button type="button" class="rdx-btn" onclick="_closeComprobanteSplash()"><span>Listo</span></button>
+    </div></div>`;
   document.body.appendChild(m);
-  requestAnimationFrame(()=>{m.style.opacity='1';const i=document.getElementById('cs-inner');if(i)i.style.transform='translateY(0)';});
+  try{window._rdHapticSuccess?window._rdHapticSuccess():(window._rdHapticNow&&window._rdHapticNow('MEDIUM'))}catch(e){}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')));
 }
 function _closeComprobanteSplash(){
   const m=document.getElementById('comprobante-splash'); if(!m)return;
-  m.style.opacity='0'; setTimeout(()=>m.remove(),350);
+  m.classList.remove('open'); setTimeout(()=>m.remove(),350);
 }
 async function _aasValidateCode(){
   const input=document.getElementById('aas-code');
@@ -25077,11 +25142,11 @@ async function _aasValidateCode(){
       if(input){input.disabled=true;input.style.color='#1fbf5c';}
       // encender confirmar acceso
       const cf=document.getElementById('aas-confirm');
-      if(cf){cf.disabled=false;cf.style.background='var(--lime)';cf.style.color='#fff';cf.style.cursor='pointer';}
+      if(cf){cf.disabled=false;}
       showToast('código válido ✓',true);
     }else{
       window._aasCodeValid=false;
-      if(ic)ic.outerHTML='<svg id="aas-code-icon" onclick="_aasValidateCode()" fill="none" viewBox="0 0 24 24" stroke="#ff6b6b" stroke-width="1.8" style="width:20px;height:20px;cursor:pointer"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+      if(ic)ic.outerHTML='<svg id="aas-code-icon" fill="none" viewBox="0 0 24 24" stroke="#d93025" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
       if(wrap)wrap.style.borderColor='rgba(255,107,107,.4)';
       showToast('código inválido para esta subasta');
     }
