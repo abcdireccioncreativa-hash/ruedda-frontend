@@ -13635,8 +13635,11 @@ function adjustBid(delta){
   if(!f) return;
   const min = currentAuction ? Math.max(150,currentAuction.currentBid) : 150;
   let val = parseFloat(f.value) || min;
+  const prev = val;
   val = Math.max(min, val + delta);
   f.value = val;
+  // háptico: toque al subir/bajar; golpe más firme si ya está en el mínimo y no baja más
+  try{ if(typeof _rdHapticNow==='function') _rdHapticNow(val===prev?'MEDIUM':'LIGHT'); }catch(e){}
 }
 
 function confirmBidCheck(){
@@ -15620,7 +15623,7 @@ function _vfPrep(t){
 // arranque): abrir el formulario no le cuesta nada a la app. Aquí solo queda lo mínimo:
 // cargarlo, el "atrás" del sistema mientras está abierto, la capa para el gesto de borde
 // nativo y la lista de borradores para Mis publicaciones (sin tener que bajar el formulario).
-const _PW_SRC='/assets/rd-publicar.js?v=6';
+const _PW_SRC='/assets/rd-publicar.js?v=7';
 let _pwP=null;
 function _pwLoad(){
   if(window.RDPW) return Promise.resolve(window.RDPW);

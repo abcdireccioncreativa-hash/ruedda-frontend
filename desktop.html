@@ -11418,8 +11418,11 @@ function adjustBid(delta){
   if(!f) return;
   const min = currentAuction ? Math.max(150,currentAuction.currentBid) : 150;
   let val = parseFloat(f.value) || min;
+  const prev = val;
   val = Math.max(min, val + delta);
   f.value = val;
+  // háptico: toque al subir/bajar; golpe más firme si ya está en el mínimo y no baja más
+  try{ if(typeof _rdHapticNow==='function') _rdHapticNow(val===prev?'MEDIUM':'LIGHT'); }catch(e){}
 }
 
 function confirmBidCheck(){
@@ -24937,7 +24940,7 @@ html.rd-pw-cover .view.active,html.rd-pw-cover .navbar{visibility:hidden}
    Al final llena el formulario de siempre de esta página y usa su mismo envío (handlePublicar). Si el
    archivo no carga, queda el formulario clásico. Alquiler sigue con su formulario propio. */
 (function(){
-  var SRC='/assets/rd-publicar.js?v=6', P=null;
+  var SRC='/assets/rd-publicar.js?v=7', P=null;
   function load(){
     if(window.RDPW) return Promise.resolve(window.RDPW);
     if(P) return P;
