@@ -7560,7 +7560,7 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
     <!-- STEP 2: BID INPUT -->
     <div id="bid-step-input" style="display:none">
       <div class="rdb-lock"><i class="rdb-mark" aria-label="ruedda"></i><s></s><span>SUBASTAS</span></div>
-      <h2 class="rdb-h">Haz tu oferta.</h2>
+      <h2 class="rdb-h" id="rdb-h2">Haz tu oferta.</h2>
       <p class="rdb-sub" id="modal-subtitle"></p>
       <div class="rdb-amt">
         <button type="button" class="rdb-pm" onclick="adjustBid(-200)" aria-label="bajar $200">−</button>
@@ -12072,9 +12072,10 @@ function openDetail(id,origin){
   }
   // [V107] reset del estado "finalizada" heredado de una subasta anterior (SPA: el DOM persiste)
   (function _resetBidCard(){
+    if(a._mineUid!==(USER_STATE&&USER_STATE.id)) a._mine=false; // otra cuenta: no heredar "ya ofertaste"
     const _live=a.endTime-Date.now()>0;
     const bidBtn=document.querySelector('.btn-bid');
-    if(bidBtn&&_live){bidBtn.textContent='ofertar';bidBtn.disabled=false;bidBtn.style.opacity='';bidBtn.style.cursor='';bidBtn.onclick=()=>openBidModal();}
+    if(bidBtn&&_live){bidBtn.textContent=a._mine?'subir oferta':'ofertar';bidBtn.disabled=false;bidBtn.style.opacity='';bidBtn.style.cursor='';bidBtn.onclick=()=>openBidModal();}
     const timerEl=document.getElementById('detail-timer');
     if(timerEl&&_live){timerEl.style.color='';}
     const bidCount=document.getElementById('detail-bid-count');
@@ -12133,6 +12134,7 @@ function openDetail(id,origin){
           top:i===0
         }));
         currentAuction.bidCount=data.length;
+        currentAuction._mineUid=USER_STATE&&USER_STATE.id; currentAuction._mine=!!(USER_STATE&&USER_STATE.id)&&data.some(b=>b.mia||(b.user_id&&b.user_id===USER_STATE.id));
         if(data[0]?.amount>currentAuction.currentBid){currentAuction.currentBid=data[0].amount;}
         renderBidHistory();
         renderDetailBid();
@@ -12310,6 +12312,7 @@ function renderDetailBid(){
   if(!currentAuction)return;
   document.getElementById('detail-bid-amount').textContent=fmtBid(currentAuction.currentBid);
   document.getElementById('detail-bid-count').textContent=currentAuction.bidCount+' ofertas';
+  {const bb=document.querySelector('.btn-bid'); if(bb&&!bb.disabled&&currentAuction.endTime-Date.now()>0) bb.textContent=currentAuction._mine?'subir oferta':'ofertar';}
   if(typeof renderPrecioJustoPlaceholder==='function') renderPrecioJustoPlaceholder(currentAuction,'pme-meter-placeholder');
 }
 
@@ -13401,7 +13404,7 @@ function openBidModal(){
   if(!currentAuction)return;
   if(currentAuction.endTime-Date.now()<=0){showToast('esta subasta ya finalizó');return;}
   // [V101] gate de acceso por código: si no está habilitado para esta subasta, abrir sheet de acceso
-  const _accessOk=(_kycAdmin)||(window._auctionAccessGranted&&window._auctionAccessGranted[currentAuction.id]);
+  const _accessOk=(_kycAdmin)||currentAuction._mine||(window._auctionAccessGranted&&window._auctionAccessGranted[currentAuction.id]);
   if(!_accessOk){
     // [acceso recordado] la cuenta ya entró antes a esta subasta (código guardado aún vigente, o ya tiene ofertas en ella)
     const _aid=currentAuction.id;
@@ -13423,9 +13426,11 @@ function _openBidModalReal(){
   document.getElementById('bid-input-field').value='';
   document.getElementById('bid-input-field').placeholder=fmtNum(min);
   {const an=document.getElementById('bid-anon');if(an)an.checked=false;}
-  // reset to step 1
-  document.getElementById('bid-step-terms').style.display='block';
-  document.getElementById('bid-step-input').style.display='none';
+  // reset to step 1 (si ya ofertó en esta subasta el contrato ya está firmado: va directo al monto)
+  const _ya=!!currentAuction._mine;
+  document.getElementById('bid-step-terms').style.display=_ya?'none':'block';
+  document.getElementById('bid-step-input').style.display=_ya?'block':'none';
+  {const h=document.getElementById('rdb-h2'); if(h) h.textContent=_ya?'Sube tu oferta.':'Haz tu oferta.';}
   {const ok=document.getElementById('bid-step-ok');if(ok)ok.style.display='none';}
   const chk=document.getElementById('bid-terms-check');
   if(chk){chk.checked=false;updateBidTerms(chk);}
@@ -13462,7 +13467,7 @@ function closeBidModal(){document.getElementById('bid-modal').classList.remove('
 // [hoja de oferta] pantalla "Oferta enviada." dentro de la misma hoja + confeti con tapitas de Ruedda
 function _rdBidSent(val,anon){
   const t=currentAuction?.title||'';
-  if(currentAuction) try{_rdAccessGrant(currentAuction.id)}catch(e){}
+  if(currentAuction){ currentAuction._mine=true; currentAuction._mineUid=USER_STATE&&USER_STATE.id; try{_rdAccessGrant(currentAuction.id)}catch(e){} try{renderDetailBid()}catch(e){} }
   const s=id=>document.getElementById(id);
   if(s('rdb-ok-veh')) s('rdb-ok-veh').textContent=t||'—';
   if(s('rdb-ok-amt')) s('rdb-ok-amt').textContent=fmtBid(val);
