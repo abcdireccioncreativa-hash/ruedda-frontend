@@ -1,6 +1,88 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+  // [v31: primer script de la página, antes de pausa.js, para cortar la bandera lo antes posible]
+  // [v30] app de iPhone vieja (build < 50, la de la App Store): su intro nativa es la bandera en
+  // cada arranque. Como en TestFlight, la bandera queda solo para la primera vez; en los demás
+  // arranques la web retira la nativa apenas carga y pinta "consiguiendo…" (copia exacta de
+  // RueddaLoadingView: mismos tamaños, curvas y tiempos) hasta que la app está lista.
+  (function(){
+    try{
+      var H = window.webkit && webkit.messageHandlers && webkit.messageHandlers.rdSplash;
+      var b = parseInt(window.__RD_APP_BUILD, 10);
+      if(!window.__RD_NATIVE_SPLASH || !H || !(b < 50) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+      if(localStorage.getItem('rd_nflag_seen') !== '1'){ localStorage.setItem('rd_nflag_seen','1'); return; }
+      var nx = 'dark'; try{ var m0 = localStorage.getItem('ruedda_theme'); if(localStorage.getItem('rd_intro_v1')==='1' && localStorage.getItem('ruedda-auth') && (m0==='light'||m0==='system')) nx = m0; }catch(e){}
+      var light = nx === 'light' || (nx === 'system' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
+      var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var logo = localStorage.getItem('rd_brand_k') === '1' ? '/assets/karrera/logo-blanco.png' : '/waitlist/ruedda.png';
+      var st = document.createElement('style');
+      st.textContent =
+        '#rd-ldfx{position:fixed;inset:0;z-index:2147483646;background:'+(light?'#fff':'#000')+';pointer-events:auto;transition:opacity .25s ease}' +
+        '#rd-ldfx.out{opacity:0}' +
+        '#rd-ldfx .lg{position:absolute;left:50%;top:50%;width:min(47.5vw,340px);aspect-ratio:3.6697;transform:translate(-50%,-50%) scale(.965);opacity:0;background:url("'+logo+'") center/contain no-repeat;'+(light?'filter:invert(1);':'')+'animation:rdLdLogo .9s cubic-bezier(.22,1,.36,1) .12s forwards}' +
+        '@keyframes rdLdLogo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}' +
+        '#rd-ldfx .ln{position:absolute;left:0;right:0;bottom:calc(11.5vh + env(safe-area-inset-bottom));overflow:hidden;font:400 clamp(15px,3.75vw,22px)/1.35 -apple-system,system-ui,sans-serif;letter-spacing:-.005em;color:#8c8c8c;white-space:nowrap}' +
+        '#rd-ldfx .rs{display:flex;justify-content:center;align-items:flex-start;height:1.43em;transform:translateY(105%);animation:rdLdRise .75s cubic-bezier(.22,1,.36,1) .85s forwards}' +
+        '@keyframes rdLdRise{to{transform:none}}' +
+        '#rd-ldfx .rs>span:first-child{display:block;line-height:1.35}' +
+        '#rd-ldfx .wb{position:relative;display:block;flex:none;overflow:hidden;height:1.43em;line-height:1.35;transition:width .55s cubic-bezier(.22,1,.36,1)}' +
+        '#rd-ldfx .wb i{position:absolute;left:0;top:0;font-style:normal;opacity:0}' +
+        '#rd-ldfx .wb i.on{opacity:1}' +
+        '#rd-ldfx .wb i.go{animation:rdLdOut .3s cubic-bezier(.55,0,.75,.2) forwards}' +
+        '#rd-ldfx .wb i.in{animation:rdLdIn .6s cubic-bezier(.22,1,.36,1) .2s both}' +
+        '@keyframes rdLdOut{0%{opacity:1;transform:none}60%{opacity:0}100%{opacity:0;transform:translateY(-105%)}}' +
+        '@keyframes rdLdIn{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}' +
+        '#rd-ldfx .ld{position:absolute;left:50%;bottom:calc(5.6vh + env(safe-area-inset-bottom));width:20px;height:20px;margin-left:-10px;opacity:0;animation:rdLdFade .5s ease 1.25s forwards}' +
+        '@keyframes rdLdFade{to{opacity:1}}' +
+        '#rd-ldfx .ld svg{display:block;width:20px;height:20px;animation:rdLdSpin .9s linear infinite}' +
+        '#rd-ldfx .ld circle{fill:none;stroke-width:1.6;stroke:'+(light?'#000':'#fff')+'}' +
+        '#rd-ldfx .ld .tr{opacity:.14}' +
+        '#rd-ldfx .ld .ar{stroke-linecap:round;stroke-dasharray:4 46.27;transform-origin:10px 10px;animation:rdLdArc 1.8s cubic-bezier(.45,0,.55,1) infinite}' +
+        '@keyframes rdLdSpin{to{transform:rotate(360deg)}}' +
+        '@keyframes rdLdArc{0%{stroke-dasharray:4 46.27;transform:rotate(0)}50%{stroke-dasharray:22 28.27;transform:rotate(43deg)}100%{stroke-dasharray:4 46.27;transform:rotate(360deg)}}' +
+        (reduce ? '#rd-ldfx *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}' : '');
+      document.documentElement.appendChild(st);
+      var W = ['vehículos','subastas','concesionarios'];
+      var el = document.createElement('div'); el.id = 'rd-ldfx'; el.setAttribute('aria-hidden','true');
+      el.innerHTML = '<div class="lg"></div><div class="ln"><div class="rs"><span>consiguiendo&nbsp;</span><span class="wb">' +
+        W.map(function(w,i){ return '<i'+(i?'':' class="on"')+'>'+w+'</i>'; }).join('') + '</span></div></div>' +
+        '<div class="ld"><svg viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="8"/><circle class="ar" cx="10" cy="10" r="8"/></svg></div>';
+      (document.body || document.documentElement).appendChild(el);
+      var box = el.querySelector('.wb'), its = box.querySelectorAll('i'), cur = 0;
+      var wid = function(i){ return Math.ceil(its[i].getBoundingClientRect().width) + 2; };
+      box.style.width = wid(0) + 'px';
+      var tw = reduce ? 0 : setTimeout(function step(){
+        if(!el.isConnected) return;
+        var nx = (cur + 1) % W.length;
+        its[cur].className = 'go'; its[nx].className = 'in'; box.style.width = wid(nx) + 'px'; cur = nx;
+        tw = setTimeout(step, 1500);
+      }, 2300);
+      var t0 = Date.now(), gone = false;
+      function hide(){
+        if(gone) return; gone = true; clearTimeout(tw);
+        el.classList.add('out'); setTimeout(function(){ el.remove(); st.remove(); }, 300);
+      }
+      // la nativa (bandera) se retira ya; la web habla con esta capa como si fuera la nativa
+      try{ H.postMessage({ev:'hello', next:nx}); H.postMessage({ev:'reveal'}); }catch(e){}
+      var shim = function(msg){
+        try{
+          if(msg.ev === 'next'){ H.postMessage(msg); return true; }
+          if(msg.ev === 'mount'){ // como la nativa: se puede revelar apenas el logo entró (1 s)
+            setTimeout(function(){ window.__rdNativeSplashReply && window.__rdNativeSplashReply('done'); }, reduce ? 0 : Math.max(0, 1000 - (Date.now() - t0)));
+            return true;
+          }
+          if(msg.ev === 'reveal'){ hide(); return true; }
+        }catch(e){}
+        return true;
+      };
+      // la definición normal de _rdNativeSplash (más abajo) no la pisa
+      Object.defineProperty(window, '_rdNativeSplash', { configurable: true, get: function(){ return shim; }, set: function(){} });
+      setTimeout(hide, 12000); // red de seguridad, igual que la nativa
+    }catch(e){}
+  })();
+</script>
 <script src="/pausa.js"></script>
 <script>
 /* [perf · arranque adelantado] Las 2 consultas del primer pantallazo (publicaciones y
@@ -136,82 +218,6 @@ try{(function(){/* EL BOTÓN ROJO: Karrera desde el primer pintado (skins/karrer
     }catch(e){}
     return v;
   };
-  // [v30] app de iPhone vieja (build < 50, la de la App Store): su intro nativa es la bandera en
-  // cada arranque. Como en TestFlight, la bandera queda solo para la primera vez; en los demás
-  // arranques la web retira la nativa apenas carga y pinta "consiguiendo…" (copia exacta de
-  // RueddaLoadingView: mismos tamaños, curvas y tiempos) hasta que la app está lista.
-  (function(){
-    try{
-      var H = window.webkit && webkit.messageHandlers && webkit.messageHandlers.rdSplash;
-      var b = parseInt(window.__RD_APP_BUILD, 10);
-      if(!window.__RD_NATIVE_SPLASH || !H || !(b < 50) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
-      if(localStorage.getItem('rd_nflag_seen') !== '1'){ localStorage.setItem('rd_nflag_seen','1'); return; }
-      var nx = _rdNextSplash(), light = nx === 'light' || (nx === 'system' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches));
-      var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-      var logo = (window.RD_IMG && RD_IMG.logo) || '';
-      var st = document.createElement('style');
-      st.textContent =
-        '#rd-ldfx{position:fixed;inset:0;z-index:2147483646;background:'+(light?'#fff':'#000')+';pointer-events:auto;transition:opacity .25s ease}' +
-        '#rd-ldfx.out{opacity:0}' +
-        '#rd-ldfx .lg{position:absolute;left:50%;top:50%;width:min(47.5vw,340px);aspect-ratio:3.6697;transform:translate(-50%,-50%) scale(.965);opacity:0;background:url("'+logo+'") center/contain no-repeat;'+(light?'filter:invert(1);':'')+'animation:rdLdLogo .9s cubic-bezier(.22,1,.36,1) .12s forwards}' +
-        '@keyframes rdLdLogo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}' +
-        '#rd-ldfx .ln{position:absolute;left:0;right:0;bottom:calc(11.5vh + env(safe-area-inset-bottom));overflow:hidden;font:400 clamp(15px,3.75vw,22px)/1.35 -apple-system,system-ui,sans-serif;letter-spacing:-.005em;color:#8c8c8c;white-space:nowrap}' +
-        '#rd-ldfx .rs{display:flex;justify-content:center;align-items:flex-start;height:1.43em;transform:translateY(105%);animation:rdLdRise .75s cubic-bezier(.22,1,.36,1) .85s forwards}' +
-        '@keyframes rdLdRise{to{transform:none}}' +
-        '#rd-ldfx .rs>span:first-child{display:block;line-height:1.35}' +
-        '#rd-ldfx .wb{position:relative;display:block;flex:none;overflow:hidden;height:1.43em;line-height:1.35;transition:width .55s cubic-bezier(.22,1,.36,1)}' +
-        '#rd-ldfx .wb i{position:absolute;left:0;top:0;font-style:normal;opacity:0}' +
-        '#rd-ldfx .wb i.on{opacity:1}' +
-        '#rd-ldfx .wb i.go{animation:rdLdOut .3s cubic-bezier(.55,0,.75,.2) forwards}' +
-        '#rd-ldfx .wb i.in{animation:rdLdIn .6s cubic-bezier(.22,1,.36,1) .2s both}' +
-        '@keyframes rdLdOut{0%{opacity:1;transform:none}60%{opacity:0}100%{opacity:0;transform:translateY(-105%)}}' +
-        '@keyframes rdLdIn{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}' +
-        '#rd-ldfx .ld{position:absolute;left:50%;bottom:calc(5.6vh + env(safe-area-inset-bottom));width:20px;height:20px;margin-left:-10px;opacity:0;animation:rdLdFade .5s ease 1.25s forwards}' +
-        '@keyframes rdLdFade{to{opacity:1}}' +
-        '#rd-ldfx .ld svg{display:block;width:20px;height:20px;animation:rdLdSpin .9s linear infinite}' +
-        '#rd-ldfx .ld circle{fill:none;stroke-width:1.6;stroke:'+(light?'#000':'#fff')+'}' +
-        '#rd-ldfx .ld .tr{opacity:.14}' +
-        '#rd-ldfx .ld .ar{stroke-linecap:round;stroke-dasharray:4 46.27;transform-origin:10px 10px;animation:rdLdArc 1.8s cubic-bezier(.45,0,.55,1) infinite}' +
-        '@keyframes rdLdSpin{to{transform:rotate(360deg)}}' +
-        '@keyframes rdLdArc{0%{stroke-dasharray:4 46.27;transform:rotate(0)}50%{stroke-dasharray:22 28.27;transform:rotate(43deg)}100%{stroke-dasharray:4 46.27;transform:rotate(360deg)}}' +
-        (reduce ? '#rd-ldfx *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}' : '');
-      document.documentElement.appendChild(st);
-      var W = ['vehículos','subastas','concesionarios'];
-      var el = document.createElement('div'); el.id = 'rd-ldfx'; el.setAttribute('aria-hidden','true');
-      el.innerHTML = '<div class="lg"></div><div class="ln"><div class="rs"><span>consiguiendo&nbsp;</span><span class="wb">' +
-        W.map(function(w,i){ return '<i'+(i?'':' class="on"')+'>'+w+'</i>'; }).join('') + '</span></div></div>' +
-        '<div class="ld"><svg viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="8"/><circle class="ar" cx="10" cy="10" r="8"/></svg></div>';
-      document.documentElement.appendChild(el);
-      var box = el.querySelector('.wb'), its = box.querySelectorAll('i'), cur = 0;
-      var wid = function(i){ return Math.ceil(its[i].getBoundingClientRect().width) + 2; };
-      box.style.width = wid(0) + 'px';
-      var tw = reduce ? 0 : setTimeout(function step(){
-        if(!el.isConnected) return;
-        var nx = (cur + 1) % W.length;
-        its[cur].className = 'go'; its[nx].className = 'in'; box.style.width = wid(nx) + 'px'; cur = nx;
-        tw = setTimeout(step, 1500);
-      }, 2300);
-      var t0 = Date.now(), gone = false;
-      function hide(){
-        if(gone) return; gone = true; clearTimeout(tw);
-        el.classList.add('out'); setTimeout(function(){ el.remove(); st.remove(); }, 300);
-      }
-      // la nativa (bandera) se retira ya; la web habla con esta capa como si fuera la nativa
-      try{ H.postMessage({ev:'hello', next:nx}); H.postMessage({ev:'reveal'}); }catch(e){}
-      window._rdNativeSplash = function(msg){
-        try{
-          if(msg.ev === 'next'){ H.postMessage(msg); return true; }
-          if(msg.ev === 'mount'){ // como la nativa: se puede revelar apenas el logo entró (1 s)
-            setTimeout(function(){ window.__rdNativeSplashReply && window.__rdNativeSplashReply('done'); }, reduce ? 0 : Math.max(0, 1000 - (Date.now() - t0)));
-            return true;
-          }
-          if(msg.ev === 'reveal'){ hide(); return true; }
-        }catch(e){}
-        return true;
-      };
-      setTimeout(hide, 12000); // red de seguridad, igual que la nativa
-    }catch(e){}
-  })();
   if(window._rdNativeSplash({ev:'hello', next:_rdNextSplash()})){
     document.documentElement.classList.add('rd-native-splash');
     document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') _rdNativeSplash({ev:'next', next:_rdNextSplash()}); });
