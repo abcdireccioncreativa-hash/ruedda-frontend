@@ -13,11 +13,17 @@
   if (!H) return;
   function post(m) { try { H.postMessage(m); } catch (e) {} }
   var root = document.documentElement;
-  root.classList.add('rd-ntabs');
-  // la barra web sigue en su sitio (invisible) para saber cuándo algo la tapa
-  var css = document.createElement('style');
-  css.textContent = 'html.rd-ntabs .bottom-nav{opacity:0!important;transition:none!important}';
-  document.head.appendChild(css);
+  // [v30] apps de iPhone sin __RD_NATIVE_SWAP (la de la App Store, build ≤48): su barra nativa no
+  // tiene lupa. Se esconde (hidden:true siempre) y manda la barra web, con la lupa abajo como en
+  // TestFlight. iOS solo; Android conserva su barra.
+  var WEBBAR = window.__RD_WEBBAR = !window.__RD_NATIVE_SWAP && /iPhone|iPad|iPod/.test(navigator.userAgent);
+  if (!WEBBAR) {
+    root.classList.add('rd-ntabs');
+    // la barra web sigue en su sitio (invisible) para saber cuándo algo la tapa
+    var css = document.createElement('style');
+    css.textContent = 'html.rd-ntabs .bottom-nav{opacity:0!important;transition:none!important}';
+    document.head.appendChild(css);
+  }
 
   function guest() { try { return typeof isGuest === 'function' ? isGuest() : true; } catch (e) { return true; } }
   function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
@@ -60,7 +66,7 @@
   var last = '';
   function state() {
     var a = document.querySelector('.bottom-nav .bnav-item.active');
-    var s = { ev: 'state', view: (typeof currentView !== 'undefined' ? currentView : ''), sel: a ? (SEL[a.id] || '') : '', hidden: covered(), back: canBack(), nd: vis('notif-dot'), md: vis('rd-msg-dot'), theme: theme(), logged: !guest() };
+    var s = { ev: 'state', view: (typeof currentView !== 'undefined' ? currentView : ''), sel: a ? (SEL[a.id] || '') : '', hidden: WEBBAR || covered(), back: canBack(), nd: vis('notif-dot'), md: vis('rd-msg-dot'), theme: theme(), logged: !guest() };
     var k = JSON.stringify(s);
     if (k !== last) { last = k; post(s); }
   }
@@ -93,7 +99,7 @@
     return { ev: 'config', top: r ? Math.max(0, Math.round(r.bottom)) : 0, theme: theme(), mode: mode, tsub: tx('cfg-theme-sub'),
       push: !!(cb && cb.checked), pdis: !!(cb && cb.disabled), psub: tx('cfg-push-sub'), perfil: tx('config-perfil-sub') };
   }
-  if (window.__RD_NATIVE_CFG) {
+  if (window.__RD_NATIVE_CFG && !WEBBAR) {
     var cs = document.createElement('style');
     cs.textContent = 'html.rd-ntabs #view-configuracion>*{visibility:hidden!important}';
     document.head.appendChild(cs);
