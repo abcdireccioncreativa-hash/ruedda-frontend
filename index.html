@@ -19,12 +19,12 @@
       var logo = localStorage.getItem('rd_brand_k') === '1' ? '/assets/karrera/logo-blanco.png' : '/waitlist/ruedda.png';
       var st = document.createElement('style');
       st.textContent =
-        '#rd-ldfx{position:fixed;inset:0;z-index:2147483646;background:'+(light?'#fff':'#000')+';pointer-events:auto;transition:opacity .25s ease}' +
+        '#rd-ldfx{position:fixed;inset:0;z-index:2147483646;background:'+(light?'#fff':'#000')+';pointer-events:auto;transition:opacity .4s ease}' +
         '#rd-ldfx.out{opacity:0}' +
-        '#rd-ldfx .lg{position:absolute;left:50%;top:50%;width:min(47.5vw,340px);aspect-ratio:3.6697;transform:translate(-50%,-50%) scale(.965);opacity:0;background:url("'+logo+'") center/contain no-repeat;'+(light?'filter:invert(1);':'')+'animation:rdLdLogo .9s cubic-bezier(.22,1,.36,1) .12s forwards}' +
+        '#rd-ldfx .lg{position:absolute;left:50%;top:50%;width:min(47.5vw,340px);aspect-ratio:3.6697;transform:translate(-50%,-50%) scale(.965);opacity:0;background:url("'+logo+'") center/contain no-repeat;'+(light?'filter:invert(1);':'')+'animation:rdLdLogo .35s cubic-bezier(.22,1,.36,1) forwards}' +
         '@keyframes rdLdLogo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}' +
         '#rd-ldfx .ln{position:absolute;left:0;right:0;bottom:calc(11.5vh + env(safe-area-inset-bottom));overflow:hidden;font:400 clamp(15px,3.75vw,22px)/1.35 -apple-system,system-ui,sans-serif;letter-spacing:-.005em;color:#8c8c8c;white-space:nowrap}' +
-        '#rd-ldfx .rs{display:flex;justify-content:center;align-items:flex-start;height:1.43em;transform:translateY(105%);animation:rdLdRise .75s cubic-bezier(.22,1,.36,1) .85s forwards}' +
+        '#rd-ldfx .rs{display:flex;justify-content:center;align-items:flex-start;height:1.43em;transform:translateY(105%);animation:rdLdRise .6s cubic-bezier(.22,1,.36,1) .45s forwards}' +
         '@keyframes rdLdRise{to{transform:none}}' +
         '#rd-ldfx .rs>span:first-child{display:block;line-height:1.35}' +
         '#rd-ldfx .wb{position:relative;display:block;flex:none;overflow:hidden;height:1.43em;line-height:1.35;transition:width .55s cubic-bezier(.22,1,.36,1)}' +
@@ -34,7 +34,7 @@
         '#rd-ldfx .wb i.in{animation:rdLdIn .6s cubic-bezier(.22,1,.36,1) .2s both}' +
         '@keyframes rdLdOut{0%{opacity:1;transform:none}60%{opacity:0}100%{opacity:0;transform:translateY(-105%)}}' +
         '@keyframes rdLdIn{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}' +
-        '#rd-ldfx .ld{position:absolute;left:50%;bottom:calc(5.6vh + env(safe-area-inset-bottom));width:20px;height:20px;margin-left:-10px;opacity:0;animation:rdLdFade .5s ease 1.25s forwards}' +
+        '#rd-ldfx .ld{position:absolute;left:50%;bottom:calc(5.6vh + env(safe-area-inset-bottom));width:20px;height:20px;margin-left:-10px;opacity:0;animation:rdLdFade .4s ease .8s forwards}' +
         '@keyframes rdLdFade{to{opacity:1}}' +
         '#rd-ldfx .ld svg{display:block;width:20px;height:20px;animation:rdLdSpin .9s linear infinite}' +
         '#rd-ldfx .ld circle{fill:none;stroke-width:1.6;stroke:'+(light?'#000':'#fff')+'}' +
@@ -60,9 +60,12 @@
         tw = setTimeout(step, 1500);
       }, 2300);
       var t0 = Date.now(), gone = false;
+      // nunca un destello: la intro nueva se queda al menos 2,2 s (logo, "consiguiendo…" y el loading)
+      // y luego se funde a la app
       function hide(){
-        if(gone) return; gone = true; clearTimeout(tw);
-        el.classList.add('out'); setTimeout(function(){ el.remove(); st.remove(); }, 300);
+        if(gone) return; gone = true;
+        var w = reduce ? 0 : Math.max(0, 2200 - (Date.now() - t0));
+        setTimeout(function(){ clearTimeout(tw); el.classList.add('out'); setTimeout(function(){ el.remove(); st.remove(); }, 450); }, w);
       }
       // la nativa (bandera) se retira ya; la web habla con esta capa como si fuera la nativa
       try{ H.postMessage({ev:'hello', next:nx}); H.postMessage({ev:'reveal'}); }catch(e){}
