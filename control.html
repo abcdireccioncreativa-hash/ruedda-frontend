@@ -574,6 +574,7 @@ let VIEWS=[
   {h:'Ajustes'},
   {id:'apariencia',t:'Apariencia',i:'car',s:'Banners, Encuentra, intro, logos e insignias'},
   {id:'actualizacion',t:'Actualización de la app',i:'upd',s:'Aviso para que actualicen la app de iPhone, con sus novedades'},
+  {id:'botonrojo',t:'El botón rojo',i:'flag',s:'Rebranding total a Karrera: app, web móvil, escritorio, Repuestos y Mini Rueddas. Se mantiene presionado para activarlo'},
   {id:'halloween',t:'Modo Halloween',i:'moon',s:'Telarañas, calabaza y murciélagos en la app y la web. Se apaga y todo vuelve como estaba'},
   {id:'configuracion',t:'Configuración',i:'pay',s:'Datos de pago e historia de Ruedda'},
   {id:'office',t:'Ruedda Office',i:'users',s:'Oficina virtual del equipo: usuarios autorizados, quién está, visitas y actividad'},
@@ -1615,6 +1616,125 @@ async function hwSave(active,btn){
   btn.disabled=true;
   try{ await setSetting('skin_halloween',JSON.stringify({active,at:new Date().toISOString()})); toast(active?'modo Halloween encendido':'modo Halloween apagado'); RENDER.halloween(++VIEW_TOKEN); }
   catch(e){ toast('error: '+e.message,true); btn.disabled=false; }
+}
+
+/* ── EL BOTÓN ROJO: rebranding total a Karrera (skins/karrera.js lee app_settings.brand_karrera; sin fila = Ruedda) ── */
+const BR_CSS=`
+.br-wrap{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#2a0b0e 0%,#120607 45%,#070303 100%);color:#fff;padding:34px 22px 28px;margin-bottom:14px;isolation:isolate}
+.br-wrap::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);z-index:-1}
+.br-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.br-k{font:700 11px/1 var(--font,system-ui);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.br-t{font:800 clamp(26px,4vw,38px)/1 var(--font,system-ui);letter-spacing:-.03em;margin:8px 0 0}
+.br-st{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);font:600 12.5px/1 var(--font,system-ui);white-space:nowrap}
+.br-st i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.br-st.k i{background:#ff2d3d;box-shadow:0 0 10px #ff2d3d;animation:brBlink 1.2s steps(2,start) infinite}
+@keyframes brBlink{to{visibility:hidden}}
+.br-stage{display:grid;place-items:center;padding:30px 0 10px}
+.br-bez{position:relative;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(from 210deg,#5b5f66,#d9dce1,#7c8088,#f2f3f5,#5b5f66,#c9ccd2,#5b5f66);
+  box-shadow:0 30px 60px -18px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,255,255,.6)}
+.br-bez::before{content:"";position:absolute;inset:9%;border-radius:50%;background:#0b0b0c;box-shadow:inset 0 6px 14px rgba(0,0,0,.95)}
+.br-halo{position:absolute;inset:-6%;border-radius:50%;border:2px solid rgba(255,45,61,.55);animation:brHalo 2.4s cubic-bezier(.2,.7,.3,1) infinite;pointer-events:none}
+.br-halo:nth-child(2){animation-delay:1.2s}
+@keyframes brHalo{0%{transform:scale(.86);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+.br-ring{position:absolute;inset:3.5%;width:93%;height:93%;transform:rotate(-90deg);pointer-events:none;z-index:2}
+.br-ring circle{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:301.6;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+.br-btn{position:relative;z-index:1;width:76%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(60% 55% at 38% 30%,#ff8a8f 0%,#ff2d3d 32%,#c40818 68%,#7d0510 100%);
+  box-shadow:0 14px 0 #5a030b,0 22px 30px rgba(0,0,0,.65),inset 0 -10px 22px rgba(80,0,8,.65),inset 0 6px 10px rgba(255,200,200,.35);
+  transform:translateY(-8px);transition:transform .14s cubic-bezier(.3,.7,.4,1),box-shadow .14s cubic-bezier(.3,.7,.4,1),filter .3s;animation:brGlow 2.4s ease-in-out infinite}
+.br-btn::after{content:"";position:absolute;left:20%;top:12%;width:42%;height:24%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(1px);transform:rotate(-18deg)}
+.br-btn span{position:relative;display:block;font:900 clamp(15px,2.6vw,19px)/1.05 var(--font,system-ui);letter-spacing:.06em;color:#fff;text-shadow:0 2px 0 rgba(90,3,11,.85),0 0 18px rgba(255,255,255,.25)}
+.br-btn small{display:block;margin-top:6px;font:600 10.5px/1 var(--font,system-ui);letter-spacing:.14em;opacity:.8;text-shadow:none}
+.br-btn.hold{transform:translateY(4px);box-shadow:0 2px 0 #5a030b,0 6px 12px rgba(0,0,0,.6),inset 0 -6px 16px rgba(80,0,8,.7),inset 0 6px 10px rgba(255,200,200,.3);filter:brightness(1.12)}
+.br-btn:focus-visible{outline:3px solid #fff;outline-offset:6px}
+@keyframes brGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.1) saturate(1.1)}}
+.br-wrap.k .br-btn{background:radial-gradient(60% 55% at 38% 30%,#8a8f98 0%,#3b3f46 40%,#1c1e22 75%,#0c0d0f 100%);box-shadow:0 14px 0 #050506,0 22px 30px rgba(0,0,0,.65),inset 0 -10px 22px rgba(0,0,0,.6),inset 0 6px 10px rgba(255,255,255,.18);animation:none}
+.br-wrap.k .br-btn.hold{box-shadow:0 2px 0 #050506,0 6px 12px rgba(0,0,0,.6),inset 0 -6px 16px rgba(0,0,0,.7)}
+.br-wrap.k .br-halo{border-color:rgba(255,255,255,.25)}
+.br-hint{margin:22px 0 0;text-align:center;font:500 13px/1.45 var(--font,system-ui);color:rgba(255,255,255,.62);min-height:19px}
+.br-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(255,60,70,.95),rgba(255,0,20,0) 65%);opacity:0;pointer-events:none;z-index:3}
+.br-flash.go{animation:brFlash .9s ease-out}
+@keyframes brFlash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.br-logos{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 0}
+.br-logos img{height:22px;width:auto;display:block}
+.br-logos .ar{opacity:.5;font-size:18px}
+.br-logos .off{opacity:.35}
+.br-meta{display:grid;gap:10px;margin-top:4px}
+.br-meta li{list-style:none;font-size:13px;color:var(--ink2);display:flex;gap:10px}
+.br-meta li b{min-width:118px;color:var(--ink)}
+`;
+RENDER.botonrojo=async(tok)=>{
+  const{data:row}=await sb.from('app_settings').select('value,updated_at').eq('key','brand_karrera').maybeSingle(); if(stale(tok)) return;
+  let v=null; try{ v=row&&row.value!=null?(typeof row.value==='string'?JSON.parse(row.value):row.value):null; }catch(e){}
+  const on=v===true||!!(v&&v.active===true);
+  const when=row&&row.updated_at?`cambiado ${new Date(row.updated_at).toLocaleString('es-VE',{dateStyle:'medium',timeStyle:'short'})}`:'nunca se ha presionado';
+  if(!document.getElementById('br-css')){ const s=document.createElement('style'); s.id='br-css'; s.textContent=BR_CSS; document.head.appendChild(s); }
+  $('#view').innerHTML=`
+  <div class="br-wrap${on?' k':''}" id="br">
+    <div class="br-flash" id="br-flash"></div>
+    <div class="br-top">
+      <div><div class="br-k">Rebranding total · solo administradores</div><h2 class="br-t">EL BOTÓN ROJO</h2></div>
+      <span class="br-st${on?' k':''}"><i></i>${on?'Karrera en el aire':'Ruedda en el aire'}</span>
+    </div>
+    <div class="br-stage">
+      <div class="br-bez">
+        <span class="br-halo"></span><span class="br-halo"></span>
+        <svg class="br-ring" viewBox="0 0 100 100" aria-hidden="true"><circle id="br-arc" cx="50" cy="50" r="48"/></svg>
+        <button class="br-btn" id="br-btn" type="button" aria-label="${on?'Mantén presionado para volver a Ruedda':'Mantén presionado para rebrandear todo a Karrera'}">
+          <span>${on?'VOLVER<br>A RUEDDA':'KARRERA'}<small>MANTÉN 2 S</small></span>
+        </button>
+      </div>
+      <div class="br-logos">${on
+        ?`<img src="/assets/karrera/logo-blanco.png" alt="Karrera"><span class="ar">→</span><img class="off" src="/waitlist/ruedda.png" alt="Ruedda">`
+        :`<img src="/waitlist/ruedda.png" alt="Ruedda"><span class="ar">→</span><img class="off" src="/assets/karrera/logo-blanco.png" alt="Karrera">`}</div>
+      <p class="br-hint" id="br-hint">${on?'Mantén presionado para devolver todo a Ruedda.':'Mantén presionado 2 segundos. Al soltar antes, no pasa nada.'}</p>
+    </div>
+  </div>
+  ${card('Qué cambia',when,`
+    <ul class="br-meta" style="padding:0;margin:0">
+      <li><b>Dónde</b><span>App de iPhone y Android, web móvil, escritorio, Repuestos y Mini Rueddas. Sin actualizar la app.</span></li>
+      <li><b>Qué</b><span>Cada "Ruedda" visible pasa a "Karrera": textos, títulos, logos, wordmarks y la animación de entrada de la web.</span></li>
+      <li><b>Qué no</b><span>Dominio, links, correos, @usuarios, datos y cuentas siguen igual. La animación nativa al abrir la app y el ícono necesitan una versión nueva de la app.</span></li>
+      <li><b>Cuándo llega</b><span>Al instante en páginas nuevas; quien tenga la app abierta lo ve al volver a ella. Volver a Ruedda recarga la página.</span></li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <a class="btn" href="https://www.ruedda.app/?brand=karrera" target="_blank" rel="noopener">Ver cómo queda (solo en esa pestaña)</a>
+      <a class="btn" href="https://www.ruedda.app/repuestos/?brand=karrera" target="_blank" rel="noopener">Repuestos</a>
+    </div>`)}`;
+  brWire(on);
+};
+function brWire(on){
+  const btn=$('#br-btn'), arc=$('#br-arc'), hint=$('#br-hint'), L=301.6, MS=2000;
+  let t0=0, raf=0, done=false, lastTick=0;
+  const hap=(ms)=>{ try{ navigator.vibrate&&navigator.vibrate(ms); }catch(e){} };
+  const paint=()=>{
+    const p=Math.min(1,(performance.now()-t0)/MS);
+    arc.style.strokeDashoffset=String(L*(1-p));
+    const step=Math.floor(p*8); if(step>lastTick){ lastTick=step; hap(8); }
+    if(p>=1){ fire(); return; }
+    raf=requestAnimationFrame(paint);
+  };
+  const start=(e)=>{ if(done||btn.disabled) return; e.preventDefault(); try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+    t0=performance.now(); lastTick=0; btn.classList.add('hold'); arc.style.transition='none'; hint.textContent='Sigue presionando…'; hap(15); raf=requestAnimationFrame(paint); };
+  const stop=()=>{ if(done||!btn.classList.contains('hold')) return; cancelAnimationFrame(raf); btn.classList.remove('hold');
+    arc.style.transition='stroke-dashoffset .35s cubic-bezier(.3,.7,.4,1)'; arc.style.strokeDashoffset=String(L);
+    hint.textContent=on?'Mantén presionado para devolver todo a Ruedda.':'Mantén presionado 2 segundos. Al soltar antes, no pasa nada.'; };
+  async function fire(){
+    done=true; cancelAnimationFrame(raf); btn.classList.remove('hold'); btn.disabled=true; hap([40,60,90]);
+    const fl=$('#br-flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+    hint.textContent=on?'Volviendo a Ruedda…':'Rebrandeando a Karrera…';
+    try{
+      await setSetting('brand_karrera',JSON.stringify({active:!on,at:new Date().toISOString(),by:(ME&&(ME.email||ME.id))||null}));
+      toast(on?'Ruedda está de vuelta en el aire':'Karrera está en el aire');
+      setTimeout(()=>RENDER.botonrojo(++VIEW_TOKEN),900);
+    }catch(e){ toast('error: '+e.message,true); done=false; btn.disabled=false; stop(); }
+  }
+  btn.addEventListener('pointerdown',start);
+  ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(ev=>btn.addEventListener(ev,stop));
+  btn.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ start(e); } });
+  btn.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') stop(); });
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
 }
 
 /* ── SUGERENCIAS ── */
