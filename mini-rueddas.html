@@ -283,7 +283,10 @@ var IC = {
 /* ---------- datos ---------- */
 function load(){
   var cols = 'id,store_id,name,brand,model,price_usd,stock,images,condition,created_at,dc_scale,dc_series,dc_pack,dc_box,dc_edition,dc_color';
-  var pItems = get('products?select=' + cols + '&part_category_id=eq.pc-diecast&status=eq.published&order=created_at.desc&limit=400')
+  var q = '&part_category_id=eq.pc-diecast&status=eq.published&order=created_at.desc&limit=400';
+  // sin las columnas de colección (sql/18_DIECAST.sql) la consulta da 400: se reintenta con las básicas
+  var pItems = get('products?select=' + cols + q)
+    .catch(function(){ return get('products?select=' + cols.replace(/,dc_[a-z]+/g, '') + q); })
     .catch(function(){ D.err = true; return []; });
   var pStores = get('stores?select=*&status=in.(approved,licensed)').catch(function(){ return []; });
   var pBrands = get('brands?select=name&category=eq.diecast&active=eq.true&order=name').catch(function(){ return []; });

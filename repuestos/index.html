@@ -7455,6 +7455,9 @@ function panelPagos(){
       field('pm_pm','Pago Móvil','0414-111-2233 · Banesco · J-40123456-7','maxlength="80" value="' + val('pago_movil') + '"') +
       field('pm_ze','Zelle','correo@correo.com','maxlength="80" value="' + val('zelle') + '"') +
       field('pm_bi','Binance','usuario','maxlength="40" value="' + val('binance') + '"') +
+      field('pm_zi','Zinli','correo@correo.com','maxlength="80" value="' + val('zinli') + '"') +
+      field('pm_tr','Transferencia','Banco · número de cuenta · titular · RIF o cédula','maxlength="120" value="' + val('transferencia') + '"') +
+      field('pm_ef','Efectivo','Dónde y cómo recibes el efectivo (ej. en la tienda, Caracas)','maxlength="80" value="' + val('efectivo') + '"') +
       '<button class="primary" id="pm_go">Guardar</button>');
 
     $('#pm_go').onclick = function(){
@@ -7462,15 +7465,24 @@ function panelPagos(){
       var pm = cleanText($('#pm_pm').value, 80);
       var ze = cleanText($('#pm_ze').value, 80);
       var bi = cleanText($('#pm_bi').value, 40);
-      if (!pm && !ze && !bi) return fieldError('pm_pm','Deja al menos un método de pago.');
+      var zi = cleanText($('#pm_zi').value, 80);
+      var tr = cleanText($('#pm_tr').value, 120);
+      var ef = cleanText($('#pm_ef').value, 80);
+      if (!pm && !ze && !bi && !zi && !tr && !ef) return fieldError('pm_pm','Deja al menos un método de pago.');
       if (ze && !isEmail(ze)) return fieldError('pm_ze','El Zelle va con un correo valido.');
+      if (zi && !isEmail(zi)) return fieldError('pm_zi','El Zinli va con un correo valido.');
+      var btn = this; btn.disabled = true;
       Promise.all([
         API.savePaymentMethod(sid, 'pago_movil', pm),
         API.savePaymentMethod(sid, 'zelle', ze),
-        API.savePaymentMethod(sid, 'binance', bi)
-      ]).then(function(){ closeSheet(); toast('Datos de pago guardados'); });
+        API.savePaymentMethod(sid, 'binance', bi),
+        API.savePaymentMethod(sid, 'zinli', zi),
+        API.savePaymentMethod(sid, 'transferencia', tr),
+        API.savePaymentMethod(sid, 'efectivo', ef)
+      ]).then(function(){ closeSheet(); toast('Datos de pago guardados'); })
+        .catch(function(err){ btn.disabled = false; toast(mkErr(err, 'No se pudieron guardar los datos de pago')); });
     };
-  });
+  }).catch(function(err){ toast(mkErr(err, 'No pudimos abrir tus datos de pago')); });
 }
 
 function panelPedidos(){
