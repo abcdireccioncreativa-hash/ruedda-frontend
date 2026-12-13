@@ -4,7 +4,7 @@
    la web móvil, escritorio, Repuestos y Mini Rueddas, sin actualizar la app. No toca URLs,
    correos, @usuarios ni código: solo lo que la gente ve. Apagado: recarga y todo vuelve a Ruedda.
    Sin fila en app_settings = apagado. Prueba en una pestaña: ?brand=karrera / ?brand=ruedda
-   (dura lo que dura la pestaña). El arranque sin parpadeo lo hace un snippet en el <head>
+   (dura lo que dura la pestaña). En escritorio (desktop.html y la portada) Karrera va fijo: window.__RD_KARRERA_FIJO. El arranque sin parpadeo lo hace un snippet en el <head>
    de cada página (lee localStorage rd_brand_k antes del primer pintado). */
 (function () {
   if (window.__rdKarreraJs) return;
@@ -24,6 +24,8 @@
   var cached = false;
   try { cached = localStorage.getItem(CACHE) === '1'; } catch (e) {}
   var on = false;
+  /* escritorio (desktop.html y la portada): Karrera fijo, sin depender del botón rojo. ?brand=ruedda lo apaga en la pestaña */
+  var fixed = !!window.__RD_KARRERA_FIJO;
 
   /* ── texto: "Ruedda" suelto → "Karrera" (no dentro de URLs, correos, @usuarios ni palabras) ── */
   var MAP = { ruedda: 'karrera', Ruedda: 'Karrera', RUEDDA: 'KARRERA' };
@@ -117,10 +119,10 @@
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }
 
-  if (force === 'karrera' || (!force && cached)) apply();
+  if (fixed ? force !== 'ruedda' : (force === 'karrera' || (!force && cached))) apply();
 
   function check() {
-    if (force) return;
+    if (force || fixed) return;
     fetch(SB, { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON }, cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rows) {
