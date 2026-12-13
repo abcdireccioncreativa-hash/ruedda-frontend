@@ -1956,6 +1956,14 @@ html[data-theme="light"] .rd-dtheme-th{transform:none;background:#fff;box-shadow
   .mkt-detail-heading .detail-subtitle{font-size:15px;margin-top:4px}
   #view-market-detail>.photo-gallery,#view-market-detail>.gallery-dots,#view-market-detail .detail-header-block{display:none!important}
   .mkt-cb-gallery{display:grid!important;grid-template-columns:1.7fr 1fr;grid-template-rows:minmax(0,1fr);gap:6px;max-width:1400px;margin:0 auto 22px;height:560px;position:relative}
+  /* [mosaico] subastas y alquileres: el mismo mosaico de market (foto grande + 4) en vez de la foto de 1200 px que se cortaba abajo */
+  .rd-cbx{max-width:1136px;margin:16px auto 0;height:clamp(340px,calc(100vh - 230px),560px)}
+  .view:not(.rd-cb-on)>.rd-cbx{display:none!important}
+  .view.rd-cb-on>.photo-gallery,.view.rd-cb-on>.gallery-dots{display:none!important}
+  .rd-cbx.rd-cb-1{grid-template-columns:1fr}
+  .rd-cbx.rd-cb-1 .mkt-cb-grid{display:none}
+  .rd-cbx.rd-cb-2 .mkt-cb-grid,.rd-cbx.rd-cb-3 .mkt-cb-grid{grid-template-columns:1fr}
+  .rd-cbx.rd-cb-2 .mkt-cb-grid{grid-template-rows:minmax(0,1fr)}
   .detail-content{position:relative;z-index:1}
   .mkt-cb-main{position:relative;height:100%;min-height:0;border-radius:14px;overflow:hidden;background:var(--surface-hi);cursor:pointer}
   .mkt-cb-main img{width:100%;height:100%;object-fit:cover;display:block}
@@ -3679,6 +3687,10 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
     <span>volver</span>
   </div>
+  <div class="mkt-cb-gallery rd-cbx" id="det-cb-gallery">
+    <div class="mkt-cb-main" id="det-cb-main"></div>
+    <div class="mkt-cb-grid" id="det-cb-grid"></div>
+  </div>
   <div class="photo-gallery" id="photo-gallery">
     <div class="photo-gallery-inner" id="gallery-inner"></div>
     <div class="photo-counter" id="photo-counter">1 / 1</div>
@@ -5223,6 +5235,10 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
   <div class="detail-back" onclick="showView('alquileres')">
     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
     <span>alquileres</span>
+  </div>
+  <div class="mkt-cb-gallery rd-cbx" id="ard-cb-gallery">
+    <div class="mkt-cb-main" id="ard-cb-main"></div>
+    <div class="mkt-cb-grid" id="ard-cb-grid"></div>
   </div>
   <div class="photo-gallery" id="ard-gallery">
     <div class="photo-gallery-inner" id="ard-gallery-inner"></div>
@@ -8646,6 +8662,7 @@ async function openAlquilerDetail(id){
   _ardSelectedDate=null; ARD_CURRENT=null; _ardIdx=0;
   const galleryEl=document.getElementById('ard-gallery-inner');
   if(galleryEl){ galleryEl.style.transform='translateX(0%)'; galleryEl.innerHTML='<div class="photo-slide" style="background:var(--card2)"></div>'; }
+  _rdCbRender('ard',[]);
   const titleEl=document.getElementById('ard-title'); if(titleEl) titleEl.textContent='cargando...';
   const subEl=document.getElementById('ard-subtitle'); if(subEl) subEl.textContent='';
   const specsEl=document.getElementById('ard-specs'); if(specsEl) specsEl.innerHTML='';
@@ -8671,6 +8688,7 @@ async function openAlquilerDetail(id){
   const fotos=r.fotos||[];
   if(galleryEl) galleryEl.innerHTML=(fotos.length?fotos:[null]).map((f,i)=>`<div class="photo-slide">${f?`<img src="${_tImg(f,{width:900,quality:78})}" loading="${i===0?'eager':'lazy'}" style="width:100%;height:100%;object-fit:cover">`:''}</div>`).join('');
   const counterEl=document.getElementById('ard-photo-counter'); if(counterEl) counterEl.textContent=`1 / ${Math.max(fotos.length,1)}`;
+  _rdCbRender('ard',fotos,i=>openPhotoViewer(fotos,i));
   const dotsEl=document.getElementById('ard-gallery-dots'); if(dotsEl) dotsEl.innerHTML=fotos.length>1?fotos.map((_,i)=>`<div class="gallery-dot${i===0?' active':''}"></div>`).join(''):'';
 
   if(titleEl) titleEl.textContent=`${r.marca||''} ${r.modelo||''} ${r.year||''}`.trim();
@@ -9887,6 +9905,34 @@ async function openTopUsuarios(){
 }
 
 let mktDetailOrigin='market';
+// [mosaico] subastas y alquileres en escritorio: mismo mosaico que market; clic abre el visor, ← → cambian la foto grande
+const _rdCb={};
+function _rdCbRender(key,photos,open,badge){
+  const wrap=document.getElementById(key+'-cb-gallery'),main=document.getElementById(key+'-cb-main'),grid=document.getElementById(key+'-cb-grid');
+  if(!wrap||!main||!grid) return;
+  const view=wrap.closest('.view'); photos=(photos||[]).filter(Boolean);
+  wrap.classList.remove('rd-cb-1','rd-cb-2','rd-cb-3');
+  if(!photos.length){ if(view) view.classList.remove('rd-cb-on'); main.innerHTML=''; grid.innerHTML=''; delete _rdCb[key]; return; }
+  if(view) view.classList.add('rd-cb-on');
+  if(photos.length<4) wrap.classList.add('rd-cb-'+photos.length);
+  _rdCb[key]={photos,idx:0};
+  main.innerHTML=`<img decoding="async" src="${_tImg(photos[0],{width:880})}" loading="eager" alt="">${badge||''}${photos.length>1?`<div class="mkt-cb-count">1 / ${photos.length}<span>← →</span></div>`:''}`;
+  main.onclick=()=>open(_rdCb[key].idx);
+  if(photos[1]){ const pre=new Image(); pre.src=_tImg(photos[1],{width:880}); }
+  const rest=photos.slice(1,5), more=photos.length-5;
+  grid.innerHTML=rest.map((p,i)=>`<div class="mkt-cb-cell" data-i="${i+1}"><img decoding="async" src="${_tImg(p,{width:270})}" loading="lazy" alt="">${i===rest.length-1&&more>0?`<div class="mkt-cb-more">Ver las ${photos.length} fotos</div>`:''}</div>`).join('');
+  grid.querySelectorAll('.mkt-cb-cell').forEach(c=>c.onclick=()=>open(+c.dataset.i));
+}
+function _rdCbStep(key,d){
+  const st=_rdCb[key]; if(!st||st.photos.length<2) return;
+  const main=document.getElementById(key+'-cb-main'), img=main&&main.querySelector('img'); if(!img) return;
+  st.idx=(st.idx+d+st.photos.length)%st.photos.length;
+  const next=new Image(); next.decoding='async'; next.src=_tImg(st.photos[st.idx],{width:880});
+  const swap=()=>{ img.style.transition='opacity .16s ease'; img.style.opacity='.35'; setTimeout(()=>{ img.src=next.src; img.style.opacity='1'; },110); };
+  if(next.complete) swap(); else { next.onload=swap; next.onerror=swap; }
+  const c=main.querySelector('.mkt-cb-count'); if(c) c.firstChild.nodeValue=(st.idx+1)+' / '+st.photos.length;
+  const after=new Image(); after.src=_tImg(st.photos[(st.idx+d+st.photos.length)%st.photos.length],{width:880});
+}
 function _mktRenderCbGallery(l){
   const wrap=document.getElementById('mkt-cb-gallery');
   const main=document.getElementById('mkt-cb-main');
@@ -9937,6 +9983,7 @@ document.addEventListener('keydown',function(e){
   }
   if(k==='Escape') return;
   if(typeof currentView!=='undefined'&&currentView==='market-detail'){ e.preventDefault(); _mktMainStep(k==='ArrowRight'?1:-1); return; }
+  if(typeof currentView!=='undefined'&&(currentView==='detail'||currentView==='alquiler-detail')){ const kk=currentView==='detail'?'det':'ard'; if(_rdCb[kk]&&document.getElementById(kk+'-cb-gallery').getClientRects().length){ e.preventDefault(); _rdCbStep(kk,k==='ArrowRight'?1:-1); return; } }
   if(_mktHeroVisible&&document.getElementById('market-hero')&&document.getElementById('market-hero').getClientRects().length&&typeof currentView!=='undefined'&&currentView==='home'){
     const r=document.getElementById('market-hero').getBoundingClientRect();
     if(r.bottom>80&&r.top<innerHeight-80){ e.preventDefault(); _mktHeroNav(k==='ArrowRight'?1:-1); _mktHeroStart(); }
@@ -10358,7 +10405,7 @@ function openDetail(id,origin){
     const bidCount=document.getElementById('detail-bid-count');
     if(bidCount&&_live){bidCount.innerHTML=(a.bidCount||0)+' ofertas';}
     // [RC V5] el oscurecido de "perdedor" es por subasta — nunca debe heredarse a la siguiente
-    const _gal=document.getElementById('photo-gallery'); if(_gal) _gal.style.filter='';
+    const _gal=document.getElementById('photo-gallery'); if(_gal) _gal.style.filter=''; {const _c=document.getElementById('det-cb-gallery'); if(_c) _c.style.filter='';}
   })();
   // Gallery
   const inner=document.getElementById('gallery-inner');
@@ -10382,6 +10429,7 @@ function openDetail(id,origin){
     dots.appendChild(dot);
   }
   inner.style.transform='translateX(0%)'; // [fix foto equivocada] el transform quedaba heredado de la publicación anterior
+  _rdCbRender('det',_hasPhotos?a.photoUrls:[],i=>openPhotoViewer(currentAuction.photoUrls,i,{type:'auction',id:currentAuction.id,title:currentAuction.title}));
   updatePhotoCounter();
   setupSwipe();
   // Badges
@@ -10567,7 +10615,7 @@ function renderDetailAuctionEnded(){
     if(watchLabel){watchLabel.textContent='contactar vendedor';}
     if(watchIcon){watchIcon.style.display='none';}
     // [RC V5] el ganador ve la galería a color completo — nunca oscurecida
-    const gal=document.getElementById('photo-gallery'); if(gal) gal.style.filter='';
+    const gal=document.getElementById('photo-gallery'); if(gal) gal.style.filter=''; {const _c=document.getElementById('det-cb-gallery'); if(_c) _c.style.filter='';}
     const alreadyNotified=NOTIFICATIONS.some(n=>n.type==='ganador'&&n.auctionId===currentAuction.id);
     if(!alreadyNotified){
       NOTIFICATIONS.unshift({id:(crypto?.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2)),type:'ganador',auctionId:currentAuction.id,sellerId:currentAuction.ownerId||null,sourceTitle:currentAuction.title||'subasta',title:'¡ganaste la subasta!',body:'Tu oferta de '+fmtBid(currentAuction.currentBid)+' ganó en '+currentAuction.title,time:'ahora mismo',read:false,icon:'lime'});
@@ -10581,7 +10629,7 @@ function renderDetailAuctionEnded(){
   } else {
     if(bidBtn){bidBtn.textContent='subasta finalizada';bidBtn.disabled=true;bidBtn.style.opacity='.35';bidBtn.style.cursor='not-allowed';bidBtn.onclick=null;}
     // [RC V5] "debe salir darkened para los perdedores, no para el ganador"
-    const gal=document.getElementById('photo-gallery'); if(gal) gal.style.filter='grayscale(.65) brightness(.55)';
+    const gal=document.getElementById('photo-gallery'); if(gal) gal.style.filter='grayscale(.65) brightness(.55)'; {const _c=document.getElementById('det-cb-gallery'); if(_c) _c.style.filter='grayscale(.65) brightness(.55)';}
   }
 }
 
