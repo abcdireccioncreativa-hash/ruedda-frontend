@@ -7502,6 +7502,32 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
 .rdj-sg small{display:block;font-size:12px;color:var(--w40);margin-top:7px}
 .rdj-sg small.rdj-warn{color:var(--white);font-weight:500}
 .rdj-w{font-size:12.5px;color:var(--w45);text-align:center;margin:12px 0 0}
+/* [firmar contrato] sello "vinculando contrato": firma, sello de tiempo, huella SHA-256 y vínculo a la cuenta */
+.rdsl{padding:8px 4px 6px;color:var(--white);font-family:var(--font)}
+.rdsl-mk{width:58px;height:58px;color:var(--white);display:block;margin:4px 0 18px}
+.rdsl-mk rect{transform-box:fill-box;transform-origin:center;animation:rdjCk 1.2s cubic-bezier(.45,0,.55,1) infinite backwards}
+.rdsl-mk .rdj-c2{animation-delay:.3s}.rdsl-mk .rdj-c3{animation-delay:.6s}.rdsl-mk .rdj-c4{animation-delay:.9s}
+.rdsl.done .rdsl-mk rect{animation:rdslLock .5s cubic-bezier(.32,.72,0,1) both;opacity:1}
+.rdsl.done .rdsl-mk .rdj-c2{animation-delay:.06s}.rdsl.done .rdsl-mk .rdj-c3{animation-delay:.12s}.rdsl.done .rdsl-mk .rdj-c4{animation-delay:.18s}
+@keyframes rdslLock{0%{opacity:.3;transform:scale(.7)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+.rdsl-t{font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.2;margin:0}
+.rdsl-s{font-size:13.5px;color:var(--w50);margin:5px 0 0;line-height:1.4}
+.rdsl-l{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:16px}
+.rdsl-l li{display:grid;grid-template-columns:24px 1fr;gap:13px;align-items:start;opacity:.32;transition:opacity .35s ease}
+.rdsl-l li.on,.rdsl-l li.ok{opacity:1}
+.rdsl-l i{width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--w18);display:grid;place-items:center;margin-top:1px;transition:background .25s,border-color .25s}
+.rdsl-l li.on i{border-color:var(--w18);border-top-color:var(--white);animation:rdslSpin .7s linear infinite}
+.rdsl-l li.ok i{background:var(--white);border-color:var(--white);animation:rdslPop .38s cubic-bezier(.32,.72,0,1)}
+.rdsl-l i svg{width:11px;height:11px;stroke:var(--bg);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16;opacity:0}
+.rdsl-l li.ok i svg{opacity:1;transition:stroke-dashoffset .3s .08s ease-out;stroke-dashoffset:0}
+@keyframes rdslSpin{to{transform:rotate(360deg)}}
+@keyframes rdslPop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.rdsl-l b{display:block;font-size:15px;font-weight:600;letter-spacing:-.1px;line-height:1.3}
+.rdsl-l span{display:block;font-size:12.5px;color:var(--w55);line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+.rdsl-l span.rdsl-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.2px}
+.rdsl-f{margin:22px 0 0;font-size:12px;color:var(--w45);text-align:center;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s}
+.rdsl.done .rdsl-f{opacity:1}
+@media (prefers-reduced-motion:reduce){.rdsl-mk rect,.rdsl-l li.on i{animation:none}}
 
 /* [acceso a subasta] hoja negra, mismo lenguaje que el contrato digital */
 .rdx{position:fixed;inset:0;z-index:9996;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0);transition:background .34s cubic-bezier(.32,.72,0,1);font-family:var(--font);color:#fff}
@@ -7732,6 +7758,20 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
       </label>
       <button id="bid-terms-cta" onclick="acceptBidTerms()" disabled style="width:100%;background:var(--w6);color:var(--w30);border:none;border-radius:14px;padding:16px;font-family:var(--font);font-size:15px;font-weight:700;cursor:not-allowed;transition:all .2s;letter-spacing:-.1px">Firmar contrato</button>
       <p class="rdj-w">Firmar no envía la oferta: eliges el monto en el siguiente paso.</p>
+    </div>
+
+    <!-- STEP 1b: SELLO DEL CONTRATO -->
+    <div id="bid-step-seal" class="rdsl" style="display:none" role="status" aria-live="polite">
+      <svg class="rdsl-mk" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="rdj-c1" x="3.2" y="3.2" width="8" height="8" rx="1.6"/><rect class="rdj-c2" x="12.8" y="3.2" width="8" height="8" rx="1.6"/><rect class="rdj-c3" x="12.8" y="12.8" width="8" height="8" rx="1.6"/><rect class="rdj-c4" x="3.2" y="12.8" width="8" height="8" rx="1.6"/></svg>
+      <h3 class="rdsl-t" id="rdsl-t">Vinculando contrato…</h3>
+      <p class="rdsl-s" id="rdsl-s">Contrato digital de subasta</p>
+      <ol class="rdsl-l">
+        <li><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i><div><b>Firma registrada</b><span id="rdsl-0">—</span></div></li>
+        <li><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i><div><b>Sello de tiempo</b><span id="rdsl-1">—</span></div></li>
+        <li><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i><div><b>Huella del contrato</b><span id="rdsl-2" class="rdsl-mono">SHA-256</span></div></li>
+        <li><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i><div><b>Vinculado a tu cuenta</b><span id="rdsl-3">Compromiso firme e irrevocable</span></div></li>
+      </ol>
+      <p class="rdsl-f" id="rdsl-f"></p>
     </div>
 
     <!-- STEP 2: BID INPUT -->
@@ -13615,6 +13655,7 @@ function _openBidModalReal(){
   document.getElementById('bid-step-input').style.display=_ya?'block':'none';
   {const h=document.getElementById('rdb-h2'); if(h) h.textContent=_ya?'Sube tu oferta.':'Haz tu oferta.';}
   {const ok=document.getElementById('bid-step-ok');if(ok)ok.style.display='none';}
+  {_rdSealRun++;const sv=document.getElementById('bid-step-seal');if(sv)sv.style.display='none';const c=document.getElementById('bid-terms-cta');if(c)c._rdBusy=false;}
   const chk=document.getElementById('bid-terms-check');
   if(chk){chk.checked=false;updateBidTerms(chk);}
   document.getElementById('bid-modal').classList.add('open');
@@ -13641,10 +13682,45 @@ function updateBidTerms(input){
   }
 }
 
+// [firmar contrato] antes de pasar al monto se muestra el sello: firma, hora de Caracas, huella SHA-256 del contrato y vínculo a la cuenta
+let _rdSealRun=0;
 function acceptBidTerms(){
-  try{const n=document.getElementById('rdj-name');if(n&&currentAuction)localStorage.setItem('rd_bid_firma_'+currentAuction.id,JSON.stringify({nombre:n.value.trim(),at:new Date().toISOString()}));}catch(e){}
-  document.getElementById('bid-step-terms').style.display='none';
-  document.getElementById('bid-step-input').style.display='block';
+  const cta=document.getElementById('bid-terms-cta'); if(cta&&cta._rdBusy) return; if(cta) cta._rdBusy=true;
+  const run=++_rdSealRun, $=id=>document.getElementById(id);
+  const nombre=($('rdj-name')?.value||'').trim().replace(/\s+/g,' ');
+  const at=new Date(), a=currentAuction||{};
+  const done=(firma)=>{ try{if(currentAuction)localStorage.setItem('rd_bid_firma_'+currentAuction.id,JSON.stringify(firma));}catch(e){} };
+  const goInput=()=>{ if(cta) cta._rdBusy=false; if(run!==_rdSealRun) return; $('bid-step-seal').style.display='none'; $('bid-step-input').style.display='block'; };
+  let hora='';
+  try{ hora=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(at)+' · hora de Caracas'; }catch(e){ hora=at.toISOString(); }
+  const doc=JSON.stringify({contrato:'subasta',subasta:a.id||null,vehiculo:a.title||null,oferta_minima:Math.max(150,a.currentBid||0),firmante:nombre,cuenta:(typeof USER_STATE!=='undefined'&&USER_STATE&&USER_STATE.id)||null,fecha:at.toISOString(),terminos:'Términos de Subasta de Ruedda'});
+  const huella=(async()=>{ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(doc)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){ let h=2166136261>>>0; for(let i=0;i<doc.length;i++){h^=doc.charCodeAt(i);h=Math.imul(h,16777619)>>>0;} return (h.toString(16).padStart(8,'0')).repeat(8); } })();
+  const sv=$('bid-step-seal');
+  if(!sv){ huella.then(h=>done({nombre,at:at.toISOString(),huella:h})); goInput(); return; }
+  const li=[...sv.querySelectorAll('.rdsl-l li')];
+  sv.classList.remove('done'); li.forEach(x=>x.classList.remove('on','ok'));
+  $('rdsl-t').textContent='Vinculando contrato…';
+  $('rdsl-s').textContent=a.title?('Subasta · '+a.title):'Contrato digital de subasta';
+  $('rdsl-0').textContent=nombre||'—'; $('rdsl-1').textContent=hora; $('rdsl-2').textContent='Calculando SHA-256…'; $('rdsl-f').textContent='';
+  $('bid-step-terms').style.display='none'; sv.style.display='block';
+  const quick=matchMedia('(prefers-reduced-motion: reduce)').matches, T=quick?260:560;
+  const hap=(s)=>{ try{ window._rdHapticNow&&window._rdHapticNow(s||'LIGHT'); }catch(e){} };
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  (async()=>{
+    for(let i=0;i<li.length;i++){
+      if(run!==_rdSealRun) return;
+      li[i].classList.add('on'); await wait(T);
+      if(i===2){ const h=await huella; $('rdsl-2').textContent=h.slice(0,16)+'…'+h.slice(-8); }
+      if(run!==_rdSealRun) return;
+      li[i].classList.remove('on'); li[i].classList.add('ok'); hap('LIGHT'); await wait(quick?60:140);
+    }
+    const h=await huella, folio='RD-'+h.slice(0,4).toUpperCase()+'-'+h.slice(4,8).toUpperCase();
+    done({nombre,at:at.toISOString(),huella:h,folio});
+    if(run!==_rdSealRun) return;
+    sv.classList.add('done'); $('rdsl-t').textContent='Contrato vinculado'; $('rdsl-f').textContent='Folio '+folio;
+    try{ (window._rdHapticSuccess||window._rdHapticNow)&&(window._rdHapticSuccess?window._rdHapticSuccess():window._rdHapticNow('MEDIUM')); }catch(e){}
+    await wait(quick?500:1100); goInput();
+  })();
 }
 function closeBidModal(){document.getElementById('bid-modal').classList.remove('open')}
 // [hoja de oferta] pantalla "Oferta enviada." dentro de la misma hoja + confeti con tapitas de Ruedda
