@@ -35,6 +35,7 @@
     return str.replace(RX, function (m, w, s, off, full) {
       var p = full.charAt(off - 1), n = full.charAt(off + m.length), n2 = full.charAt(off + m.length + 1);
       if (p && /[A-Za-z0-9_\/.\-@#=?&:]/.test(p)) return m;
+      if (/^ MARKETPLACE C\.A/i.test(full.substr(off + m.length, 16))) return m; // razón social real: no se cambia
       var camel = !s && /[A-Z]/.test(n) && w !== 'RUEDDA'; // RueddaExtra, RueddaTrack…
       if (n && !camel && (/[A-Za-z0-9_\/\-@=]/.test(n) || (n === '.' && /[A-Za-z0-9]/.test(n2)))) return m;
       return MAP[w] + (s ? (w === 'RUEDDA' ? 'S' : 's') : '');
