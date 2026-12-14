@@ -125,8 +125,8 @@
       if (window.RD_IMG) { if (window.RD_IMG.logo && window.RD_IMG.logo.indexOf('/assets/karrera/') < 0) oldLogo = window.RD_IMG.logo; window.RD_IMG.logo = LOGO_W; }
       root.style.setProperty('--logo-wordmark', 'url("' + LOGO_W + '")');
     } catch (e) {}
-    document.title = rep(document.title);
-    var go = function () { watch(document); };
+    if (document.title) document.title = rep(document.title); // con el <title> aún sin parsear no se toca (si no, crea uno vacío que tapa el real)
+    var go = function () { if (document.title) document.title = rep(document.title); watch(document); };
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }
 
