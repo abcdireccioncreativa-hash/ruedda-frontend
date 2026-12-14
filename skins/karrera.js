@@ -45,8 +45,18 @@
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'content', 'src', 'value', 'data-title'];
   var OLD_IMG = /\/assets\/ruedda-wordmark-negro\.png|\/portada\/logo\.webp|\/waitlist\/ruedda\.png|\/pausa\/logo-blanco\.png/;
   var oldLogo = '';
+  // banners subidos desde Control que traen "ruedda" dibujado: se sirven en versión Karrera
+  var BAN = { 'patrocinante-market_1786782286832': 'patrocinante-market.jpg', 'patrocinante-promo_grande_1791019674173_x51o2': 'promo-grande.jpg',
+    'concesionarios_banner_1792068810149_1k58b': 'concesionarios.jpg', 'trending_banner_1792948436152_ficb0': 'trending.jpg' };
+  var BAN_RE = /https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/(?:object|render\/image)\/public\/assets\/([A-Za-z0-9_-]+)\.(?:jpe?g|png|webp)(?:\?[^'")\s]*)?/g;
+  function ban(v) { return v.replace(BAN_RE, function (u, k) { return BAN[k] ? '/assets/karrera/banners/' + BAN[k] : u; }); }
+  function fixBan(el) {
+    var a = ['src', 'data-src', 'style'];
+    for (var i = 0; i < a.length; i++) { var v = el.getAttribute(a[i]); if (v && v.indexOf('supabase.co') > -1) { var r = ban(v); if (r !== v) el.setAttribute(a[i], r); } }
+  }
   function fixEl(el) {
     if (el.nodeType !== 1) return;
+    fixBan(el);
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i], v = el.getAttribute(a);
       if (v == null) continue;
@@ -93,7 +103,7 @@
     observed.push(r);
     walk(r);
     var mo = new MutationObserver(onMut);
-    mo.observe(r, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    mo.observe(r, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat(['data-src', 'style']) });
   }
   // hojas que viven en shadow DOM (publicar, etc.)
   try {
