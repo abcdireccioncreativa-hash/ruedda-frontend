@@ -56,6 +56,7 @@
   }
   function fixEl(el) {
     if (el.nodeType !== 1) return;
+    if (el.closest && el.closest('[data-rd-raw]')) return;
     fixBan(el);
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i], v = el.getAttribute(a);
@@ -76,6 +77,7 @@
     var p = t.parentNode;
     if (!p || p.nodeType !== 1) return true;
     if (SKIP[p.tagName]) return false;
+    if (p.closest && p.closest('[data-rd-raw]')) return false;
     return !(p.isContentEditable);
   }
   function walk(node) {
@@ -114,6 +116,63 @@
   var CSS =
     'html.rd-karrera .rd-agx-mark,html.rd-karrera .rdb-mark{-webkit-mask-image:url(' + LOGO_N + ')!important;mask-image:url(' + LOGO_N + ')!important}';
 
+
+  /* ── pestaña "Ruedda le da paso a Karrera" ──
+     Escritorio: franja azul a todo el ancho que baja arriba de la página (en el flujo, empuja el contenido).
+     Móvil: pestaña flotante bajo la hora, menos del 90 % del ancho (no tiñe la barra de Safari iOS 26);
+     baja una vez por sesión y sube sola a los 8 s para no tapar el header.
+     No sale en la app nativa, en Control, en /karrera ni dentro de iframes. La × la esconde 7 días. */
+  var BAR_KEY = 'rd_kbar_x';
+  function bar() {
+    try {
+      if (window.top !== window) return;
+      if (/^\/(control|karrera)(\/|\.html|$)/.test(location.pathname)) return;
+      if (window.Capacitor && (window.Capacitor.isNativePlatform ? window.Capacitor.isNativePlatform() : window.Capacitor.platform && window.Capacitor.platform !== 'web')) return;
+      var x = +localStorage.getItem(BAR_KEY) || 0;
+      if (x && Date.now() - x < 7 * 864e5) return;
+    } catch (e) {}
+    if (document.getElementById('rd-kbar')) return;
+    var mob = matchMedia('(max-width: 899px)').matches;
+    if (mob) { try { if (sessionStorage.getItem('rd_kbar_s')) return; sessionStorage.setItem('rd_kbar_s', '1'); } catch (e) {} }
+    var css = document.createElement('style');
+    css.textContent =
+      '#rd-kbar{box-sizing:border-box;font-family:inherit;color:#fff;background:#37A4FE;-webkit-font-smoothing:antialiased;z-index:2147483000}' +
+      '#rd-kbar *{box-sizing:border-box}' +
+      '#rd-kbar a.k{color:#fff;text-decoration:none;font-weight:500;letter-spacing:-.01em}' +
+      '#rd-kbar a.k u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}' +
+      '#rd-kbar button{all:unset;cursor:pointer;color:#fff;opacity:.85;font:400 22px/1 system-ui,sans-serif;padding:6px 10px}' +
+      '#rd-kbar button:hover{opacity:1}' +
+      '#rd-kbar.d{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}' +
+      '#rd-kbar.d.on{grid-template-rows:1fr}' +
+      '#rd-kbar.d>div{overflow:hidden;min-height:0}' +
+      '#rd-kbar.d .in{display:flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 56px;font-size:16px;text-align:center;position:relative}' +
+      '#rd-kbar.d button{position:absolute;right:14px;top:50%;transform:translateY(-50%)}' +
+      '#rd-kbar.m{position:fixed;left:5.5%;right:5.5%;top:calc(env(safe-area-inset-top,0px) + 10px);border-radius:14px;box-shadow:0 10px 30px rgba(8,40,90,.28);' +
+        'transform:translateY(calc(-100% - 40px));transition:transform .6s cubic-bezier(.2,.8,.2,1)}' +
+      '#rd-kbar.m.on{transform:none}' +
+      '#rd-kbar.m .in{display:flex;align-items:center;gap:2px;padding:9px 2px 9px 14px;font-size:13px;line-height:1.3;white-space:nowrap}' +
+      '#rd-kbar.m button{font-size:20px;padding:4px 8px}' +
+      '#rd-kbar.m a.k{flex:1}' +
+      '@media (prefers-reduced-motion:reduce){#rd-kbar.d,#rd-kbar.m{transition:none}}';
+    var el = document.createElement('div');
+    el.id = 'rd-kbar';
+    el.className = mob ? 'm' : 'd';
+    el.setAttribute('data-rd-raw', '');
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', 'Aviso');
+    el.innerHTML = '<div><div class="in"><a class="k" href="/karrera">Ruedda le da paso a Karrera. <u>Conoce más acá.</u></a>' +
+      '<button type="button" aria-label="Cerrar">×</button></div></div>';
+    el.querySelector('button').addEventListener('click', function () {
+      try { localStorage.setItem(BAR_KEY, String(Date.now())); } catch (e) {}
+      el.classList.remove('on');
+      setTimeout(function () { el.remove(); css.remove(); }, 650);
+    });
+    document.head.appendChild(css);
+    if (mob) document.body.appendChild(el); else document.body.insertBefore(el, document.body.firstChild);
+    setTimeout(function () { requestAnimationFrame(function () { el.classList.add('on'); }); }, 700);
+    if (mob) setTimeout(function () { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 700); }, 8700);
+  }
+
   function apply() {
     if (on) return;
     on = true;
@@ -126,7 +185,7 @@
       root.style.setProperty('--logo-wordmark', 'url("' + LOGO_W + '")');
     } catch (e) {}
     if (document.title) document.title = rep(document.title); // con el <title> aún sin parsear no se toca (si no, crea uno vacío que tapa el real)
-    var go = function () { if (document.title) document.title = rep(document.title); watch(document); };
+    var go = function () { if (document.title) document.title = rep(document.title); watch(document); setTimeout(bar, 300); };
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }
 
