@@ -1,4 +1,4 @@
-/* Aviso "Ya volvemos" en la portada web (/), con foto.
+/* Aviso "Ya volvemos" en el home del market (web móvil y escritorio), con foto. No va en la portada.
    Solo sale si la base de datos no responde: cuando Supabase vuelva, deja de salir solo.
    Para apagarlo a mano: ACTIVO = false. Para verlo siempre: ?volvemos=1 */
 (function () {
@@ -8,6 +8,8 @@
   if (window.top !== window || !window.HTMLDialogElement || document.getElementById('rd-volv')) return;
   var C = window.Capacitor;
   if (C && C.isNativePlatform && C.isNativePlatform()) return;
+  // solo al entrar al home: ni fichas, ni subastas, ni otras secciones
+  if (!/^\/(market\/?|index\.html|desktop\.html)?$/.test(location.pathname) || /[?&](market|auction|listing|perfil|u)=/.test(location.search)) return;
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0b2RzZWd6YmJkY2F1YmxrZ3RwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3MjIwOTgsImV4cCI6MjA5NTI5ODA5OH0.WXbnE5_XfNwwVUtDGSWa6Voetcflcl7m2vDOpEofs_w';
 
   function caida() {
@@ -56,8 +58,15 @@
     (foto.decode ? foto.decode() : Promise.resolve()).catch(function () {}).then(function () { html.style.overflow = 'hidden'; d.showModal(); d.focus(); });
   }
 
-  caida().then(function (si) {
-    if (!si) return;
-    if (document.body) abrir(); else document.addEventListener('DOMContentLoaded', abrir);
-  });
+  // el splash y la bienvenida van primero
+  function tapado(id) {
+    var e = document.getElementById(id); if (!e) return false;
+    var c = getComputedStyle(e);
+    return c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > .05;
+  }
+  function esperar() {
+    if (document.readyState === 'loading' || tapado('boot-splash') || tapado('rd-intro')) return setTimeout(esperar, 250);
+    setTimeout(abrir, 350);
+  }
+  caida().then(function (si) { if (si) esperar(); });
 })();
