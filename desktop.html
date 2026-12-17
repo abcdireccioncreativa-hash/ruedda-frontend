@@ -17701,8 +17701,8 @@ function updateCuentaView(){
   const _nav=document.getElementById('nav-auth-text');
   if(_nav){
     if(isLoggedIn){
-      const _disp=(USER_STATE.nombre||'').trim()||(USER_STATE.username||'').trim()||'usuario';
-      _nav.innerHTML='hola, <b>'+_esc(_disp)+'</b>';
+      const _disp=(USER_STATE.nombre||'').trim()||(USER_STATE.username||'').trim();
+      _nav.innerHTML=_disp?'hola, <b>'+_esc(_disp)+'</b>':'ingresar';
       _nav.onclick=()=>showView('cuenta');
     } else {
       _nav.textContent='inicia sesión';
@@ -17809,7 +17809,7 @@ function _rdLandingAuthPaint(logged,name){
   if(sub) sub.textContent=logged?(name?'sesión iniciada como '+name+'.':'sesión iniciada.'):'sin iniciar sesión.';
   if(c2){ if(logged){ c2.textContent='vender mi carro'; c2.onclick=()=>{openVenderModal();enterApp();}; } else { c2.textContent='registrate y vende'; c2.onclick=()=>showLandingAuth('register'); } }
   const nav=document.getElementById('nav-auth-text');
-  if(nav&&logged&&!isLoggedIn){ nav.innerHTML='hola, <b>'+_esc(name||'usuario')+'</b>'; nav.onclick=()=>showView('cuenta'); }
+  if(nav&&logged&&!isLoggedIn){ nav.innerHTML=name?'hola, <b>'+_esc(name)+'</b>':'ingresar'; nav.onclick=()=>showView('cuenta'); }
 }
 function _rdStoredSession(){
   try{
