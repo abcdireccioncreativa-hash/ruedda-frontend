@@ -14,6 +14,45 @@
       "continue": true
     },
     {
+      "src": "^/(?!(?:api|\\.well-known|control|office|avalta|hub|chrono|linktree|team|colombia|canada|investors|app|_rd|assets|splash|vendor|skins|portada)(?:/|$|\\.))(?!.*\\.(?:js|css|png|jpe?g|webp|gif|svg|ico|json|woff2?|ttf|mp4|webm|txt|xml|webmanifest|map|pdf)$)(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?ruedda\\.app"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Safari/|Firefox/|bot|Bot|crawler|spider|WhatsApp|facebookexternalhit|Facebot|TelegramBot|Slackbot|LinkedInBot|Discordbot|SkypeUriPreview|Pinterest|Iframely|Embedly|vkShare|SignalBot|Viber|Lighthouse).*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*; wv\\).*"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://www.somoskarrera.com/$1",
+        "Vary": "User-Agent"
+      }
+    },
+    {
+      "src": "^/(hub|office|avalta|chrono|linktree|team|colombia|canada)(/.*)?$",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?somoskarrera\\.com"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://www.ruedda.app/$1$2"
+      }
+    },
+    {
       "src": "^/Downloads/(.*)$",
       "status": 404,
       "dest": "/404"
@@ -203,13 +242,13 @@
       "dest": "/api/admin-user?seo=sitemap"
     },
     {
-      "src": "^/conoceruedda/?$",
+      "src": "^/conocekarrera/?$",
       "dest": "/api/admin-user?seo=somos"
     },
     {
-      "src": "^/somosruedda/?$",
+      "src": "^/(somosruedda|conoceruedda|somoskarrera)/?$",
       "status": 301,
-      "headers": { "Location": "/conoceruedda" }
+      "headers": { "Location": "/conocekarrera" }
     },
     {
       "src": "^/llms\\.txt$",
