@@ -564,6 +564,7 @@ let VIEWS=[
   {id:'rmec',t:'Mecánicos certificados',i:'users',s:'Red RTA: verificación, especialidades y avales'},
   {id:'rsol',t:'Solicitudes de servicio',i:'msg',s:'Clientes que piden mecánico: asignar y dar seguimiento',b:'rsl'},
   {id:'rinsp',t:'Inspecciones',i:'kyc',s:'Peritajes pedidos desde las publicaciones de Ruedda',b:'rin'},
+  {id:'rmini',t:'Miniaturas',i:'car',s:'Piezas a escala: revisar, portada, lanzamientos, pedidos y reportes',u:'https://www.somoskarrera.com/mini-rueddas.html#/admin'},
   {id:'rherr',t:'Alquiler de herramientas',i:'key',s:'Herramientas que las tiendas alquilan por día'},
   {id:'rmar',t:'Marcas y búsquedas',i:'flag',s:'Marcas por aprobar, importaciones y demanda sin cubrir'},
   {id:'ravalta',t:'AVALTA',i:'kyc',s:'Certificación del historial del vehículo · próximamente'},
@@ -586,7 +587,7 @@ let VIEWS=[
   {id:'socios',t:'Socios',i:'user',s:'Panel de socios (Rubén): accesos y todo lo que editan'}
 ];
 function buildNav(){
-  $('#nav').innerHTML=VIEWS.map(v=>v.h?`<div class="nav-h">${v.h}</div>`:`<a href="#/${v.id}" data-v="${v.id}">${ico(v.i)}<span>${v.t}</span>${v.b?`<span class="badge zero" data-b="${v.b}">0</span>`:''}</a>`).join('')
+  $('#nav').innerHTML=VIEWS.map(v=>v.h?`<div class="nav-h">${v.h}</div>`:`<a href="${v.u||'#/'+v.id}"${v.u?' target="_blank" rel="noopener"':''} data-v="${v.id}">${ico(v.i)}<span>${v.t}</span>${v.b?`<span class="badge zero" data-b="${v.b}">0</span>`:''}</a>`).join('')
 ;
 }
 window.addEventListener('hashchange',route);
@@ -594,7 +595,7 @@ let CUR=null, VIEW_TOKEN=0;
 function route(){
   if(!ME) return;
   const [id,...rest]=(location.hash.replace(/^#\/?/,'')||'control').split('/');
-  const v=VIEWS.find(x=>x.id===id)||VIEWS[1];
+  const v=VIEWS.find(x=>x.id===id&&!x.u)||VIEWS[1];
   CUR=v.id; document.body.classList.remove('nav-open');
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v.id));
   $('#page-t').textContent=v.t; $('#page-s').textContent=v.s||''; document.title=v.t+' · Ruedda Control';
@@ -2609,6 +2610,7 @@ const SOCIO_VIEWS=[
   {id:'rmec',t:'Mecánicos certificados',i:'users',s:'Red RTA: verificación, especialidades y avales'},
   {id:'rsol',t:'Solicitudes de servicio',i:'msg',s:'Clientes que piden mecánico: asignar y dar seguimiento',b:'rsl'},
   {id:'rinsp',t:'Inspecciones',i:'kyc',s:'Peritajes pedidos desde las publicaciones de Ruedda',b:'rin'},
+  {id:'rmini',t:'Miniaturas',i:'car',s:'Piezas a escala: revisar, portada, lanzamientos, pedidos y reportes',u:'https://www.somoskarrera.com/mini-rueddas.html#/admin'},
   {id:'rherr',t:'Alquiler de herramientas',i:'key',s:'Herramientas que las tiendas alquilan por día'},
   {id:'rmar',t:'Marcas y búsquedas',i:'flag',s:'Marcas por aprobar, importaciones y demanda sin cubrir'},
   {id:'ravalta',t:'AVALTA',i:'kyc',s:'Certificación del historial del vehículo · próximamente'},

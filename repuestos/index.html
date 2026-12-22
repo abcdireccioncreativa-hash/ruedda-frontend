@@ -4631,6 +4631,10 @@ function route(){
   var arg = parts[1] || '';
   // enlace directo desde Mini Rueddas: ruedda.app/repuestos/#/vender abre el alta de vendedor
   if (name === 'vender') { name = 'home'; setTimeout(function(){ SHEETS.seller(); }, 60); }
+  if (name === 'abrir') {
+    var ab = { seguir:'track', soporte:'support', devoluciones:'returns', terminos:'terms', privacidad:'privacy', ofertas:'misOfertas', mensajes:'mensajes', vender:'seller', panel:'storepanel' }[arg];
+    name = 'home'; if (SHEETS[ab]) setTimeout(function(){ SHEETS[ab](); }, 60);
+  }
   if (VIEWS.indexOf(name) === -1) name = 'home';
 
   $$('.view').forEach(function(v){ v.classList.remove('on'); });
@@ -6978,7 +6982,7 @@ function renderAdmin(){
       var n = t.badge ? t.badge(k) : 0;
       return '<button class="ad-tab' + (AD.tab === t.id ? ' on' : '') + '" data-adtab="' + t.id + '">' +
         esc(t.label) + (n ? '<span class="ad-badge">' + n + '</span>' : '') + '</button>';
-    }).join('');
+    }).join('') + '<a class="ad-tab" href="/mini-rueddas.html#/admin">Miniaturas</a>';
     adminPanel();
   }).catch(function(err){
     if (timedOut) return;
@@ -9848,6 +9852,10 @@ function boot(){
   return API.getConfig()
     .then(function(){ return fetchBcvRate(); })
     .then(function(){ return AUTH.boot(); })
+    .then(function(){
+      var vu = ''; try { vu = sessionStorage.getItem('rr_volver') || ''; } catch(e){}
+      if (STATE.session && /^\/mini-rueddas\.html([#?]|$)/.test(vu)) { sessionStorage.removeItem('rr_volver'); location.replace(vu); return new Promise(function(){}); }
+    })
     .then(function(){
       return Promise.all([
         API.listCategories(),
