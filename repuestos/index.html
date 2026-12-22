@@ -910,6 +910,74 @@ body.admin-mode #dfoot,body.admin-mode #dtop,body.admin-mode .hdr{display:none!i
 @media(min-width:700px){.sheet{padding-top:30px!important}.sheet .grab{display:none}}
 .drawer .kl{justify-self:start;margin-right:auto}
 .dl-ico,.kyc-ph:empty{display:none}
+
+/* ===== ESPACIOS DE PUBLICIDAD (solo escritorio) ===== */
+.kad-p,.kad-l,.kad-f{display:none}
+@media (min-width:1100px){
+.kad{position:relative;border-radius:14px;overflow:hidden}
+.kad-s{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}.kad-s.on{opacity:1;visibility:visible}
+.kad-s img{display:block;width:100%;height:100%;object-fit:cover}
+.kad-s i{position:absolute;left:10px;bottom:10px;background:#fff;color:#000;border-radius:5px;padding:3px 7px;font:500 11px var(--body);letter-spacing:-.01em}
+
+/* ===== PORTADA DE ESCRITORIO ===== */
+#v-home.on{display:flex;flex-direction:column}#v-home>*{width:100%}
+#v-home>.kh{order:-3}#v-home>#kCatS{order:-2}#v-home>.kfacts{order:-1}
+#v-home>.spon{display:none}
+.ks{padding-top:72px}.ks h2,.kn h2,.kk h2,.ke h2,#rxReels h2{font-size:clamp(36px,3.1vw,46px);margin-bottom:22px}
+.ks-h a{margin-bottom:22px}
+
+.kh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;align-content:center;column-gap:44px;height:auto;min-height:0;padding:34px max(40px,calc((100% - 1360px)/2)) 36px}
+.kh h1{grid-column:1;font-size:min(6.1vw,86px);line-height:.9;margin:0 0 24px;white-space:normal}.kh h1 br{display:inline}
+.kh .kp{grid-column:1;display:block;margin:0;max-width:none}
+.kp-t{height:48px;padding:4px;margin:0 0 8px}.kp-t button{height:40px;flex:1}
+.kp-f{grid-template-columns:1fr 1fr .8fr}.kp-f label{height:58px;padding:9px 14px 0}.kp-f .kb{grid-column:1/-1;height:54px}
+#kpNum{grid-template-columns:1fr auto}#kpNum .w{grid-column:1/-1}#kpNum .kb{grid-column:1}.kp-a{height:54px}.kp .f-extra.on{grid-template-columns:1fr 1fr 1fr}
+.kh-i,.kh .kad-p{grid-column:2;grid-row:1/3}
+.kh-i{align-self:center;justify-self:center;flex:none;width:90%}.kh-i img{position:static;transform:none;width:100%;height:auto;margin:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 1%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1%,#000 97%,transparent)}
+.kh .kad-p{display:block;min-height:360px}.kh:has(.kad-p:not([hidden])) .kh-i{display:none}
+
+#kCatS{padding-top:24px}#kCatS h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#kCats{grid-template-columns:repeat(14,minmax(0,1fr));gap:10px}
+#kCats a{background:none;border-radius:0;overflow:visible}
+#kCats img{margin:0;border-radius:10px;background:var(--soft)}
+#kCats span{position:static;display:block;margin-top:8px;font-size:13.5px;font-weight:500;letter-spacing:-.03em;line-height:1.2}#kCats small{font-size:12px}
+#kCats a:hover img{transform:none}#kCats a:hover span{text-decoration:underline;text-underline-offset:3px}#kCats a:hover small{text-decoration:none;display:inline-block}
+#kCats a.o{background:none;color:#000}#kCats a.o::before{content:"";display:block;aspect-ratio:1;background:#000;border-radius:10px}#kCats a.o::after{display:none}#kCats a.o small{display:none}
+#kCats a.o svg{right:auto;bottom:auto;left:0;top:0;width:100%;padding:27%;aspect-ratio:1;height:auto}
+.kfacts{padding-top:30px;padding-bottom:0}
+
+#kProd{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:24px;align-items:start}
+#kProd>*{grid-column:1;min-width:0}#kProd>:is(.ks-h,.recent-row,.top-search){grid-column:1/-1}
+#kProd .grid-d{grid-template-columns:repeat(4,1fr)}#kProd #featGrid>:nth-child(n+9){display:none}
+#kProd>.kad-l{display:block;grid-column:2;grid-row:2/4;align-self:stretch}#kProd>#kDown{grid-row:2}#kProd>#featGrid{grid-row:3}
+.kad-l .kad{height:600px;position:sticky;top:152px}
+.kad-tu{display:grid;grid-template-rows:auto 1fr auto;width:100%;height:100%;background:#000;color:#fff;text-align:left;padding:26px 24px 24px;letter-spacing:-.03em;transition:none}
+.kad-tu b{font-size:44px;line-height:.95;letter-spacing:-.055em}
+.kad-tu svg{align-self:center;justify-self:center;width:172px;height:auto;color:#F4F4EF;fill:currentColor}
+.kad-tu span{justify-self:start;background:#fff;color:#000;border-radius:8px;padding:13px 20px;font-weight:700;font-size:15px;transition:background .15s}.kad-tu:hover span{background:#37A4FE}
+#kProd:has(.rr-down){grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+#kProd:has(.rr-down)>#kDown,#kProd:has(.rr-down)>#kDown .rr-down{height:100%;border:0}#kProd:has(.rr-down)>.kad-l{grid-row:2}
+#kProd:has(.rr-down) .kad{height:220px;position:relative;top:0}#kProd:has(.rr-down) .kad-tu{grid-template:1fr auto/1fr auto}#kProd:has(.rr-down) .kad-tu svg{grid-area:1/2/3/3;width:130px}
+
+#v-home>.kad-f{display:block;padding-top:72px}.kad-f .kad{height:200px}
+.kad-0{display:flex;align-items:center;height:100%;background:#37A4FE;color:#000;padding:0 40px 0 0;gap:0 48px}
+.kad-0 img{align-self:flex-end;height:118%;width:auto;margin:0 0 -26px -70px;flex:none}
+.kad-0 b{flex:1;font-size:clamp(38px,3.8vw,54px);line-height:.95;letter-spacing:-.055em}
+.kad-0 span{background:#000;color:#fff;border-radius:8px;padding:17px 30px;font-weight:700;letter-spacing:-.02em;transition:background .15s,color .15s}.kad-0:hover span{background:#fff;color:#000}
+
+.km button{padding:16px 4px 12px;gap:8px;font-size:13px}.km svg{width:44px;height:30px}
+.kn{margin-top:80px}.kn .kw{padding-top:56px;padding-bottom:60px}.kn h2,.ke h2{margin-bottom:14px}
+#rxReels li{display:grid;grid-template-columns:148px 1fr;column-gap:20px;align-content:center}
+#rxReels ol{gap:24px}#rxReels img{grid-row:1/3;aspect-ratio:1}#rxReels b{align-self:end;margin:0 0 4px;font-size:23px}#rxReels p{font-size:15px}
+.kk{margin-top:80px}.kk .kw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;padding-top:60px;padding-bottom:60px}
+.kk-g a{padding:16px 18px 15px}.kk-g b{font-size:18px;letter-spacing:-.035em}.kk-g span{font-size:13.5px}
+.ke{padding-top:64px;padding-bottom:76px}
+}
+@media (min-width:1100px) and (max-width:1279px){#kCats{grid-template-columns:repeat(7,minmax(0,1fr))}#kCats a{display:grid;grid-template-columns:48px 1fr;gap:9px;align-items:center}#kCats span{margin:0;font-size:12.5px}#kCats a.o svg{width:48px;padding:13px}#kProd{grid-template-columns:minmax(0,1fr) 240px}.kad-tu b{font-size:36px}.kad-0 img{margin-left:-120px}}
+@media (prefers-reduced-motion:reduce){.kad-s{transition:none}}
+
+/* hoja para anunciarse */
+.kads{display:grid;gap:6px;margin:0 0 18px;padding:0;list-style:none}.kads li{background:var(--soft);border-radius:10px;padding:14px 16px;letter-spacing:-.015em}.kads b{display:block;font-size:17px;letter-spacing:-.035em}.kads span{color:var(--mute);font-size:14px}
 </style>
 <!-- EL BOTÓN ROJO (Karrera) --><script>try{(function(){var q=/[?&]brand=(karrera|ruedda)\b/.exec(location.search);if(q)sessionStorage.setItem('rd_brand_force',q[1]);var f=sessionStorage.getItem('rd_brand_force');window.__RD_KARRERA_FIJO=1;if(f!=='ruedda'){window.__RD_KARRERA=1;document.documentElement.classList.add('rd-karrera');document.write('<script src="/skins/karrera.js?v=7"><\/script>');}})()}catch(e){}</script><script src="/skins/karrera.js?v=7" defer></script></head>
 <body>
@@ -976,11 +1044,12 @@ body.admin-mode #dfoot,body.admin-mode #dtop,body.admin-mode .hdr{display:none!i
         </div>
       </div>
       <picture class="kh-i"><source media="(min-width:700px)" srcset="/repuestos/media/pieza/despiece.webp"><img src="/repuestos/media/pieza/despiece-m.webp" width="1200" height="767" alt="Disco de freno, embrague, rodamiento y pistón en despiece" fetchpriority="high"></picture>
+      <div class="kad kad-p" data-kad="0" hidden></div>
     </section>
 
     <div class="kfacts kw"><p><b>Envíos a toda Venezuela</b>MRW, Zoom o entrega de la tienda</p><p><b>Dólares o bolívares</b>A tasa BCV del día</p><p><b>Compra sin crear cuenta</b>Te llega un código para seguirla</p><p><b>Factura con código QR</b>Cualquiera la puede verificar</p></div>
 
-    <section class="ks kw"><h2>por categoría.</h2><div class="kc" id="kCats"></div></section>
+    <section class="ks kw" id="kCatS"><h2>por categoría.</h2><div class="kc" id="kCats"></div></section>
 
     <div class="spon kw"><div class="spon-track" id="sponTrack"></div><div class="spon-dots" id="sponDots"></div></div>
 
@@ -990,9 +1059,12 @@ body.admin-mode #dfoot,body.admin-mode #dtop,body.admin-mode .hdr{display:none!i
       <div class="grid grid-d" id="featGrid"></div>
       <div class="recent-row" id="recentRow" hidden></div>
       <div class="top-search" id="topSearch" hidden></div>
+      <aside class="kad-l" aria-label="Publicidad"><div class="kad" data-kad="1"><button type="button" class="kad-tu" data-sheet="ads"><b>aquí va<br>tu marca.</b><svg viewBox="0 -7 391 460" aria-hidden="true"><use href="/repuestos/media/bandera.svg#b"/></svg><span>Anúnciate</span></button></div></aside>
     </section>
 
-    <section class="ks kw"><h2>por marca de carro.</h2><div class="km" id="kMakes"></div></section>
+    <aside class="kad-f kw" aria-label="Publicidad"><div class="kad" data-kad="2"><a class="kad-0" href="/publicar"><img src="/repuestos/media/anuncio-vender.webp" width="1100" height="490" alt="" loading="lazy" decoding="async"><b>0% por publicar<br>tu vehículo.</b><span>Publicar</span></a></div></aside>
+
+    <section class="ks kw" id="kMakeS"><h2>por marca de carro.</h2><div class="km" id="kMakes"></div></section>
 
     <section class="kn"><div class="kw">
       <div><h2>¿no aparece?<br>la buscamos.</h2><p>Si ninguna tienda la tiene en Venezuela, la cotizamos afuera con el costo de importación incluido.</p><button class="kb" id="kWorld">Pedir una pieza</button></div>
@@ -4585,7 +4657,7 @@ window.addEventListener('hashchange', route);
 function renderSponsors(){
   API.listSponsors().then(function(list){
   list = list.filter(function(s){ return realImg(s.image_url); });
-  document.body.classList.toggle('rr-nospon', !list.length);
+  document.body.classList.toggle('rr-nospon', !list.length); krAds(list);
   var track = $('#sponTrack'), dots = $('#sponDots');
   track.innerHTML = list.map(function(s){
     return '<a class="spon-slide" href="' + esc(s.target_url || '#/') + '" aria-label="' + esc(s.name) + '">' +
@@ -7656,7 +7728,8 @@ var AD_PANELS = {
       '<h3 class="ad-h">Patrocinantes <span class="ad-n">' + D.sponsors.length + '</span></h3>' +
       adTable([{h:'Nombre'},{h:'Destino'},{h:'Orden',r:1},{h:'Activo'},{h:'Acciones',r:1}],
         D.sponsors.slice().sort(function(a,b){ return a.sort - b.sort; }).map(function(sp){
-          return '<tr><td><b>' + esc(sp.name) + '</b>' +
+          var on = D.sponsors.filter(function(x){ return x.active && realImg(x.image_url); }).sort(function(a,b){ return a.sort - b.sort; }).indexOf(sp);
+          return '<tr><td><b>' + esc(sp.name) + '</b>' + (on < 0 ? '' : '<span class="dim"> · ' + KR_ADS[on % 3][0] + '</span>') +
             (sp.image_url ? '<span class="ad-dot-ok">●</span>' : '<span class="dim"> sin foto</span>') + '</td>' +
             '<td class="mono dim">' + esc(sp.target_url) + '</td>' +
             '<td class="r nowrap">' +
@@ -7668,7 +7741,7 @@ var AD_PANELS = {
               adBtn('Borrar','data-addel="sponsors|' + esc(sp.id) + '"','danger') + '</td></tr>';
         })) +
       '<button class="ad-btn acc" id="adAddSpon">Agregar patrocinante</button>' +
-      '<p class="ad-note">Sin foto, la card usa el fondo de color por defecto. Se sube el archivo directo, sin URL.</p>';
+      '<p class="ad-note">En computadora el orden decide el espacio: ' + KR_ADS.map(function(a, i){ return (i + 1) + ' ' + a[0].toLowerCase() + ' (' + a[2] + ' px)'; }).join(', ') + '. Del cuarto en adelante se repite y se turnan. En el teléfono pasan todos en una sola franja. Sin foto no se muestra.</p>';
 
     $('#adAddSpon').onclick = function(){
       openSheet('<h2>Nuevo patrocinante</h2>' +
@@ -10052,6 +10125,42 @@ function krMas(p){
     el.hidden = false;
   }, function(){});
 }
+
+/* ===== PUBLICIDAD EN ESCRITORIO =====
+   Usa la misma tabla de patrocinantes del panel. El orden decide el espacio:
+   1 portada, 2 lateral, 3 franja, 4 portada otra vez... Si a un espacio le
+   tocan varios, se turnan. Sin patrocinante queda lo propio de Karrera. */
+var KR_ADS = [['Portada','Junto al buscador, lo primero que se ve','1600 × 800'],['Lateral','Al lado de los productos, acompaña mientras bajan','600 × 1200'],['Franja','A todo el ancho, después de los productos','2720 × 400']];
+function krAdUrl(u){ u = String(u || '').trim(); return /^(https:\/\/|\/(?!\/)|#)/i.test(u) ? u : '#/'; }
+function krAds(list){
+  clearInterval(krAds._t);
+  var rota = [];
+  $$('[data-kad]').forEach(function(el){
+    var n = +el.dataset.kad, mine = list.filter(function(_, i){ return i % 3 === n; });
+    if (el._casa === undefined) el._casa = el.innerHTML;
+    if (n === 0) el.hidden = !mine.length;
+    el.innerHTML = mine.length ? mine.map(function(s, i){
+      var u = krAdUrl(s.target_url), out = /^https:/i.test(u);
+      return '<a class="kad-s' + (i ? '' : ' on') + '" href="' + esc(u) + '"' + (out ? ' target="_blank"' : '') + ' rel="noopener sponsored"><img src="' + esc(s.image_url) + '" alt="' + esc(s.name) + '" decoding="async"' + (n ? ' loading="lazy"' : '') + '><i>Publicidad</i></a>';
+    }).join('') : el._casa;
+    if (mine.length > 1) rota.push(el);
+  });
+  if (rota.length && !matchMedia('(prefers-reduced-motion:reduce)').matches) krAds._t = setInterval(function(){
+    if (document.hidden) return;
+    rota.forEach(function(el){
+      if (el.matches(':hover,:focus-within')) return;
+      var a = [].slice.call(el.children), i = a.findIndex(function(x){ return x.classList.contains('on'); });
+      a[i].classList.remove('on'); a[(i + 1) % a.length].classList.add('on');
+    });
+  }, 7000);
+}
+SHEETS.ads = function(){
+  var wa = onlyDigits(window.DB.config.whatsapp_soporte || '584241399589', 15);
+  openSheet('<h2>Anúnciate aquí.</h2><p class="lead">Tres espacios en la portada de Karrera Repuestos, en computadora.</p><ul class="kads">' +
+    KR_ADS.map(function(a){ return '<li><b>' + a[0] + '</b><span>' + a[1] + '. Imagen de ' + a[2] + ' px.</span></li>'; }).join('') + '</ul>' +
+    '<a class="primary" style="display:grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent('Hola, quiero anunciar mi marca en Karrera Repuestos.') + '">Escribir por WhatsApp</a>' +
+    '<button class="secondary" data-close>Cerrar</button>');
+};
 
 boot();
 </script>
