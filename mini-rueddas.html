@@ -61,12 +61,11 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balan
 .tr{background:#fff;padding:60px 0 44px;margin-top:0}
 .tr-s{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:24px 0 0}
 .tr-s button{min-height:52px;border-radius:8px;background:var(--h);font-weight:700;font-size:18px;text-align:center;letter-spacing:-.04em}.tr-s button[aria-pressed=true]{background:#000;color:var(--h)}
-.tr-e{position:relative;overflow-x:auto;overflow-y:hidden;margin:18px -20px 0;padding:0 20px;scrollbar-width:none}.tr-e::-webkit-scrollbar{display:none}
-.tr-c{height:clamp(130px,30vw,470px);display:flex;align-items:end}
+.tr-e{position:relative;overflow-x:auto;overflow-y:hidden;margin:34px 0 0;scrollbar-width:none}.tr-e::-webkit-scrollbar{display:none}
+.tr-c{display:flex;align-items:end}
 .tr-c img{flex:none;height:auto;max-width:none;transition:width .55s cubic-bezier(.2,.8,.2,1)}
-.regla{height:12px;background:repeating-linear-gradient(90deg,#000 0 var(--cm),#fff var(--cm) calc(var(--cm)*2));transition:width .55s cubic-bezier(.2,.8,.2,1);margin-top:12px;position:relative}
-.tr-d{display:grid;gap:18px;margin-top:20px}.tr-d .num{font-size:52px;font-weight:700;letter-spacing:-.06em;line-height:1}
-.tr-m{display:flex;flex-wrap:wrap;gap:4px 20px}.tr-m button{min-height:44px;font-weight:500;color:var(--g)}.tr-m button[aria-pressed=true]{color:#000;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.regla{height:12px;background:repeating-linear-gradient(90deg,#000 0 var(--cm),#fff var(--cm) calc(var(--cm)*2));transition:width .55s cubic-bezier(.2,.8,.2,1);position:relative}
+.tr-d{display:grid;justify-items:start;gap:14px;margin-top:22px}.tr-d .num{font-size:52px;font-weight:700;letter-spacing:-.06em;line-height:1}
 .gr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
 .pz{position:relative;min-width:0}.pz a.t{display:block}
 .pz .f{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#fff}
@@ -135,7 +134,7 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balan
 .por.ve h1{font-size:clamp(64px,6.6vw,96px)}.por.ve picture{left:auto;right:0;width:62%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}.por.ve picture img{object-fit:contain;object-position:100% 50%}
 .por .pie{position:absolute;right:40px;bottom:30px;margin:0;padding:0;text-align:right;z-index:1}
 .sec{padding-top:112px}.sec.fin{padding-bottom:120px}.sec h2,.pag h1,.tr h1,.tr h2,.prox h2{font-size:64px}.pag{padding:56px 0 120px}
-.tr{padding:96px 0 84px}.tr-t{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}.tr-s{width:480px;margin:0}.tr-e{margin:26px 0 0;padding:0}.tr-d{grid-template-columns:auto 1fr auto;align-items:center;gap:36px;margin-top:26px}.tr-d .num{font-size:76px}
+.tr{padding:84px 0 84px}.tr-t{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}.tr-s{width:480px;margin:0}.tr-f{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:end;margin-top:44px}.tr-e{margin:0;padding:0}.tr-d{margin:0}.tr-d .num{font-size:64px}
 .gr2{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 20px}.pz .n{font-size:17px}
 .prox{margin-top:120px;padding:0}.prox .an{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:20px;min-height:680px;padding-right:0;max-width:none;padding-left:max(40px,calc(50vw - 680px))}.prox .im{margin:0;order:2;height:100%}.prox .im img{height:100%;aspect-ratio:auto;object-fit:contain}.prox .tx{padding:80px 0}
 .mu{font-size:56px;line-height:1.24;gap:0 .5em}
@@ -171,7 +170,7 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balan
 <footer class="pieg"><div class="an">
   <div class="top"><a class="lo" href="#/" aria-label="Karrera Miniaturas, inicio"><svg style="aspect-ratio:2.871" aria-hidden="true"><use href="#la"/></svg></a></div>
   <div class="co"><div><h4>Comprar</h4><a href="#/catalogo">Catálogo</a><a href="#/proximos">Próximos lanzamientos</a><a href="#/marcas">Marcas</a><a href="#/tiendas">Tiendas</a></div><div><h4>Coleccionar</h4><a href="#/vitrina">Mi vitrina</a><a href="#/guardados">Guardados</a><a href="#/avisos">Mis avisos</a><a href="#/tamano">Tamaño real</a><a href="#/guia">Guía</a></div><div><h4>Vender</h4><a href="#/vender">Cómo se vende</a><a href="#/publicar">Publicar una pieza</a><a href="#/mi-tienda">Panel de mi tienda</a></div><div><h4>Ayuda</h4><a href="#/compras">Mis compras</a><a href="/repuestos/#/abrir/seguir">Seguir un pedido</a><a href="/repuestos/#/abrir/soporte">Soporte</a><a href="/repuestos/#/abrir/devoluciones">Devoluciones</a></div><div><h4>Karrera</h4><a href="/vehiculos">Comprar carro</a><a href="/publicar">Vender mi carro</a><a href="/subastas">Subastas</a><a href="/repuestos/">Repuestos</a><a href="/repuestos/#/abrir/terminos">Términos</a><a href="/repuestos/#/abrir/privacidad">Privacidad</a></div></div>
-  <div class="le"><p>© 2026 Karrera Miniaturas. RUEDDA MARKETPLACE C.A.</p><details><summary>Créditos de las fotos</summary><p>Los carros de la portada y de “tamaño real” son fotos de carros de verdad llevadas a escala, no piezas en venta: Porsche 911 Carrera S, <a href="https://commons.wikimedia.org/wiki/User:Alexander_Migl" target="_blank" rel="noopener">Alexander Migl</a>, y Honda Civic Type R, Tokumeigakarinoaoshima, ambas <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortadas y retocadas; BMW M3 E46, dominio público. Vía Wikimedia Commons. Las marcas citadas son de sus dueños y no patrocinan esta página.</p></details></div>
+  <div class="le"><p>© 2026 Karrera Miniaturas. RUEDDA MARKETPLACE C.A.</p><details><summary>Créditos de las fotos</summary><p>El carro de la portada es una foto de un Porsche 911 Carrera S de verdad llevada a escala, no una pieza en venta: <a href="https://commons.wikimedia.org/wiki/User:Alexander_Migl" target="_blank" rel="noopener">Alexander Migl</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. El de “a tamaño real” es una miniatura 1:18 de Kyosho, un Lamborghini Jota: <a href="https://commons.wikimedia.org/wiki/File:Lamborghini-Jota-Modellauto-1-18.jpg" target="_blank" rel="noopener">Manfred Carsten</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a>. Las dos, recortadas y retocadas. Vía Wikimedia Commons. Las marcas citadas son de sus dueños y no patrocinan esta página.</p></details></div>
 </div></footer>
 <div class="tos" id="tos" role="status" aria-live="polite"></div>
 
@@ -194,7 +193,7 @@ var ABRE = { puertas:'Puertas', capo:'Capó', maletero:'Maletero', motor:'Motor 
 var ESTADO_ORDEN = { created:'Orden creada', pending_payment:'Esperando el pago', whatsapp:'Coordinando por WhatsApp', paid:'Pagado', packing:'En embalaje', shipped:'Enviado', fulfilled:'Entregado', closed:'Cerrado', cancelled:'Cancelado' };
 var FAB0 = ['AUTOart','Minichamps','Kyosho','Spark','Norev','Solido','Otto Mobile','GT Spirit','Ixo','Mini GT','Tarmac Works','INNO64','Pop Race','Kaido House','Hot Wheels','Matchbox','Majorette','Tomica','Siku','Maisto','Bburago','Welly','Jada','Greenlight','M2 Machines','Johnny Lightning','Auto World','Model Car Group'];
 var PRECIOS = [['Menos de $30','','30'],['$30 a $100','30','100'],['$100 a $250','100','250'],['Más de $250','250','']];
-var REALES = [{ k:'911', n:'Porsche 911', f:'real-911.webp', cm:460, l:451.9, r:.441 }, { k:'m3', n:'BMW M3 E46', f:'real-m3.webp', cm:462, l:449.2, r:.4667 }, { k:'civic', n:'Civic Type R', f:'real-civic.webp', cm:436, l:455.7, r:.45 }];
+var JOTA = { f:'real-jota.webp', l:436, r:0.2506 };
 
 var D = { items:[], stores:{}, marcas:FAB0.slice(), lanz:[], aj:{}, tasa:0, listo:false, err:false };
 var YO = null, sb = null, pila = [], ruta = null, vez = 0;
@@ -417,21 +416,23 @@ function lanz(l, claro){
 }
 
 /* ---------- a tamaño real ---------- */
-var TR = { e:innerWidth < 700 ? '1:64' : '1:18', c:0 };
+var TR = { e:innerWidth < 1060 ? '1:18' : '1:24' };
 function pxcm(){ var v = parseFloat(localStorage.getItem(PXCM)); if (v > 20 && v < 110) return v; var t = matchMedia('(pointer:coarse)').matches; return t && Math.min(screen.width, screen.height) < 600 ? 60.4 : t ? 52 : /Mac/.test(navigator.platform) && devicePixelRatio >= 2 ? 50 : 38.5; }
 function real(){
-  return '<section class="tr" aria-labelledby="tr-t"><div class="an"><div class="tr-t"><div><h2 id="tr-t">a tamaño real.</h2><p class="g" style="margin-top:12px;max-width:30em">Así de grande es cada escala, medida sobre esta pantalla.</p></div><div class="tr-s" role="group" aria-label="Escala">' + ESCALAS.slice().reverse().map(function(e){ return '<button data-a="tr" data-e="' + e + '" aria-pressed="' + (TR.e === e) + '">' + e + '</button>'; }).join('') + '</div></div>' +
-    '<div class="tr-e" tabindex="0" aria-label="Carro a tamaño real"><div class="tr-c"><img id="tr-i" alt=""></div><div class="regla" id="tr-r"></div></div>' +
-    '<div class="tr-d"><p class="num" id="tr-n"></p><div><p id="tr-x"></p><div class="tr-m" role="group" aria-label="Carro">' + REALES.map(function(c, i){ return '<button data-a="trc" data-i="' + i + '" aria-pressed="' + (TR.c === i) + '">' + c.n + '</button>'; }).join('') + '<button data-a="calibra">Ajustar a mi pantalla</button></div></div><a class="b" id="tr-b"></a></div></div></section>';
+  return '<section class="tr" aria-labelledby="tr-t"><div class="an"><div class="tr-t"><div><h2 id="tr-t">a tamaño real.</h2><p class="g" id="tr-g" style="margin-top:12px;max-width:30em"></p></div><div class="tr-s" role="group" aria-label="Escala">' + ESCALAS.slice().reverse().map(function(e){ return '<button data-a="tr" data-e="' + e + '" aria-pressed="' + (TR.e === e) + '">' + e + '</button>'; }).join('') + '</div></div>' +
+    '<div class="tr-f"><div class="tr-e" tabindex="0" aria-label="Miniatura a tamaño real"><div class="tr-c"><img id="tr-i" alt=""></div><div class="regla" id="tr-r"></div></div>' +
+    '<div class="tr-d"><p class="num" id="tr-n"></p><p id="tr-x"></p><a class="b" id="tr-b"></a><button class="li" data-a="calibra">Ajustar a mi pantalla</button></div></div></div></section>';
 }
 function trPinta(){
-  var i = $('#tr-i'); if (!i) return; var c = REALES[TR.c], k = pxcm(), d = Number(TR.e.split(':')[1]), w = Math.round(c.cm / d * k);
-  if (i.getAttribute('src') !== IMG + c.f) i.src = IMG + c.f; i.alt = c.n + ' a escala ' + TR.e; i.style.width = w + 'px';
-  $('.tr-c').style.height = Math.max(96, Math.round(w * c.r) + 8) + 'px'; $('.tr-c').style.transition = 'height .55s cubic-bezier(.2,.8,.2,1)';
+  var i = $('#tr-i'); if (!i) return; // en el teléfono una 1:18 no cabe a tamaño real: se ve entera y las escalas se comparan entre sí
+  var c = JOTA, ch = innerWidth < 1060, k = ch ? $('.tr-e').clientWidth / (c.l / 18) : pxcm(), d = Number(TR.e.split(':')[1]), w = Math.round(c.l / d * k);
+  if (i.getAttribute('src') !== IMG + c.f) i.src = IMG + c.f; i.alt = 'Miniatura de un Lamborghini Jota, de perfil, a escala ' + TR.e; i.style.width = w + 'px';
+  $('.tr-c').style.height = Math.round(c.l / 18 * k * c.r) + 'px'; $('.tr-c').style.transition = 'height .55s cubic-bezier(.2,.8,.2,1)';
+  $('#tr-t').textContent = ch ? 'qué tan grande es.' : 'a tamaño real.'; $('#tr-g').textContent = ch ? 'Las cuatro escalas, en proporción.' : 'Así de grande es cada escala, medida sobre esta pantalla.'; $('.tr-d [data-a=calibra]').hidden = ch;
   var r = $('#tr-r'); r.style.setProperty('--cm', k + 'px'); r.style.width = w + 'px';
-  $('#tr-n').textContent = cm(c.l / d) + ' cm'; $('#tr-x').textContent = 'de largo un ' + c.n + ' en ' + TR.e + '. Cada cuadro de la regla es un centímetro.';
+  $('#tr-n').textContent = cm(c.l / d) + ' cm'; $('#tr-x').textContent = 'de largo este Lamborghini Jota en ' + TR.e + '. Cada cuadro de la regla es un centímetro.';
   var n = D.items.filter(function(p){ return p.dc_scale === TR.e; }).length, b = $('#tr-b'); b.href = '#/catalogo?escala=' + encodeURIComponent(TR.e); b.textContent = 'Ver las ' + TR.e + (n ? ' (' + n + ')' : '');
-  $$('[data-a=tr]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.e === TR.e); }); $$('[data-a=trc]').forEach(function(x){ x.setAttribute('aria-pressed', +x.dataset.i === TR.c); });
+  $$('[data-a=tr]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.e === TR.e); });
 }
 function calibra(){
   var k = pxcm(), h = hoja('<h2>ajústala con una tarjeta.</h2><p class="lead">Pon cualquier tarjeta del banco sobre el rectángulo y mueve la barra hasta que midan lo mismo.</p><div class="cal" id="cal">85,6 mm</div><input type="range" id="cal-r" min="28" max="80" step=".2" value="' + k + '" aria-label="Tamaño de la tarjeta"><button class="b lg" id="cal-b">Listo</button>');
@@ -683,7 +684,7 @@ var A = {
   atras:atras, menu:function(){ menu(); }, cierra:function(){ cierraHoja(); }, cuenta:function(){ menu(false); miCuenta(); }, carrito:verCarro, salir:salir, calibra:calibra,
   recarga:function(b){ b.disabled = true; pYo = null; recargar(); },
   fav:function(b){ var s = fav(b.dataset.id); $$('[data-a=fav][data-id="' + b.dataset.id + '"]').forEach(function(x){ x.classList.toggle('on', s); x.setAttribute('aria-pressed', s); if (x.dataset.t) $('span', x).textContent = s ? 'Guardada' : 'Guardar'; }); toast(s ? 'Guardada' : 'Ya no está en guardados'); if (!s && ruta.n === 'guardados') pinta(false); },
-  tr:function(b){ TR.e = b.dataset.e; trPinta(); }, trc:function(b){ TR.c = +b.dataset.i; trPinta(); },
+  tr:function(b){ TR.e = b.dataset.e; trPinta(); },
   fil:function(b){ var d = {}, k = b.dataset.k; d[k] = alterna(filtros(ruta.q)[k], b.dataset.v); cuantos = TOPE; filtra(d); },
   pre:function(b){ var f = filtros(ruta.q), y = f.min === b.dataset.i && f.max === b.dataset.x; filtra({ min:y ? '' : b.dataset.i, max:y ? '' : b.dataset.x }); },
   caja:function(b){ filtra({ caja:filtros(ruta.q).caja === +b.dataset.v ? 0 : +b.dataset.v }); }, hay:function(){ filtra({ hay:!filtros(ruta.q).hay }); },
