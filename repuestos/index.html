@@ -991,6 +991,20 @@ body.admin-mode #dfoot,body.admin-mode #dtop,body.admin-mode .hdr{display:none!i
 
 /* portada sin el botón del asistente (si alguien lo abre desde Ayuda, se ve igual) */
 body:has(#v-home.on) .rr-bot:not(.open){display:none}
+
+/* pieza que no aparece: mapa de puntos que se vuelve globo */
+#resGrid:has(.kno){display:block}
+.kno{display:flex;flex-direction:column;gap:14px;padding:0 0 24px}
+.kno-m{width:min(74vw,36svh,400px);margin:-26px auto 0}.kno-m canvas{display:block;width:100%;aspect-ratio:1}
+.kno-t{display:flex;flex-direction:column;gap:16px}
+.kno-p{transition:opacity .7s ease}.kno-p h2{margin:0;font-family:var(--disp);font-size:clamp(27px,3.5vw,50px);line-height:1;letter-spacing:-.055em;font-weight:700}
+.kno-p p{margin:7px 0 0;font-size:15px;line-height:1.4;color:var(--mute);max-width:44ch}
+.kno[data-fase="0"] .kno-p,.kno[data-fase="1"] .kno-p:nth-child(2),.kno[data-fase="2"] .kno-p:nth-child(1){opacity:.38}
+.kno-b{display:flex;gap:8px;margin-top:2px}.kno-b button{flex:1;margin:0;width:auto;min-height:54px}@media (max-width:899px){body:has(#v-resultados.on .kno) .rr-bot:not(.open){display:none}}
+@media (min-width:900px){
+#v-resultados:has(.kno) #resGrid,#v-resultados:has(.kno) #resFacets{grid-column:1/-1;grid-row:auto;position:static;max-height:none}#v-resultados:has(.kno) #resCount{display:none}
+.kno{flex-direction:row-reverse;align-items:center;gap:60px;padding:0 0 20px}.kno-m{flex:0 0 min(48%,560px,58vh);width:auto;margin:-24px 0 0}.kno-t{flex:1;gap:34px}.kno-p p{margin-top:10px;font-size:17px}.kno-b{margin-top:4px}.kno-b button{flex:0 0 220px}
+}
 </style>
 <!-- EL BOTÓN ROJO (Karrera) --><script>try{(function(){var q=/[?&]brand=(karrera|ruedda)\b/.exec(location.search);if(q)sessionStorage.setItem('rd_brand_force',q[1]);var f=sessionStorage.getItem('rd_brand_force');window.__RD_KARRERA_FIJO=1;if(f!=='ruedda'){window.__RD_KARRERA=1;document.documentElement.classList.add('rd-karrera');document.write('<script src="/skins/karrera.js?v=7"><\/script>');}})()}catch(e){}</script><script src="/skins/karrera.js?v=7" defer></script></head>
 <body>
@@ -5433,16 +5447,8 @@ function renderResults(arg){
         (total > list.length
           ? '<button class="secondary" id="resMore" style="grid-column:1/-1;max-width:280px;margin:18px auto 0">Ver más repuestos</button>'
           : '')
-      : '<div class="empty" style="grid-column:1/-1">' +
-        '<p class="mec-cat-h" style="margin:0 0 4px">En stock</p>' +
-        '<p>No conseguimos ese repuesto en Venezuela todavía.</p>' +
-        (Object.keys(f).length > 1
-          ? '<button class="secondary" id="resReset" style="max-width:280px;margin:14px auto 0">Quitar filtros</button>'
-          : '') +
-        '<p class="mec-cat-h" style="margin:22px 0 4px">Precio mundial</p>' +
-        '<p>Lo buscamos en sitios internacionales y te cotizamos con el costo de importación incluido.</p>' +
-        '<button class="primary" id="resWorld" style="max-width:280px;margin:14px auto 0">Pide la pieza</button>' +
-        '</div>';
+      : krNoEsta(f);
+    if (!list.length) krNoEstaAnima();
 
     var rr = $('#resReset');
     if (rr) rr.onclick = function(){ go('#/resultados'); };
@@ -10204,6 +10210,78 @@ SHEETS.ads = function(){
     '<a class="primary" style="display:grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent('Hola, quiero anunciar mi marca en Karrera Repuestos.') + '">Escribir por WhatsApp</a>' +
     '<button class="secondary" data-close>Cerrar</button>');
 };
+
+/* ---------- NO ESTÁ EN VENEZUELA: el mapa de puntos del comunicado se dibuja desde Caracas, se apaga y sus puntos
+   despegan hasta formar el globo, donde las piezas viajan de vuelta. Un solo canvas 2D, sin librerías ni descargas. */
+var KNO = { tierra: 'AAAAAICQEJICAkLICQgYIQMgYAAMDJEjM3NkZ83MtL38Fvf6ztNee/v/f+3t/P+dt7vyVv7+ytv5eytr9+2t/J2VsfN3Ul7OyEu5OSk7Z+T03JyQnzN3enZOyO2ZOTE/5+b23JyU23Nzen5Ozc25OT035+bk3Jyek3Nzem5Ozc05OTUnp+Z03Jyak3Nzam5Ozcm4GT0np2bU3Jye0zMyak5OzKgYGTGnpuZUnJyaUXNick5NyKkYMTGjZsTEnJyYUzFiYkZNyIkYMTUjJmT0jJySkTNiakZMyKgZMSWjJ8TUjJqSURNiSkZNyag5MSWjJsSUnJqSU1NiSk5Byak5JSWnpMSUnJKSU1JKSk5Jiak5JSWnoNSUlJISUVBKSk5JqSk4JQWnoJQUlJKSUVJKCkxJqSkpJQWmpJQUkJJCQVJKCkxJoSkgNQWGhJQUkJJCQUBqKggJqSAgNYWHgNQUEJJCQUBqCghBKSggJIWEgNQUEIpCQkBoCgtBKSEgFIWFgBQUEIJCQkAICAkBKSAgFIWFgJBQEIJKQkFIKAsBKSEoFJWFgJBQEApKQkEIKAoFIakgBJSEghBQEAJKQkEIKAoFJakgAJSkohJQEAIKQkEAKAhEBaggABSEogJQEIgKUEEAKAhFBaAgABWAogJQEIgKUEEAKABFBaAgEBWBggJQAIoKUEEhKAAFRaigEBWBgiJQQIiKUEExKCAFRaCAEBSQgmJQQAwKQAExKCAFRaiAEBSQgiJUQAiKQAEhKCBFReCAGBSAggJQQAoKQAEhKAAFBaCAEBSAggJQAAoKQAEhKAIFRaCIFBSAAgJQFAoKQAEhKAAFRaAoFBSAIgJQFAqKQFEpKAJFRKAoFBSBIgJQBIqIQFEIKAJFRKAIFBGBogJQBIqIwFEIKgJFRKgIFBGBoiBUBIqIQBEoIgJFQKgIFAGBoiBEBIqAUBEoAgJFQKgIFAGBImBEBIqAUBEoAgJFQIgIFAGBIkAEBIqAEBEoAgJFwAgIFAEBIkAEBAqAEBAoAAIEgAgIFAAhIkAABAgAARAgAAIAgEAIEAABAEAABAgAAQAgAAIAgEAAAAACAEAAAAAAAQAAAAQAgAAAAAACAQAABAAAAQAAAAQCAAAAAAACAAAACAQAAAAAAAQAAAAAAAACAAAACAAAAAAAAAQAAAAQAAAAAAAACAAAAAAAAAQAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==', ve: 'AAAAAAAAAAAABAAAAAAAADAAAAAAAAACAQAAAAAAAPgAAAAAAGD4HwAAAACA+/8AAAYAAP7/DwAADgDw///+AB4AwOf//w/+AQAe/v///x8A8PD/////D8CH//////8Bfvz/////H8D//////38A/v//////AeD//////+cB////////H/D//////3/A////////Af7//////wPg//////8/AP7//////wMA8P////8PAAD/////DwAA8P///38AAAAJ////AwAAAPj//w8AAADg////AAAAAP///w8AAAD4////AAAAwP///w8AAAD///8/AAAA8P//fwAAAID/9/8AAAAA/H9+AAAAAMD/BwMAAAAA/n8AAAAAAPD/AwAAAADA/x8AAAAAAP7/AAAAAADg/wcAAAAAAP7/AQAAAADw/wcAAAAAAP8PAAAAAAD4fwAAAAAAwP8AAAAAAAD8AQAAAAAAwAUAAAAAAAAAAAAA' };
+function krNoEsta(f){
+  var filtros = Object.keys(f).filter(function(k){ return k !== 'q'; }).length;
+  return '<section class="kno" data-fase="0"><div class="kno-m"><canvas role="img" aria-label="Mapa de Venezuela en puntos que se convierte en el globo terráqueo"></canvas></div><div class="kno-t">' +
+    '<div class="kno-p"><h2>no está en Venezuela.</h2><p>Ninguna tienda ' + (f.q ? 'tiene “' + esc(f.q) + '”' : 'la tiene') + (filtros ? ' con esos filtros.' : ' en este momento.') + '</p></div>' +
+    '<div class="kno-p"><h2>la buscamos en el mundo.</h2><p>Revisamos sitios internacionales y te cotizamos por WhatsApp, con el costo de importación incluido.</p></div>' +
+    '<div class="kno-b"><button class="primary" id="resWorld">Pide la pieza</button>' + (Object.keys(f).length > 1 ? '<button class="secondary" id="resReset">Quitar filtros</button>' : '') + '</div></div></section>';
+}
+function krNoEstaAnima(){
+  var caja = $('.kno'); if (!caja) return;
+  var cv = caja.querySelector('canvas'), x = cv.getContext('2d'), R = Math.PI / 180, S = 0, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var bits = function(s){ var b = atob(s); return function(i){ return b.charCodeAt(i >> 3) >> (i & 7) & 1; }; };
+  var i, on = bits(KNO.ve), V = [], T = [], G = Math.PI * (3 - Math.sqrt(5));
+  /* mapa plano, centrado en 0 y con lado 1 */
+  for (i = 0; i < 2950; i++) if (on(i)) V.push([(i % 59 * 12 - 353) / 740, ((i / 59 | 0) * 12.18 - 298) / 740]);
+  var esf = function(lon, lat){ return [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)]; };
+  on = bits(KNO.tierra);
+  for (i = 0; i < 8000; i++) if (on(i)) T.push(esf(i * G, Math.asin(1 - 2 * (i + .5) / 8000)));
+  var CCS = [-66.9 * R, 10.5 * R], CX = (335 - 353) / 740, CY = (96 - 298) / 740, INC = 14 * R, RG = .44;
+  /* proyección: gira a la longitud L e inclina */
+  var pr = function(p, L){ var c = Math.cos(L), s = Math.sin(L), X = p[0] * c - p[2] * s, Z = p[0] * s + p[2] * c; return [X, -(p[1] * Math.cos(INC) - Z * Math.sin(INC)), Z * Math.cos(INC) + p[1] * Math.sin(INC)]; };
+  /* cada punto de la tierra sale de un punto cercano del mapa: ambos ordenados por franjas */
+  var L0 = -66 * R, orden = function(l, g, n){ return l.map(function(p, k){ var q = g(p); return [k, q[0], q[1]]; }).sort(function(a, b){ return a[1] - b[1]; }).map(function(a, k, t){ a[3] = k * n / t.length | 0; return a; }).sort(function(a, b){ return a[3] - b[3] || a[2] - b[2]; }); };
+  var oV = orden(V, function(p){ return p; }, 34), oT = orden(T, function(p){ return pr(p, L0); }, 34);
+  var P = oT.map(function(o, k){ var v = V[oV[k * V.length / oT.length | 0][0]], d = Math.hypot(v[0] - CX, v[1] - CY); return { v: v, t: T[o[0]], d: d, r: (k * 7919 % 97) / 97 }; });
+  var RUTAS = [[-80.2, 25.8], [9.2, 48.8], [-118, 34], [-3.7, 40.4], [-83, 42.3], [-46.6, -23.5], [12.5, 42], [-99, 19.4]].map(function(c){
+    var a = esf(c[0] * R, c[1] * R), b = esf(CCS[0], CCS[1]), w = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]), l = [];
+    for (var k = 0; k <= 48; k++) { var u = k / 48, s = Math.sin((1 - u) * w) / Math.sin(w), t = Math.sin(u * w) / Math.sin(w), h = 1 + Math.sin(u * Math.PI) * Math.min(.32, w * .24); l.push([(a[0] * s + b[0] * t) * h, (a[1] * s + b[1] * t) * h, (a[2] * s + b[2] * t) * h]); }
+    return l; });
+  var su = function(t){ return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }, io = function(t){ return t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var MAPA = 1.25, VUELA = 2.5, DURA = 2.1, FIN = VUELA + DURA;
+  function mide(){ var w = cv.clientWidth, d = Math.min(2, devicePixelRatio || 1); if (w && w * d !== cv.width) { cv.width = cv.height = w * d; } S = cv.width; }
+  function puntos(l, tono){ if (!l.length) return; x.fillStyle = 'rgba(0,0,0,' + tono + ')'; x.beginPath(); l.forEach(function(p){ x.moveTo(p[0] + p[2], p[1]); x.arc(p[0], p[1], p[2], 0, 6.2832); }); x.fill(); }
+  function pinta(t){
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, S, S); x.translate(S / 2, S / 2);
+    var tras = Math.max(0, t - FIN), L = L0 + su((t - VUELA) / DURA) * 16 * R + Math.sin(tras * .2) * 30 * R, cubos = [[], [], [], [], [], [], [], [], []];
+    var aro = su((t - VUELA - 1) / 1.1); if (aro) { x.strokeStyle = 'rgba(0,0,0,' + (.16 * aro).toFixed(3) + ')'; x.lineWidth = Math.max(1, S * .0016); x.beginPath(); x.arc(0, 0, RG * 1.012 * S, 0, 6.2832); x.stroke(); }
+    P.forEach(function(p){
+      /* 1. la búsqueda sale de Caracas y enciende el mapa · 2. no aparece: se apaga · 3. despega */
+      var sale = su((t - p.d * 1.5) / .45); if (!sale) return;
+      var apaga = su((t - MAPA - .15 - p.d * .7) / .5), e = io((t - VUELA - p.d * .55 - p.r * .22) / 1.35), q = pr(p.t, L);
+      var frente = Math.max(0, Math.min(1, q[2] * 3 + .5)), a = (1 - .74 * apaga) * sale, r = .0052 * (.4 + .6 * sale) * (1 + .5 * (1 - su((t - p.d * 1.5) / .8))), X = p.v[0] * .96, Y = p.v[1] * .96;
+      if (e) { var g = Math.sin(e * Math.PI) * .07, gx = q[0] * RG, gy = q[1] * RG; X = X * (1 - e) + gx * e - Y * g * 2; Y = Y * (1 - e) + gy * e + X * g * 2; a = a * (1 - e) + (.09 + .83 * frente) * e; r = r * (1 - e) + (.0026 + .0018 * Math.max(0, q[2])) * e; }
+      cubos[Math.min(8, a * 9 | 0)].push([X * S, Y * S, r * S]);
+    });
+    cubos.forEach(function(l, k){ puntos(l, (k + .7) / 9 > .9 ? 1 : ((k + .7) / 9).toFixed(2)); });
+    var m = io((t - VUELA) / 1.5), c = pr(esf(CCS[0], CCS[1]), L), mx = (CX * .96 * (1 - m) + c[0] * RG * m) * S, my = (CY * .96 * (1 - m) + c[1] * RG * m) * S;
+    /* Caracas: de aquí sale la búsqueda y aquí llega la pieza */
+    var onda = t < MAPA ? t / MAPA : tras ? (tras % 1.9) / 1.9 : 0;
+    if (onda && !quieto) { x.strokeStyle = 'rgba(0,0,0,' + (.35 * (1 - onda)).toFixed(3) + ')'; x.lineWidth = S * .0022; x.beginPath(); x.arc(mx, my, S * (.012 + onda * (t < MAPA ? .5 : .05)), 0, 6.2832); x.stroke(); }
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(mx, my, S * .0165 * su(t / .3), 0, 6.2832); x.fill(); x.fillStyle = '#000'; x.beginPath(); x.arc(mx, my, S * .0105 * su(t / .3), 0, 6.2832); x.fill();
+    if (t > FIN || quieto) for (var k = 0; k < 2; k++) {
+      var z = quieto ? 1 + k : tras / 1.9 + k * .5, u = quieto ? .7 : z % 1, l = RUTAS[(Math.floor(z) * 2 + k) % RUTAS.length], cab = io(Math.min(1, u * 1.35)) * 48, cola = io(Math.max(0, u * 1.35 - .35)) * 48, ant = null;
+      if (z < k * .5 + .02 && k) continue;
+      x.lineCap = 'round'; x.lineWidth = S * .0042;
+      for (var j = Math.ceil(cola); j <= cab; j++) { var q = pr(l[j], L), ve = q[2] > 0 || Math.hypot(q[0], q[1]) > 1; if (ant && ve) { x.strokeStyle = 'rgba(0,0,0,' + (.15 + .85 * (j - cola) / Math.max(1, cab - cola)).toFixed(2) + ')'; x.beginPath(); x.moveTo(ant[0], ant[1]); x.lineTo(q[0] * RG * S, q[1] * RG * S); x.stroke(); } ant = ve ? [q[0] * RG * S, q[1] * RG * S] : null; }
+    }
+  }
+  var t = 0, ult = 0, id = 0, seVe = true;
+  function cuadro(n){
+    id = 0; if (!cv.isConnected) return ojo && ojo.disconnect();
+    if (!seVe) { ult = 0; return; }
+    t += ult ? Math.min(.05, (n - ult) / 1000) : 0; ult = n; mide(); pinta(t); caja.dataset.fase = t > VUELA + .5 ? 2 : t > MAPA * .4 ? 1 : 0;
+    id = requestAnimationFrame(cuadro);
+  }
+  var ojo = window.IntersectionObserver && !quieto ? new IntersectionObserver(function(e){ seVe = e[e.length - 1].isIntersecting; if (seVe && !id) id = requestAnimationFrame(cuadro); }) : null;
+  if (quieto) { var fijo = function(){ if (!cv.isConnected) return removeEventListener('resize', fijo); mide(); pinta(FIN); }; caja.dataset.fase = 3; fijo(); addEventListener('resize', fijo); }
+  else if (ojo) ojo.observe(cv); else id = requestAnimationFrame(cuadro);
+}
 
 if (KRD) KRD.ui();
 boot();
