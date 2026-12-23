@@ -988,6 +988,9 @@ body.admin-mode #dfoot,body.admin-mode #dtop,body.admin-mode .hdr{display:none!i
 .dl-grid{gap:8px}.dl-opt{padding:18px;border-radius:10px;align-items:center}.dl-tx{gap:4px;width:100%}.dl-tx .dl-lg{display:flex;align-items:center;gap:7px;height:24px;margin:0 0 4px;font-size:17px;font-weight:700;letter-spacing:-.035em}.dl-lg svg{display:block;flex:none;fill:currentColor;overflow:visible}.dl-tx small{font-size:13.5px;line-height:1.4;color:var(--mute)}.dl-tx .dl-where,.dl-tx .dl-eta{color:#000;font-weight:600}
 .dl-h .dl-lg{display:flex;align-items:center;min-height:28px}
 .logomark.on-dark{filter:none;aspect-ratio:1;background-image:url(/repuestos/media/icono-app.svg)}
+
+/* portada sin el botón del asistente (si alguien lo abre desde Ayuda, se ve igual) */
+body:has(#v-home.on) .rr-bot:not(.open){display:none}
 </style>
 <!-- EL BOTÓN ROJO (Karrera) --><script>try{(function(){var q=/[?&]brand=(karrera|ruedda)\b/.exec(location.search);if(q)sessionStorage.setItem('rd_brand_force',q[1]);var f=sessionStorage.getItem('rd_brand_force');window.__RD_KARRERA_FIJO=1;if(f!=='ruedda'){window.__RD_KARRERA=1;document.documentElement.classList.add('rd-karrera');document.write('<script src="/skins/karrera.js?v=7"><\/script>');}})()}catch(e){}</script><script src="/skins/karrera.js?v=7" defer></script></head>
 <body>
