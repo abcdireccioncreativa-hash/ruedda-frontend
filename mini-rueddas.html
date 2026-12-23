@@ -51,6 +51,8 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balan
 .por .ba{margin-top:18px;max-width:23em;color:#c9cac5;font-size:17px}
 .por .ac{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px}
 .por picture{display:block;margin:4px -20px 0}.por picture img{width:100%;height:auto}
+.por .esc{position:relative;margin:4px -20px 0}.por .esc picture{margin:0}.por .esc img{display:block}.por .esc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.por .esc video.on{opacity:1}
+.por .pau{position:absolute;right:10px;top:0;width:44px;height:44px;display:grid;place-items:center;z-index:2;color:var(--gn)}.por .pau[hidden]{display:none}.por .pau svg{width:17px;height:17px;fill:currentColor}.por .pau:hover{color:var(--h)}
 .por .pie{position:relative;margin-top:-34px;padding-bottom:28px;display:flex;justify-content:space-between;gap:16px;align-items:end;font-size:14.5px}
 .por .pie a.enp{display:block}.por .pie b{display:block;font-size:19px;letter-spacing:-.035em}
 .sec{padding:72px 0 0}.sec.fin{padding-bottom:84px}
@@ -130,7 +132,7 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.045em;line-height:1;text-wrap:balan
 :root{--cab:76px}.an{padding:0 40px}
 .cab .an{gap:6px;padding-right:28px}.logo svg{height:28px}.logo{margin-right:34px}.cab nav{display:flex;gap:2px;margin-right:auto}.cab nav a{padding:0 13px;height:44px;display:flex;align-items:center;font-weight:500;font-size:15.5px;letter-spacing:-.025em;border-radius:8px;color:#d6d7d2}.cab nav a:hover,.cab nav a[aria-current]{color:#fff}.cab nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.solo-e{display:grid}.solo-m{display:none}
 .por{height:min(calc(100vh - 76px),820px);min-height:560px}.por>.an{height:100%;position:relative;display:flex;flex-direction:column;justify-content:center}.por h1{font-size:clamp(84px,8.3vw,124px);padding:0;position:relative;z-index:1;pointer-events:none}.por .ba,.por .ac{position:relative;z-index:1}.por .ba{font-size:19px;margin-top:26px}.por .ac{margin-top:30px}
-.por picture{position:absolute;inset:0;margin:0 calc(50% - 50vw)}.por picture img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.por picture,.por .esc{position:absolute;inset:0;margin:0 calc(50% - 50vw)}.por .esc picture{margin:0}.por .esc video{object-position:100% 50%}.por .esc picture,.por .esc video{transform:scale(.89);transform-origin:100% 54%}@media(min-width:2000px){.por .esc{left:auto;right:-270px;width:1728px;margin:0;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent)}}.por .pau{right:30px;top:18px}.por picture img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
 .por.ve h1{font-size:clamp(64px,6.6vw,96px)}.por.ve picture{left:auto;right:0;width:62%;margin-left:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}.por.ve picture img{object-fit:contain;object-position:100% 50%}
 .por .pie{position:absolute;right:40px;bottom:30px;margin:0;padding:0;text-align:right;z-index:1}
 .sec{padding-top:112px}.sec.fin{padding-bottom:120px}.sec h2,.pag h1,.tr h1,.tr h2,.prox h2{font-size:64px}.pag{padding:56px 0 120px}
@@ -482,10 +484,29 @@ function resultados(){
 
 /* ---------- vistas ---------- */
 var V = {};
+/* El unboxing de la portada. Empieza y termina en la misma imagen que la foto fija, así que si no carga, si el
+   teléfono está en ahorro de batería o si la persona pidió menos movimiento, se queda la foto y no falta nada. */
+var CLIP = null;
+function clip(){
+  var e = $('.por .esc'), c = navigator.connection || {}; if (!e) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || c.saveData) return;
+  if (CLIP) { if (CLIP.v.error) return; e.appendChild(CLIP.v); e.appendChild(CLIP.b); if (!CLIP.alto) CLIP.v.play().catch(function(){}); return; }
+  var v = document.createElement('video'), b = document.createElement('button'), n = innerWidth < 1060 ? 'unboxing-m' : 'unboxing';
+  v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true; v.preload = 'auto';
+  CLIP = { v:v, b:b, alto:false };
+  b.className = 'pau'; b.hidden = true; b.type = 'button';
+  var rot = function(){ b.innerHTML = CLIP.alto ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'; b.setAttribute('aria-label', CLIP.alto ? 'Reproducir la animación' : 'Pausar la animación'); };
+  rot(); b.onclick = function(){ CLIP.alto = !CLIP.alto; if (CLIP.alto) v.pause(); else v.play().catch(function(){}); rot(); };
+  v.addEventListener('playing', function(){ v.classList.add('on'); b.hidden = false; });
+  var fuera = function(){ v.remove(); b.remove(); }; v.addEventListener('error', fuera);
+  if (window.IntersectionObserver) new IntersectionObserver(function(x){ if (CLIP.alto) return; if (x[x.length - 1].isIntersecting) v.play().catch(function(){}); else v.pause(); }, { threshold:.15 }).observe(v);
+  var va = function(){ v.src = IMG + n + '.mp4'; v.play().catch(function(){}); };
+  e.appendChild(v); e.appendChild(b); if (document.readyState === 'complete') va(); else addEventListener('load', va, { once:true });
+}
 V.inicio = function(v){
   var vi = D.aj.vitrina || {}, vp = vi.product_id && pieza(vi.product_id), l = ordena(D.items, '').slice(0, 8), cm_ = cuenta(function(p){ return norm(p.brand); });
   v.innerHTML = '<section class="por"><div class="an"><h1>se empieza<br>por uno.</h1><p class="ba">Carros a escala de colección, de tiendas y coleccionistas verificados en Venezuela.</p><div class="ac"><a class="b az" href="#/catalogo">Ver catálogo</a><a class="li" href="#/vender">Vender una pieza</a></div>' +
-    '<picture><source media="(max-width:1059px)" srcset="' + IMG + 'portada-m.webp" width="1240" height="837"><source media="(max-width:1600px) and (max-resolution:1.4dppx)" srcset="' + IMG + 'portada-1600.webp"><img src="' + IMG + 'portada.webp" width="2880" height="1640" alt="Un Porsche 911 blanco a escala dentro de una vitrina de acrílico sobre pedestal negro" fetchpriority="high"></picture>' +
+    '<div class="esc"><picture><source media="(max-width:1059px)" srcset="' + IMG + 'portada-m.webp" width="1240" height="837"><source media="(max-width:1600px) and (max-resolution:1.4dppx)" srcset="' + IMG + 'portada-1600.webp"><img src="' + IMG + 'portada.webp" width="2880" height="1640" alt="Un Porsche 911 blanco a escala dentro de una vitrina de acrílico sobre pedestal negro" fetchpriority="high"></picture></div>' +
     (vp ? '<div class="pie"><a class="enp" href="#/pieza/' + esc(vp.id) + '"><span class="g">' + esc(vi.nota || 'La pieza de hoy') + '</span><b>' + esc(vp.name) + ', ' + usd(vp.price_usd) + '</b></a></div>' : '') + '</div></section>' +
     '<section class="sec"><div class="an"><div class="cb"><h2>recién llegadas.</h2>' + (l.length ? '<a class="li" href="#/catalogo">Ver todas</a>' : '') + '</div>' +
     (!D.listo ? esqueleto(4) : D.err ? sinDatos() : l.length ? '<div class="her" style="margin-bottom:22px">' + ESCALAS.map(function(e){ return '<a class="fi" href="#/catalogo?escala=' + encodeURIComponent(e) + '">' + e + '</a>'; }).join('') + '<a class="fi" href="#/catalogo?ed=limitada">Edición limitada</a><a class="fi" href="#/catalogo?emp=sellado">Selladas</a><a class="fi" href="#/catalogo?max=30">Menos de $30</a></div>' + rejilla(l)
@@ -497,7 +518,7 @@ V.inicio = function(v){
     '<section class="sec"><div class="an"><div class="cb"><h2>comprar sin adivinar.</h2></div><div class="cua"><div><h3>La caja tiene nota</h3><p>Del 1 al 10, puesta por el vendedor. Lo que diga la ficha es lo que tiene que llegar.</p></div><div><h3>Vendedores con identidad</h3><p>Toda tienda y todo particular se verifica con su documento antes de publicar.</p></div><div><h3>Cada pieza se revisa</h3><p>El equipo mira fotos y datos antes de que salga al catálogo.</p></div><div><h3>Orden con código</h3><p>El pago y la factura van por Karrera Repuestos, con seguimiento.</p></div></div></div></section>' +
     '<section class="sec fin"><div class="an dos"><article class="pu o"><img src="' + IMG + 'vacia.webp" alt="Vitrina vacía" loading="lazy" width="1700" height="965"><div class="tx"><h3>hay un puesto<br>para la tuya.</h3><p>Publica gratis la pieza que ya no miras. Fotos, escala, nota de la caja y listo.</p><div class="ac"><a class="b bl" href="#/vender">Vender una pieza</a></div></div></article>' +
     '<article class="pu c"><div class="est">' + estante() + '</div><div class="tx"><h3>tu vitrina,<br>en orden.</h3><p>Anota lo que tienes, lo que pagaste y lo que te falta. Es privada.</p><div class="ac"><a class="b" href="#/vitrina">Abrir mi vitrina</a></div></div></article></div></section>';
-  trPinta();
+  trPinta(); clip();
 };
 function estante(){ var c = leer(COL).slice(0, 8), h = c.map(function(x){ var u = url(x.imagen); return u ? '<span><img src="' + esc(u) + '" alt=""></span>' : '<span>' + esc(x.escala || '') + '</span>'; }); if (!h.length) h = ['1:18', '1:43', '1:64', '1:64', '1:24', '1:64', '1:43', ''].map(function(e){ return '<span>' + e + '</span>'; }); while (h.length < 8) h.push('<span></span>'); return h.join(''); }
 V.catalogo = function(v){
