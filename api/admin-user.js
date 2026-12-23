@@ -32,6 +32,8 @@ module.exports = async (req, res) => {
   if (req.query && req.query.team) return require('../lib/team.js')(req, res);
   // Cúbica: solicitudes de proyecto desde cubica-group.vercel.app (se ven en Control → Cúbica)
   if (req.query && req.query.cubica) return require('../lib/cubica.js')(req, res);
+  // Karrera Repuestos: "Pide la pieza" cuando ninguna tienda la tiene (/api/pieza)
+  if (req.query && req.query.pieza) return require('../lib/pieza.js')(req, res);
   // RueddaCarreras · Partners: web de los Dealer Partnerships Managers y su gestión en Control
   if (req.query && req.query.partner) return require('../lib/partner.js')(req, res);
   // Vista previa al compartir (/?market=ID y /?auction=ID pedidos por WhatsApp y otros bots, ver vercel.json)

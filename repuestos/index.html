@@ -807,8 +807,8 @@ button.kb,a.kb{display:inline-flex;align-items:center;justify-content:center;min
 .sc-head{align-items:center;gap:8px}.sc-head h1,.sc-title,#resTitle{font-size:clamp(34px,8vw,64px)!important;line-height:.95;letter-spacing:-.055em;font-weight:700;font-family:var(--body);text-transform:lowercase}
 .sc-title{margin:0 0 22px}
 .res-count{color:var(--mute);margin:0 0 14px}
-.krc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:#000;color:#fff;border-radius:10px;padding:13px 18px;margin:0 0 18px;font-size:15px;letter-spacing:-.02em}
-.krc button{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.krc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:0;margin:0 0 18px;font-size:15px;letter-spacing:-.02em}
+.krc button{color:#000;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .facet h4{font:700 15px var(--body);letter-spacing:-.025em;text-transform:none;color:#000}
 .fchip{background:var(--soft);border:0;border-radius:8px;font-weight:500;letter-spacing:-.02em}.fchip.on{background:#000}
 .fchip .fcount{background:none;color:var(--mute);padding:0}.fchip.on .fcount{background:none;color:#b9babb}
@@ -995,15 +995,20 @@ body:has(#v-home.on) .rr-bot:not(.open){display:none}
 /* pieza que no aparece: mapa de puntos que se vuelve globo */
 #resGrid:has(.kno){display:block}
 .kno{display:flex;flex-direction:column;gap:14px;padding:0 0 24px}
-.kno-m{width:min(74vw,36svh,400px);margin:-26px auto 0}.kno-m canvas{display:block;width:100%;aspect-ratio:1}
-.kno-t{display:flex;flex-direction:column;gap:16px}
-.kno-p{transition:opacity .7s ease}.kno-p h2{margin:0;font-family:var(--disp);font-size:clamp(27px,3.5vw,50px);line-height:1;letter-spacing:-.055em;font-weight:700}
-.kno-p p{margin:7px 0 0;font-size:15px;line-height:1.4;color:var(--mute);max-width:44ch}
-.kno[data-fase="0"] .kno-p,.kno[data-fase="1"] .kno-p:nth-child(2),.kno[data-fase="2"] .kno-p:nth-child(1){opacity:.38}
-.kno-b{display:flex;gap:8px;margin-top:2px}.kno-b button{flex:1;margin:0;width:auto;min-height:54px}@media (max-width:899px){body:has(#v-resultados.on .kno) .rr-bot:not(.open){display:none}}
+.kno-m{width:min(70vw,31svh,400px);margin:-20px auto 0}.kno-m canvas{display:block;width:100%;aspect-ratio:1}
+.kno-t{display:flex;flex-direction:column}
+.kno h2{margin:0;font-family:var(--disp);font-size:clamp(33px,3.7vw,54px);line-height:1;letter-spacing:-.055em;font-weight:700}.kno h2 span{display:block;transition:color .7s ease}
+.kno[data-fase="0"] h2 span:nth-child(2),.kno[data-fase="1"] h2 span:nth-child(2),.kno[data-fase="2"] h2 span:nth-child(1),.kno[data-fase="3"] h2 span:nth-child(1){color:#a3a4a1}
+.kno-p{text-wrap:balance;margin:12px 0 20px;font-size:16px;line-height:1.4;color:var(--mute)}
+.kpi{display:grid;gap:12px}.kno .kpi{grid-template-columns:1fr 1fr}.kno .kpi .field:nth-of-type(3),.kno .kpi .primary{grid-column:1/-1}.kpi .field{margin:0;min-width:0}.kpi .field label{font-size:13.5px;letter-spacing:-.02em}.kpi .inp{width:100%;height:54px;background:var(--soft);border:0;border-radius:8px;font-size:16px}
+.kpi .primary{margin:0;width:100%;min-height:54px}.kpi .primary:disabled{opacity:.6}
+.kpi-ok{background:var(--soft);border-radius:12px;padding:24px;outline:0}.kpi-ok h3{margin:0 0 6px;font-family:var(--disp);font-size:30px;line-height:1;letter-spacing:-.055em}.kpi-ok p{margin:0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.kno-f{align-self:flex-start;margin-top:14px;padding:8px 0;background:none;border:0;font:inherit;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#v-resultados:has(.kno) #kResCar,#v-resultados:has(.kno) .facet-active:has(.apill:only-child),body:has(#v-resultados.on .kno) .kcm{display:none}
+@media (max-width:899px){body:has(#v-resultados.on .kno) .rr-bot:not(.open){display:none}}
 @media (min-width:900px){
 #v-resultados:has(.kno) #resGrid,#v-resultados:has(.kno) #resFacets{grid-column:1/-1;grid-row:auto;position:static;max-height:none}#v-resultados:has(.kno) #resCount{display:none}
-.kno{flex-direction:row-reverse;align-items:center;gap:60px;padding:0 0 20px}.kno-m{flex:0 0 min(48%,560px,58vh);width:auto;margin:-24px 0 0}.kno-t{flex:1;gap:34px}.kno-p p{margin-top:10px;font-size:17px}.kno-b{margin-top:4px}.kno-b button{flex:0 0 220px}
+.kno{flex-direction:row-reverse;align-items:center;gap:60px;padding:0 0 20px}.kno-m{flex:0 0 min(46%,560px,62vh);width:auto;margin:-24px 0 0}.kno-t{flex:1;min-width:0;max-width:640px;margin-right:auto}.kno-p{font-size:17px}
 }
 </style>
 <!-- EL BOTÓN ROJO (Karrera) --><script>try{(function(){var q=/[?&]brand=(karrera|ruedda)\b/.exec(location.search);if(q)sessionStorage.setItem('rd_brand_force',q[1]);var f=sessionStorage.getItem('rd_brand_force');window.__RD_KARRERA_FIJO=1;if(f!=='ruedda'){window.__RD_KARRERA=1;document.documentElement.classList.add('rd-karrera');document.write('<script src="/skins/karrera.js?v=7"><\/script>');}})()}catch(e){}</script><script src="/skins/karrera.js?v=7" defer></script></head>
@@ -5248,32 +5253,11 @@ function requestService(kind, titulo){
    se las manda por WhatsApp cuando esta lista.
    --------------------------------------------------------------------------- */
 function openImportRequest(query){
-  openSheet('<h2>Pide la pieza</h2>' +
-    '<p class="lead">Cuéntanos qué pieza buscas. La buscamos en sitios internacionales y te cotizamos con el costo de importación incluido.</p>' +
-    field('iq_q','Número de parte o descripción','ej. Bujías NGK ILZKR7B','maxlength="120" value="' + esc(query || '') + '"') +
-    field('iq_notes','Detalles (marca, modelo, año)','opcional','maxlength="200"') +
-    field('iq_wa','WhatsApp','04141234567','maxlength="15" inputmode="numeric"') +
-    honeypot() + '<button class="primary" id="iq_go">Solicitar</button>');
-
-  var t0 = Date.now();
-  $('#iq_go').onclick = function(){
-    clearErrors();
-    if (!hpClean()) return;
-    if (Date.now() - t0 < 800) return toast('Un momento, revisa los datos.');
-    var q = cleanText($('#iq_q').value, 120);
-    var wa = onlyDigits($('#iq_wa').value, 15);
-    if (q.length < 2) return fieldError('iq_q','Escribe la pieza que buscas.');
-    if (!isPhoneVE(wa)) return fieldError('iq_wa','El WhatsApp lleva de 10 a 15 dígitos.');
-
-    var btn = this; btn.disabled = true;
-    API.requestImportSearch({ part_query: q, notes: cleanText($('#iq_notes').value, 200), phone: wa })
-      .then(function(){
-        closeSheet(); toast('Listo. Te escribimos por WhatsApp con la cotización.');
-      }).catch(function(err){
-        btn.disabled = false;
-        fieldError('iq_q', err.message || 'No se pudo enviar la solicitud.');
-      });
-  };
+  var ya = $('.kno .kpi');
+  if (ya && $('#v-resultados').classList.contains('on')) { closeSheet(); if (query) $('#iq_q').value = query; $('#iq_mail').focus(); return; }
+  if (ya) $('#resGrid').innerHTML = '';
+  openSheet('<h2>Pide la pieza</h2><p class="lead">La buscamos en toda Venezuela. Si no está aquí, te la traemos.</p>' + krPide(query));
+  krPideListo($('#sheetBody'));
 }
 
 /* ---------- 10. RENDER: RESULTADOS ---------- */
@@ -5448,13 +5432,11 @@ function renderResults(arg){
           ? '<button class="secondary" id="resMore" style="grid-column:1/-1;max-width:280px;margin:18px auto 0">Ver más repuestos</button>'
           : '')
       : krNoEsta(f);
-    if (!list.length) krNoEstaAnima();
+    if (!list.length) { krNoEstaAnima(); krPideListo($('.kno')); }
 
     var rr = $('#resReset');
     if (rr) rr.onclick = function(){ go('#/resultados'); };
 
-    var world = $('#resWorld');
-    if (world) world.onclick = function(){ openImportRequest(f.q || ''); };
 
     var more = $('#resMore');
     if (more) more.onclick = function(){
@@ -7666,12 +7648,12 @@ var AD_PANELS = {
     API.listImportRequests().then(function(list){
       $('#adBody').innerHTML =
         '<p class="ad-count">' + list.length + ' solicitud(es)</p>' +
-        '<p class="ad-note">Busca la pieza en sitios internacionales (eBay, AliExpress, RockAuto, etc.) — nunca en sitios venezolanos. Pon el precio real que conseguiste y el estimado de importacion (flete + aduana), y contacta al comprador por WhatsApp con la cotización.</p>' +
+        '<p class="ad-note">Busca la pieza en sitios internacionales (eBay, AliExpress, RockAuto, etc.) — nunca en sitios venezolanos. Pon el precio real que conseguiste y el estimado de importacion (flete + aduana), y manda la cotización al correo del comprador en menos de 24 horas.</p>' +
         adTable([{h:'Fecha'},{h:'Pieza'},{h:'Contacto'},{h:'Estado'},{h:'Cotizacion'},{h:'Acciones',r:1}],
           list.map(function(r){
             return '<tr><td class="mono dim">' + fecha(r.created_at) + '</td>' +
               '<td><b>' + esc(r.part_query) + '</b>' + (r.notes ? '<br><span class="dim">' + esc(r.notes) + '</span>' : '') + '</td>' +
-              '<td class="mono">' + esc(r.guest_phone || '—') + '</td>' +
+              '<td class="mono">' + esc(r.guest_phone || krCorreo(r) || '—') + '</td>' +
               '<td>' + '<span class="badge-st st-' + esc(r.status) + '">' + esc(IMP_LABEL[r.status] || r.status) + '</span></td>' +
               '<td class="mono">' + (r.world_price_usd != null ? '$' + money(r.world_price_usd) + ' → $' + money(r.import_estimate_usd) : '—') + '</td>' +
               '<td class="r nowrap">' +
@@ -7682,6 +7664,7 @@ var AD_PANELS = {
                       ? 'Hola, encontramos "' + r.part_query + '" en el exterior. Precio: $' + money(r.world_price_usd) + ', con importacion sale en $' + money(r.import_estimate_usd) + '. ¿Te interesa?'
                       : 'Hola, seguimos buscando "' + r.part_query + '" para ti.'
                   ) + '">WhatsApp</a>' : '') +
+                (krCorreo(r) ? '<a class="ad-mini" href="mailto:' + esc(krCorreo(r)) + '?subject=' + encodeURIComponent('Tu cotización: ' + r.part_query) + '&body=' + encodeURIComponent(r.status === 'quoted' ? 'Hola, conseguimos "' + r.part_query + '". Puesta en Venezuela sale en $' + money(r.import_estimate_usd) + '. ¿Te la pedimos?' : 'Hola, seguimos buscando "' + r.part_query + '" para ti.') + '">Correo</a>' : '') +
                 (r.status !== 'closed' ? adBtn('Cerrar','data-adimpclose="' + esc(r.id) + '"') : '') +
               '</td></tr>';
           }));
@@ -10123,6 +10106,7 @@ function krPaintCar(){
   }
 }
 function krBcv(){ var r = botRate(), el = $('#kBcv'); if (el && r) el.textContent = 'BCV ' + r; }
+function krCorreo(r){ return ((r.notes || '').match(/Correo: ([^\s·]+@[^\s·]+)/) || [])[1] || ''; }
 function krResCar(f){
   var el = $('#kResCar'), c = myCar(); if (!el) return;
   var on = c && f.year === String(c.year);
@@ -10217,9 +10201,41 @@ var KNO = { tierra: 'AAAAAICQEJICAkLICQgYIQMgYAAMDJEjM3NkZ83MtL38Fvf6ztNee/v/f+3
 function krNoEsta(f){
   var filtros = Object.keys(f).filter(function(k){ return k !== 'q'; }).length;
   return '<section class="kno" data-fase="0"><div class="kno-m"><canvas role="img" aria-label="Mapa de Venezuela en puntos que se convierte en el globo terráqueo"></canvas></div><div class="kno-t">' +
-    '<div class="kno-p"><h2>no está en Venezuela.</h2><p>Ninguna tienda ' + (f.q ? 'tiene “' + esc(f.q) + '”' : 'la tiene') + (filtros ? ' con esos filtros.' : ' en este momento.') + '</p></div>' +
-    '<div class="kno-p"><h2>la buscamos en el mundo.</h2><p>Revisamos sitios internacionales y te cotizamos por WhatsApp, con el costo de importación incluido.</p></div>' +
-    '<div class="kno-b"><button class="primary" id="resWorld">Pide la pieza</button>' + (Object.keys(f).length > 1 ? '<button class="secondary" id="resReset">Quitar filtros</button>' : '') + '</div></div></section>';
+    '<h2><span>no la tenemos.</span> <span>te la conseguimos.</span></h2><p class="kno-p">La buscamos en toda Venezuela. Si no está aquí, te la traemos.</p>' +
+    krPide(f.q) + (filtros ? '<button class="kno-f" id="resReset">Quitar filtros y ver más piezas</button>' : '') + '</div></section>';
+}
+/* pedir una pieza: el mismo formulario aquí y en la hoja que abre la portada */
+function krPide(q){
+  var c = myCar(), mail = (STATE.session && STATE.session.email) || '';
+  return '<form class="kpi" novalidate>' + field('iq_q', 'Pieza o número de parte', 'ej. Bujías NGK ILZKR7B', 'maxlength="120" value="' + esc(q || '') + '"') +
+    field('iq_car', 'Tu carro', 'Marca, modelo y año', 'maxlength="80" value="' + esc(c ? carLabel(c) : '') + '"') +
+    field('iq_mail', '¿A qué correo te cotizamos en menos de 24 horas?', 'tu@correo.com', 'type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" value="' + esc(mail) + '"') +
+    honeypot() + '<button class="primary" type="submit" id="iq_go">Pide la pieza</button></form>';
+}
+function krPideListo(caja){
+  var fo = caja && caja.querySelector('.kpi'); if (!fo) return;
+  var t0 = Date.now();
+  fo.oninput = function(e){ var c = e.target.closest('.field.bad'); if (c) { c.classList.remove('bad'); c.querySelector('.err').classList.remove('on'); } };
+  fo.onsubmit = function(e){
+    e.preventDefault(); clearErrors(); if (!hpClean()) return;
+    var q = cleanText($('#iq_q').value, 120), car = cleanText($('#iq_car').value, 80), mail = $('#iq_mail').value.trim(), b = $('#iq_go');
+    var mal = function(id, m){ fieldError(id, m); $('#' + id).focus(); };
+    if (q.length < 2) return mal('iq_q', 'Escribe la pieza que buscas.');
+    if (!isEmail(mail)) return mal('iq_mail', 'Revisa el correo, ahí te llega la cotización.');
+    if (Date.now() - t0 < 800) return toast('Un momento, revisa los datos.');
+    b.disabled = true; b.textContent = 'Enviando…';
+    var ctl = new AbortController(), tope = setTimeout(function(){ ctl.abort(); }, 20000);
+    (window.KR_DEMO && KR_DEMO.prueba ? API.requestImportSearch({ part_query: q, notes: 'Correo: ' + mail + (car ? ' · Carro: ' + car : ''), phone: null }) :
+      fetch('/api/pieza', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pieza: q, carro: car, correo: mail }), signal: ctl.signal }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){ if (!r.ok || !d.ok) { var x = new Error(d.error || ''); x.nuestro = !!d.error; throw x; } });
+      })).then(function(){
+        fo.outerHTML = '<div class="kpi-ok" role="status" tabindex="-1"><h3>listo.</h3><p>La cotización de <b>' + esc(q) + '</b> te llega a <b>' + esc(mail) + '</b> en menos de 24 horas.</p></div>';
+        var ok = caja.querySelector('.kpi-ok'); if (ok) { ok.focus({ preventScroll: true }); ok.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+      }).catch(function(err){
+        b.disabled = false; b.textContent = 'Pide la pieza';
+        fieldError('iq_mail', err.nuestro ? err.message : 'No se pudo enviar. Revisa tu conexión e intenta otra vez.');
+      }).then(function(){ clearTimeout(tope); });
+  };
 }
 function krNoEstaAnima(){
   var caja = $('.kno'); if (!caja) return;
@@ -10265,10 +10281,12 @@ function krNoEstaAnima(){
     if (onda && !quieto) { x.strokeStyle = 'rgba(0,0,0,' + (.35 * (1 - onda)).toFixed(3) + ')'; x.lineWidth = S * .0022; x.beginPath(); x.arc(mx, my, S * (.012 + onda * (t < MAPA ? .5 : .05)), 0, 6.2832); x.stroke(); }
     x.fillStyle = '#fff'; x.beginPath(); x.arc(mx, my, S * .0165 * su(t / .3), 0, 6.2832); x.fill(); x.fillStyle = '#000'; x.beginPath(); x.arc(mx, my, S * .0105 * su(t / .3), 0, 6.2832); x.fill();
     if (t > FIN || quieto) for (var k = 0; k < 2; k++) {
-      var z = quieto ? 1 + k : tras / 1.9 + k * .5, u = quieto ? .7 : z % 1, l = RUTAS[(Math.floor(z) * 2 + k) % RUTAS.length], cab = io(Math.min(1, u * 1.35)) * 48, cola = io(Math.max(0, u * 1.35 - .35)) * 48, ant = null;
+      var z = quieto ? 1 + k : tras / 1.9 + k * .5, u = quieto ? .7 : z % 1, l = RUTAS[(Math.floor(z) * 2 + k) % RUTAS.length], cab = io(Math.min(1, u * 1.35)) * 48, cola = io(Math.max(0, u * 1.35 - .35)) * 48;
       if (z < k * .5 + .02 && k) continue;
-      x.lineCap = 'round'; x.lineWidth = S * .0042;
-      for (var j = Math.ceil(cola); j <= cab; j++) { var q = pr(l[j], L), ve = q[2] > 0 || Math.hypot(q[0], q[1]) > 1; if (ant && ve) { x.strokeStyle = 'rgba(0,0,0,' + (.15 + .85 * (j - cola) / Math.max(1, cab - cola)).toFixed(2) + ')'; x.beginPath(); x.moveTo(ant[0], ant[1]); x.lineTo(q[0] * RG * S, q[1] * RG * S); x.stroke(); } ant = ve ? [q[0] * RG * S, q[1] * RG * S] : null; }
+      /* la pieza viaja como puntos, en el mismo idioma del mapa */
+      var pz = [];
+      for (var j = 0; j < 7; j++) { var w = cab - j * 2.6; if (w < 0 || w < cola) break; var i0 = Math.min(47, w | 0), h = w - i0, A = l[i0], C = l[i0 + 1], q = pr([A[0] + (C[0] - A[0]) * h, A[1] + (C[1] - A[1]) * h, A[2] + (C[2] - A[2]) * h], L); if (q[2] > 0 || Math.hypot(q[0], q[1]) > 1) pz.push([q[0] * RG * S, q[1] * RG * S, S * (.0074 - j * .0009)]); }
+      x.fillStyle = '#fff'; x.beginPath(); pz.forEach(function(p){ x.moveTo(p[0] + p[2] * 1.7, p[1]); x.arc(p[0], p[1], p[2] * 1.7, 0, 6.2832); }); x.fill(); puntos(pz, 1);
     }
   }
   var t = 0, ult = 0, id = 0, seVe = true;
