@@ -15,6 +15,17 @@ var qs = new URLSearchParams(location.search);
 if (qs.has('demo')) { if (qs.get('demo') === '0') { [K, KA, KP, KC].forEach(LS.del); } else LS.set(KP, '1'); }
 var PRUEBA = LS.get(KP) === '1';
 
+/* ---------- fotos: AVIF en dos tamaños; el WebP queda para navegadores viejos ----------
+   nombre: [huella de la miniatura (640), huella de la grande (1440), 14 px de anticipo] */
+var FM = {"accesorios-1":["38271e2d","b00d55a2","UklGRnwAAABXRUJQVlA4IHAAAABwAgCdASoOAA4AA4BaJZgCdAYsZwe3pAE4StUYAP7oqM2Tlf02ZeOL4g05dnUQmnaF2cHcQ53NdrVHS93hM0mbNaQYD7vPXsrRL6W+NMMmRWw+2ZxHMyMnFSt9YhMmfAhNQzrNQnATJSbU5kh2wAAA"],"accesorios-2":["8b98c99b","9981fa20","UklGRmIAAABXRUJQVlA4IFYAAACwAgCdASoOAA4AA4BaJaQAD4cOABpbOnHEvzuYmgAA/vcRYvT0cZIFFDv36PeFAMv07C+nzKUzgIn7A7Q6SD69Wg6D5ovVP1LG1K0o+SAAaxTJZKcAAA=="],"aceites-1":["ac70b6a1","badfea6f","UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoOAA4AA4BaJZwAAlyrq4iQAP73ERSGyUdwNKRSM6MFqjXNogyzwbMMlVbJFOoULZu3yMGtdDeaqfwjIGrp85Y9js8CbGHw9ftEcAAA"],"aceites-2":["2ac2cb4f","cb347ae9","UklGRoIAAABXRUJQVlA4IHYAAABwAgCdASoOAA4AA4BaJbACdAYrnqc33Qg0HmoAAP73D/Mq3cYOyX3tkt46n2Jee60Olp81r1n2hLjIBKjAZMGTrQSwaTZJd+GA2XVciRQgmHYdC/JfQYoXLQ6lxXhwttxPEL86tZQpvvVXqlakxfmh50LOwAAA"],"baterias-1":["07150c60","fee8f5bb","UklGRn4AAABXRUJQVlA4IHIAAAAwAgCdASoOAA4AA4BaJbACdAYvXvOZ2dFQgAD+8nL1flwdev12VDNok+JewNJsM73i2Mdokecy1XZG/hWcXpLvrnPbUxet/c0Xd6bv63YzUyMikaKAeAfDf+GVugF8lJtNRTzfkvHXQOWvPI2nVesAAAA="],"baterias-1b":["f4c7f09b","2318e55d","UklGRoAAAABXRUJQVlA4IHQAAAAwAgCdASoOAA4AA4BaJbACdAD8v7TaxzfIcAD+Tj02sqzarqiGR5pEf2IWaJ9pvFxusonPBMSEtCZYRh5XVIZCOrigY/eLqVU6eGe7rTzZIInk/ZugBDcDnf6BxojODx3dVWg32Y8pnKBzPe8ipCbbngAAAA=="],"baterias-2":["3ae99e3f","c11efa98","UklGRngAAABXRUJQVlA4IGwAAADwAQCdASoOAA4AA4BaJYgCsAEMsPBKhWAA/vCvwuda3lDE4AhDayf79jcfLfmn3/ZaNWlmTLJj36neKVE6k2hRvN0VzLPagnq0Mx9FDyPoBzMxgJ7fZfxamWkAInAQjWOOkj+6AAZ0ojIAAAA="],"cauchos-1":["2d0190ef","d8dc8dd2","UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoOAA4AA4BaJZQCdADF5MloAAD+7PrjwgR1uETTjMWTaZu4QfxbUicM1dGIphHlaPxoAA=="],"cauchos-2":["5b4d1b94","e900c859","UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoOAA4AA4BaJZwAAqseBtcEhFAA/vKzQq3zRAJg1HWgpOsvLVEPrrxVktSbxB0JslxnQXCAAAA="],"distribucion-1":["79d7d490","c6885b64","UklGRnwAAABXRUJQVlA4IHAAAAAQAgCdASoOAA4AA4BaJQBOgMWMtEoAepugAP3vtBxB/6mhObRavVtcm4RI2j7IzQPq36ZeFWh6FeFBsBpIryRemuMyUrZt10becCdbXMKUOmei7MLQB3LbzbaLLelYNYKPej9aDT9GcbgVpD6paXgA"],"distribucion-1b":["2bdc7a7a","597c8cf9","UklGRnYAAABXRUJQVlA4IGoAAABwAgCdASoOAA4AA4BaJYwCdAYvX22zWRDSwgJQAP5NMKxCSrHxCWLNh0upTZAmlb3pmDo+SXPymZ8jph/dgFTuWA/OSwooLYNnCGCFGThd3VvIpyLqpyXz9O6NtTQ3v0qjpBtCBPCokAAA"],"distribucion-2":["66291027","bd3425d0","UklGRmwAAABXRUJQVlA4IGAAAADQAQCdASoOAA4AA4BaJZQC7AYwnYUevAD+6VW77iFH0bWVHobUCe7iJNQRh9AC9f8oLmToXMovITSkfHF41wmEdT20RkzACgVQqUlSZHuFn95Zuomh2hs2rPMtPjcAAAA="],"embrague-1":["54e3c2fd","305cc2f8","UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoOAA4AA4BaJZwATgAJQwc/RbWaoAD+9UnDbyBXin3cSc8Nd2bHpmDYaRuMf0PA38TlTPp53gvvhfVeldpklTcr0amgth5NlyZhV0xxO73zwgAA"],"embrague-2":["b8f6480f","49a05c54","UklGRmgAAABXRUJQVlA4IFwAAACwAQCdASoOAA4AA4BaJYwC7AEfK0XAAP6hcqv3ysNysyu/Tb0sT8q625uIhfPj67b9/2oWuSWnK67+JoUTpsbffZhjzdxL3K11mhVwdw/XN1fu7Z7sJteTsdQAAA=="],"encendido-1":["6f7ceca1","9c6ec3ac","UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoOAA4AA4BaJaQAAlwwJDrggAD+9xFi5pfbDp2+MJHX8jTLfLGU2rtzvgggTFdgAAA="],"encendido-1b":["dfe34526","2cbc998d","UklGRl4AAABXRUJQVlA4IFIAAACQAQCdASoOAA4AA4BaJaQAASXkIAAA/vcPTh7zNP9oCgT94+sAhVy9yKv6xDeJN4quGOJ8lMNhSIfrwl55Hb9Y9+1HC2ipYoLObgklGlQAAAAA"],"encendido-2":["afa88daa","b4314b7e","UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoOAA4AA4BaJZwAAvzFfhvgAADJIp/YrpSHt8PqGb9jq3pFbCnMilVSR2wdgBi7Xo7vElyDPqCCJM110Vgc9Sg1vTw9zPwDAyMUrMTEfXmgAA=="],"filtros-1":["a1259ff0","31980e46","UklGRnYAAABXRUJQVlA4IGoAAABQAgCdASoOAA4AA4BaJQBYdsWg4T/aV/lBA5gA/vJy9ZFocxkyK2m3Dz4rysOr6nlaqOwy/0APGRnYCUsS7CY0bmbZVQ8BzsOA0ZLQUewr1UjA6hqaNBMYguO3nzZfrIiHe7nubwACC4AA"],"filtros-2":["5d9f2c27","25cf2dd2","UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoOAA4AA4BaJZQAAtrIUgAA/vcHqThi+eqye0xkGw444uk93VEgWO2BRU94QdKI0cYgTb4CupeOtR37XmjvArRK0XaARIAA"],"frenos-1":["3a535103","384f5e82","UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoOAA4AA4BaJaQAAvgstX4r9/AAAP71ScPbSlY/N5y0QfmvgoVyKXHWmY9dsT4c4hLVT1GhuvfUWnqVGU1dzCgUo27LDAI8VtHldejCuzAI5dQqAAA="],"frenos-2":["4727b585","d58f2f4a","UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoOAA4AA4BaJZwAD45MmrE2NPwAAP72RrUP5qQsflN/2eymnfg5mONLfO0SwSV6ir2tr8LBtKo/tYOLwf9YODT93i86O2RNBGPjQ08FfPEaxVVr8m9ds0pAAAA="],"iluminacion-1":["8ff8bd58","2ab189b5","UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoOAA4AA4BaJZQAD4TwhJsaIuUAAP73CJnbDFem/VPBkviNOeKKm08x+xaknTU6Ay5V9XUDtJW7jJTZ05LiahaZJZWz/xafS/FHn3DCdxdAAA=="],"iluminacion-2":["f1f1e53b","33a3ff5d","UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoOAA4AA4BaJaQAAubQ8YWJzgAA/vcEsDrPNVGAMcou65Y0G6iFKRWbv6csUmtpHiumet0a69cX5Xk1eywAAA=="],"motor-1":["16f727b5","ea6b5d92","UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoOAA4AA4BaJZwAD4wQb1czmAf+VeAA/vcFGFmr7Po1i4Z61dy7UvAwjX6iVnVH8zyksygkqO5DgyAu1KpB7Uo3hKLT+fz0j2x/AAAA"],"motor-2":["0c2b87af","bac6c1c6","UklGRngAAABXRUJQVlA4IGwAAAAQAgCdASoOAA4AA4BaJYwAD4uwf4KAc5ewAMr4IPdPIXDENswVbe3CNo9mGjP01BHWEMpaV3Ku98Z61ZNnQKQaKdNJ3WZdcYFfI4iqzP7rRaBKi/hcoYFj985JfDdMioxnPg1QCd2Q7rloAAA="],"rodamientos-1":["b087c3fe","1285a286","UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoOAA4AA4BaJaQAAucPs6u9dwAA/vcEs/lJ0rV+uGMxF0QwvgjDy+nuTmg4OqAF957AAAAA"],"rodamientos-2":["3b2b4b0c","ee5ab44d","UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoOAA4AA4BaJaQAD5CQWstqm2QAAP71SdxtkSD8uZgYMxj3H6fNIveum4XVWUF3cjyRLVDxw4xpvUI2pRiXBoZLk+s6daEwrGbgH5OI+uJJv7XPzkNA3ZJEWbC8Vxo1AAAAAA=="],"suspension-1":["018493f5","60fbe746","UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoOAA4AA4BaJQAB8P4HkjITEOfSwAD+zvVsSIQ+9dacBsrZSUW0IIFEkqSiX3kenXi0DPKmoYqa0nUzxGWuiXzzLFzasHD90fHZhXyR3QqSnerdUD7IWwRLggAAAA=="],"suspension-1b":["67ee6fc2","9a74c1c8","UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoOAA4AA4BaJYwAAugz0EsXJ8AA/rydvNxKzzbi1X691LcpgIJpySyGBI+zfk9GGLmPQ2QcQfRPNPCgeWb+XJAijSOZq+TFyN6RfDWwRwN6o8oTy6IYAA=="],"suspension-2":["526caa1e","c49ad82c","UklGRogAAABXRUJQVlA4IHwAAAAQAgCdASoOAA4AA4BaJagAD4ovGfbYjYJgAP7p+f8vXuzANSLR7V5HaJIxTwwsIqdlOH9kTLXtySehL56IrGgAy8HsyV1uw86YyQKjlGEPfRdLvMc+eeALORupeiG9i82EpXZSiH6vOEvP6anpbQG59nqEutaeDMC2FAAA"]}, AVIF = LS.get('kr_avif') === '1';
+var sabe = AVIF ? Promise.resolve() : new Promise(function(ok){ var i = new Image(); i.onload = function(){ if (i.width === 1) { AVIF = true; LS.set('kr_avif', '1'); } ok(); }; i.onerror = ok; setTimeout(ok, 400);
+  i.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAAGiAhoNCAyEx2Hh4Wd3HHHAsAAAJA1jjx9IcA='; });
+function nombre(u){ var m = /\/repuestos\/demo\/([\w-]+)\.(?:webp|[mg]\.\w+\.avif)$/.exec(u || ''); return m && FM[m[1]] ? m[1] : null; }
+function foto(u, z){ var n = nombre(u); return n && AVIF ? F + n + '.' + z + '.' + FM[n][z === 'g' ? 1 : 0] + '.avif' : u; }
+function sirve(o){ return AVIF && o ? JSON.parse(JSON.stringify(o).replace(/\/repuestos\/demo\/[\w-]+\.webp/g, function(u){ return foto(u, 'm'); })) : o; }
+var YA = {}, VIVAS = [];
+function trae(u, pri){ return YA[u] || (YA[u] = new Promise(function(ok){ var i = new Image(); VIVAS.push(i); i.fetchPriority = pri || 'low'; i.onerror = ok; i.onload = function(){ i.decode().then(ok, ok); }; i.src = u; })); }
+
 /* ---------- semilla ---------- */
 var ST1 = 'dm-guaicamacuto', ST2 = 'dm-cabriales', WA = '584241399589';
 /* [id, tienda, categoría, nombre, marca, n.º de parte, precio, stock, orígenes, modelo, medida, desde, hasta, condición, recomendada, fotos] */
@@ -423,7 +434,7 @@ function contesta(m){
 
 /* ---------- tiempo real local ---------- */
 var CAN = [];
-function avisa(ev, tab, nuevo){ CAN.forEach(function(c){ if (c.vivo) c.h.forEach(function(h){ var f = /^(\w+)=eq\.(.*)$/.exec(h.f.filter || ''); if (h.f.event === ev && h.f.table === tab && (!f || String(nuevo[f[1]]) === f[2])) h.cb({ new: copia(nuevo) }); }); }); }
+function avisa(ev, tab, nuevo){ CAN.forEach(function(c){ if (c.vivo) c.h.forEach(function(h){ var f = /^(\w+)=eq\.(.*)$/.exec(h.f.filter || ''); if (h.f.event === ev && h.f.table === tab && (!f || String(nuevo[f[1]]) === f[2])) h.cb({ new: sirve(copia(nuevo)) }); }); }); }
 window.addEventListener('storage', function(e){
   if (e.key !== K || !D || !e.newValue) return;
   var a = D; lee();
@@ -436,12 +447,12 @@ var FOTOS = {};
 function achica(blob){ return new Promise(function(ok, no){
   var fr = new FileReader(), i = new Image(); fr.onerror = function(){ no(new Error('No pudimos leer la foto.')); }; fr.onload = function(){ i.src = fr.result; }; fr.readAsDataURL(blob); i.onerror = function(){ no(new Error('Esa foto no se pudo abrir.')); };
   i.onload = function(){ var k = Math.min(1, 640 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k)); var x = c.getContext('2d'); x.fillStyle = '#f3f3f1'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .78)); }; }); }
-function cambiaFotos(o){ return JSON.parse(JSON.stringify(o), function(k, v){ var m = typeof v === 'string' && /\/object\/public\/(.+?)(\?|$)/.exec(v); return m && FOTOS[decodeURIComponent(m[1])] || v; }); }
+function cambiaFotos(o){ return JSON.parse(JSON.stringify(o), function(k, v){ if (typeof v === 'string' && nombre(v)) return F + nombre(v) + '.webp'; var m = typeof v === 'string' && /\/object\/public\/(.+?)(\?|$)/.exec(v); return m && FOTOS[decodeURIComponent(m[1])] || v; }); }
 var red = window.fetch.bind(window);
 async function puerta(entra, ini){
   var q = new Request(entra, ini), u = new URL(q.url);
   if (!/\.supabase\.co$/.test(u.hostname)) return red(entra, ini);
-  lee();
+  await sabe; lee();
   var h = q.headers, met = q.method, yo = quien(h), r = u.pathname, cuerpo = null, m;
   try {
     if (r.indexOf('/auth/v1/') === 0) {
@@ -467,9 +478,11 @@ async function puerta(entra, ini){
     if (m.indexOf('rpc/') === 0) {
       var f = FN[m.slice(4)], s = f ? f(cuerpo || {}, yo) : [];
       if (!/^(search_products|facet_counts|public_config|live_stats|top_searches|product_activity|find_invoice_public|ensure_member)$/.test(m.slice(4))) graba();
-      return R(copia(s === undefined ? null : s));
+      return R(sirve(copia(s === undefined ? null : s)));
     }
-    return tabla(m, met, u.searchParams, h, cuerpo, yo);
+    var rs = tabla(m, met, u.searchParams, h, cuerpo, yo);
+    if (!rs.body || !/^(products|product_offers)$/.test(m)) return rs;
+    return R(sirve(await rs.json()), rs.status, rs.headers.has('content-range') ? { 'content-range': rs.headers.get('content-range') } : {});
   } catch (e) {
     if (!e.st) console.error('[demo]', e);
     return R({ code: e.c || 'XX000', message: e.st ? e.message : 'Algo falló en la demo. Recarga la página.', details: null, hint: null }, e.st || 500);
@@ -505,15 +518,27 @@ function ui(){
   sb.channel = function(n){ var c = { n: n, h: [], vivo: false, on: function(t, f, cb){ c.h.push({ f: f, cb: cb }); return c; }, subscribe: function(){ c.vivo = true; CAN.push(c); return c; }, unsubscribe: function(){ c.vivo = false; } }; return c; };
   sb.removeChannel = function(c){ CAN = CAN.filter(function(x){ return x !== c; }); if (c) c.vivo = false; return Promise.resolve('ok'); };
 
+  /* por adelantado: miniaturas y logos en cuanto la página está quieta, y la foto grande apenas el dedo o el mouse toca la tarjeta */
+  var con = navigator.connection || {}, ahorra = con.saveData || /2g/.test(con.effectiveType || '');
+  function adelanta(){ fetch('/repuestos/media/entrega.svg', { priority: 'low' }).catch(function(){}); sabe.then(function(){ if (AVIF) Object.keys(FM).forEach(function(n){ trae(foto(F + n + '.webp', 'm')); }); }); }
+  function quieta(){ if (!ahorra) (w.requestIdleCallback || setTimeout)(adelanta, w.requestIdleCallback ? { timeout: 1200 } : 200); }
+  if (document.readyState === 'complete') quieta(); else w.addEventListener('load', quieta);
+  ['pointerover', 'touchstart', 'focusin'].forEach(function(e){ document.addEventListener(e, function(v){
+    var c = !ahorra && v.target.closest && v.target.closest('[data-pid]'), i = c && c.querySelector('.ph img'), u = i && i.getAttribute('src'); if (u && nombre(u) && AVIF) trae(foto(u, 'g'), 'high'); }, { passive: true }); });
+
   /* si una simulación se cortó a la mitad, el carrito vuelve */
   var guardado = LS.get(KC); if (guardado != null) { LS.set('rr_cart_v1', guardado); LS.del(KC); }
 
   var card = w.productCard;
-  w.productCard = function(p){ return card(p).replace('<span class="bd">', '<span class="bd" data-demo>').replace(/(<span class="ph">[\s\S]*?)(<\/span><span class="bd" data-demo>)/, '$1<span class="dm-tag">Demo</span>$2'); };
+  w.productCard = function(p){ return card(p).replace('<span class="bd">', '<span class="bd" data-demo>').replace(/(<span class="ph">[\s\S]*?)(<\/span><span class="bd" data-demo>)/, '$1<span class="dm-tag">Demo</span>$2')
+    .replace(/<img src="([^"]+)" alt="" loading="lazy">/, function(x, u){ var n = nombre(u); return n ? '<img src="' + u + '" alt="" width="640" height="640" decoding="async" style="background:url(data:image/webp;base64,' + FM[n][2] + ') center/cover">' : x; }); };
 
   var pinta = w.paintPDP;
   w.paintPDP = function(p, s){
     pinta(p, s);
+    /* la miniatura ya está en memoria y sale al instante; la grande la reemplaza apenas baja */
+    var hero = $('#pdpHero > img'), sube = function(){ var u = hero.getAttribute('src'), g = foto(u, 'g'); if (g !== u) trae(g, 'high').then(function(){ if (hero.getAttribute('src') === u) hero.src = g; }); };
+    if (hero) { sube(); w.$$('#pdpHero [data-kimg]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(sube, 0); }); }); (p.images || []).slice(1).forEach(function(u){ trae(foto(u, 'g')); }); }
     var k = $('#pdpBody .kbuy'); if (!k) return;
     k = k.nextElementSibling && k.nextElementSibling.classList.contains('kst') ? k.nextElementSibling : k;
     k.insertAdjacentHTML('afterend', '<div class="dm-sim">' + (p.stock > 0 ? '<button type="button" id="dmSim"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 .8v10.4L11 6z"/></svg>Simular compra</button>' : '') +
@@ -658,5 +683,5 @@ async function simula(p){
 }
 
 lee();
-window.KR_DEMO = { fetch: puerta, ui: ui, storageKey: KA, prueba: PRUEBA };
+window.KR_DEMO = { foto: foto, fetch: puerta, ui: ui, storageKey: KA, prueba: PRUEBA };
 })();
