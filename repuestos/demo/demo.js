@@ -6,7 +6,7 @@
    ===================================================================== */
 (function(){
 'use strict';
-var K = 'kr_demo_v1', KA = 'kr-demo-auth', KP = 'kr_demo_prueba', KC = 'kr_demo_carrito', VER = 1;
+var K = 'kr_demo_v1', KA = 'kr-demo-auth', KP = 'kr_demo_prueba', KC = 'kr_demo_carrito', VER = 2;
 var F = '/repuestos/demo/', T0 = '2026-12-23T12:00:00.000Z';
 var LS = { get: function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
            set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
@@ -89,8 +89,7 @@ function semilla(){
   [ST1, ST2].forEach(function(s, i){
     [['pago_movil','DEMO, no pagues · 0414-000-0000 · Banco demo · J-00000000-0'],['transferencia','DEMO, no transfieras · Banco demo · 0000-0000-00'],['zelle','demo@demo.invalid'],['efectivo', i ? 'En la tienda, Valencia (demo)' : 'En la tienda, Caracas (demo)']]
       .forEach(function(m, j){ t.payment_methods.push({ id: 'dm-pm' + i + j, store_id: s, kind: m[0], details: { info: m[1] }, active: true }); });
-    [['mrw',[], '24 a 72 horas hábiles'],['zoom',[], '24 a 72 horas hábiles'],['yummy', ['Caracas'], 'Mismo día'],['personal', i ? ['Valencia'] : ['Caracas'], 'A convenir']].forEach(function(d, j){
-      if (i && d[0] === 'yummy') return;
+    [['mrw',[], '24 a 72 horas hábiles'],['zoom',[], '24 a 72 horas hábiles'],['yummy', i ? ['Valencia'] : ['Caracas'], 'Mismo día'],['personal', i ? ['Valencia'] : ['Caracas'], 'A convenir']].forEach(function(d, j){
       t.store_delivery_options.push({ id: 'dm-dl' + i + j, store_id: s, method: d[0], active: true, cities: d[1], eta_text: d[2], notes: null }); });
   });
   return { v: VER, n: 0, t: t };

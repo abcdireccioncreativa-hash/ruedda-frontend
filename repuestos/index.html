@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/repuestos/media/icono-app.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/opensauceone-700.d946f077.woff2">
-<link rel="preload" as="script" href="/repuestos/demo/demo.js?v=2412676f">
+<link rel="preload" as="script" href="/repuestos/demo/demo.js?v=ab8d192b">
 <meta name="description" content="Repuestos de carro en Venezuela. Busca por número de parte, compra sin crear cuenta y paga en dólares o bolívares a tasa BCV. Envíos a toda Venezuela.">
 <!-- CSP: en produccion mover a header HTTP y usar nonce/hash en vez de unsafe-inline -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ve.dolarapi.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'">
@@ -985,8 +985,8 @@ body.admin-mode #dfoot,body.admin-mode #dtop,body.admin-mode .hdr{display:none!i
 .inv td.r,.inv th.r{padding-left:16px;white-space:nowrap}.sheet h2+.otrack{margin-top:20px}
 
 /* entrega: el logo ocupa el lugar del nombre */
-.dl-grid{gap:8px}.dl-opt{padding:18px;border-radius:10px;align-items:center}.dl-tx{gap:4px;width:100%}.dl-tx .dl-lg{display:flex;align-items:center;gap:8px;height:30px;margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.035em}.dl-lg svg{display:block;flex:none;fill:currentColor;overflow:visible}.dl-tx small{font-size:13.5px;line-height:1.4;color:var(--mute)}.dl-tx .dl-where,.dl-tx .dl-eta{color:#000;font-weight:600}
-.dl-h .dl-lg{display:flex;align-items:center;min-height:34px}
+.dl-grid{gap:8px}.dl-opt{padding:18px;border-radius:10px;align-items:center}.dl-tx{gap:4px;width:100%}.dl-tx .dl-lg{display:flex;align-items:center;gap:7px;height:24px;margin:0 0 4px;font-size:17px;font-weight:700;letter-spacing:-.035em}.dl-lg svg{display:block;flex:none;fill:currentColor;overflow:visible}.dl-tx small{font-size:13.5px;line-height:1.4;color:var(--mute)}.dl-tx .dl-where,.dl-tx .dl-eta{color:#000;font-weight:600}
+.dl-h .dl-lg{display:flex;align-items:center;min-height:28px}
 .logomark.on-dark{filter:none;aspect-ratio:1;background-image:url(/repuestos/media/icono-app.svg)}
 </style>
 <!-- EL BOTÓN ROJO (Karrera) --><script>try{(function(){var q=/[?&]brand=(karrera|ruedda)\b/.exec(location.search);if(q)sessionStorage.setItem('rd_brand_force',q[1]);var f=sessionStorage.getItem('rd_brand_force');window.__RD_KARRERA_FIJO=1;if(f!=='ruedda'){window.__RD_KARRERA=1;document.documentElement.classList.add('rd-karrera');document.write('<script src="/skins/karrera.js?v=7"><\/script>');}})()}catch(e){}</script><script src="/skins/karrera.js?v=7" defer></script></head>
@@ -3653,7 +3653,7 @@ var qrcode = function() {
 }));
 
 </script>
-<script src="/repuestos/demo/demo.js?v=2412676f"></script>
+<script src="/repuestos/demo/demo.js?v=ab8d192b"></script>
 <script>
 'use strict';
 /* ============================================================
@@ -8594,7 +8594,7 @@ var DELIVERY = {
   personal: { name:'Entrega personal',     sub:'El vendedor te lo entrega en un punto acordado.',  ico:'', local:true }
 };
 /* logo de cada empresa (media/entrega.svg), a la altura óptica del título */
-var DL_LOGO = { mrw:[6.193,17], zoom:[5.163,20], yummy:[3.007,30], wa:[.995,24] };
+var DL_LOGO = { mrw:[6.193,13], zoom:[5.163,16], yummy:[3.007,24], wa:[.995,19] };
 function dlLogo(k, name){
   var l = DL_LOGO[k]; if (!l) return '<b class="dl-lg">' + esc(name) + '</b>';
   return '<b class="dl-lg"><svg role="img" aria-label="' + esc(name) + '" width="' + Math.round(l[0] * l[1]) + '" height="' + l[1] + '"><use href="/repuestos/media/entrega.svg#' + k + '"/></svg>' + (k === 'wa' ? '<span aria-hidden="true">WhatsApp</span>' : '') + '</b>';
