@@ -519,7 +519,7 @@ function ui(){
 
   /* por adelantado: miniaturas y logos en cuanto la página está quieta, y la foto grande apenas el dedo o el mouse toca la tarjeta */
   var con = navigator.connection || {}, ahorra = con.saveData || /2g/.test(con.effectiveType || '');
-  function adelanta(){ fetch('/repuestos/media/entrega.svg', { priority: 'low' }).catch(function(){}); sabe.then(function(){ if (AVIF) Object.keys(FM).forEach(function(n){ trae(foto(F + n + '.webp', 'm')); }); }); }
+  function adelanta(){ sabe.then(function(){ if (AVIF) Object.keys(FM).forEach(function(n){ trae(foto(F + n + '.webp', 'm')); }); }); }
   function quieta(){ if (!ahorra) (w.requestIdleCallback || setTimeout)(adelanta, w.requestIdleCallback ? { timeout: 1200 } : 200); }
   if (document.readyState === 'complete') quieta(); else w.addEventListener('load', quieta);
   ['pointerover', 'touchstart', 'focusin'].forEach(function(e){ document.addEventListener(e, function(v){
