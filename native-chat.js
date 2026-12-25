@@ -143,9 +143,24 @@
   // Vendedor = la publicación es suya, o el otro fue quien escribió primero.
   var Q_INTERESADO=['¿Sigue disponible?','¿Aceptas alguna oferta?','¿Dónde se puede ver?'];
   var Q_VENDEDOR=['¡Hola! Sí, sigue disponible.','¿Cuándo te gustaría verlo?','¿Qué oferta tienes en mente?','Te paso más fotos y detalles.'];
+  // con una visita pendiente, la primera respuesta rápida es confirmarla (mismo texto que rd-visita.js)
+  async function visitaPendiente(yo,o){
+    if(!window.RDVisita) return null;
+    var r=await _supa.from('private_messages').select('sender_id,text')
+      .or('and(sender_id.eq.'+yo+',receiver_id.eq.'+o+'),and(sender_id.eq.'+o+',receiver_id.eq.'+yo+')')
+      .order('created_at',{ascending:false}).limit(20);
+    var ms=(r.data||[]);
+    for(var i=0;i<ms.length;i++){
+      var v=RDVisita.lee(ms[i].text); if(!v) continue;
+      if(v.k!=='P'||String(ms[i].sender_id)!==String(o)||v.d<new Date()) return null;
+      return [RDVisita.texto.C+v.cuando,'¿Puede ser otro día?','¿Puede ser a otra hora?'];
+    }
+    return null;
+  }
   RDNC.pmQuick=async function(o,sid,st){
     var yo=me(); if(!yo||!o) return Q_INTERESADO;
     try{
+      var vp=await visitaPendiente(yo,o); if(vp) return vp;
       if(sid&&(st==='listing'||st==='market'||!st)){
         var l=(typeof MARKET_LISTINGS!=='undefined'?MARKET_LISTINGS:[]).find(function(x){ return String(x.id)===String(sid); });
         var dueno=l&&(l.user_id||l.sellerId||l.ownerId);

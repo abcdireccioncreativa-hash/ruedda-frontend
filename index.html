@@ -2889,13 +2889,13 @@ function rdRegion(r){
 <script src="/rd-servicios.js?v=5" defer></script>
 <script src="/rd-usa.js?v=5" defer></script>
 <script src="/rd-post.js?v=30" defer></script>
-<script src="/rd-chatrx.js?v=1" defer></script><script src="/rd-stories.js?v=3" defer></script><script src="/rd-track.js?v=3" defer></script>
+<script src="/rd-chatrx.js?v=1" defer></script><script src="/rd-visita.js?v=1" defer></script><script src="/rd-stories.js?v=3" defer></script><script src="/rd-track.js?v=3" defer></script>
 <script src="/rd-billetico.js?v=2" defer></script>
 <script src="/rd-search-ad.js?v=1" defer></script>
 <!-- [opcional] resaltador amarillo animado en "price drops". Para quitarlo, borrar la línea de abajo. -->
 <script src="/rd-mark.js?v=2" defer></script><!-- aviso crear cuenta en web móvil (no corre en la app nativa) -->
 <!-- chat nativo: solo en la app iOS que lo trae (__RD_NATIVE_CHAT); se carga al final, después de todas las funciones de mensajes -->
-<script>(function(){try{if(window.__RD_NATIVE_CHAT){var go=function(){var s=document.createElement('script');s.src='/native-chat.js?v=7';document.head.appendChild(s);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}}catch(e){}})();</script>
+<script>(function(){try{if(window.__RD_NATIVE_CHAT){var go=function(){var s=document.createElement('script');s.src='/native-chat.js?v=8';document.head.appendChild(s);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}}catch(e){}})();</script>
 <!-- aviso "actualiza la app": solo en la app iOS con una versión más vieja que la anunciada en Ruedda Control
      (app_settings.app_update_notice). Versión instalada: __RD_APP_VERSION (1.7+) o, en builds anteriores, por
      sus marcas (__RD_NATIVE_CHAT = 1.6 · __RD_NATIVE_SPLASH = 1.5 · ninguna = 1.4 o menos). Una vez por versión. -->
@@ -5640,6 +5640,10 @@ fetch('https://ltodsegzbbdcaublkgtp.supabase.co/rest/v1/app_settings?select=valu
                 Ofrecer cambio
               </button>
             </div>
+            <button class="btn-watchlist rv-det" id="mkt-visita-btn" onclick="RDVisita.carro()">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 10.5h17"/></svg>
+              <span>Agendar visita</span>
+            </button>
           </div>
           <!-- seller info placeholder -->
           <div id="mkt-seller-right-block" style="margin-top:14px;padding:14px;background:var(--card2);border-radius:14px;border:1px solid var(--border);display:flex;align-items:center;gap:12px">
